@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>哲瑋 ♥ 咪嚕 連線小天地</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%;background:#1b2440;color:#fff;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+  #app{position:relative;width:100%;height:100dvh;display:flex;flex-direction:column}
+  canvas#game{flex:1;width:100%;display:block;image-rendering:pixelated;touch-action:none}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#1b2440,#2b3a6b);z-index:20;padding:20px;text-align:center}
+  .hidden{display:none!important}
+  h1{font-size:30px;margin:0;letter-spacing:2px}
+  .sub{opacity:.85;font-size:14px;margin:0}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:700;background:#ff7aa8;color:#fff;box-shadow:0 4px 0 #c94f7c;min-width:230px}
+  button:active{transform:translateY(2px);box-shadow:0 2px 0 #c94f7c}
+  button.secondary{background:#3d4f8a;box-shadow:0 4px 0 #28355f}
+  button:disabled{opacity:.5;pointer-events:none}
+  input{font-family:inherit;font-size:20px;text-align:center;letter-spacing:6px;text-transform:uppercase;padding:12px;border-radius:14px;border:2px solid #5a6fb0;background:#141c33;color:#fff;width:230px;outline:none}
+  input:focus{border-color:#ff7aa8}
+  .roomcode{font-size:40px;font-weight:800;letter-spacing:10px;background:#141c33;border:2px dashed #ff7aa8;border-radius:16px;padding:10px 18px 10px 28px}
+  .msg{min-height:22px;font-size:14px;color:#ffd9e6;max-width:320px;line-height:1.5}
+  .msg.err{color:#ffb3b3}
+  #hud{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;z-index:10;pointer-events:none;gap:8px}
+  .pill{background:rgba(20,28,51,.75);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;pointer-events:auto}
+  #btnLeave{pointer-events:auto;min-width:0;padding:6px 14px;font-size:13px;background:rgba(20,28,51,.75);box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+  #controls{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+  #dpad{position:relative;width:150px;height:150px;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;user-select:none}
+  .dbtn{position:absolute;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+  .dbtn.on{background:rgba(255,122,168,.65)}
+  #dUp{left:50px;top:0}#dDown{left:50px;bottom:0}#dLeft{left:0;top:50px}#dRight{right:0;top:50px}
+  #actions{display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+  .abtn{min-width:0;width:64px;height:64px;border-radius:50%;padding:0;font-size:26px}
+  #btnChat{background:#3d4f8a;box-shadow:0 4px 0 #28355f;font-size:22px}
+  #chatbar{position:absolute;left:10px;right:10px;bottom:calc(176px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:8px}
+  #chatbar input{flex:1;width:auto;font-size:16px;letter-spacing:0;text-transform:none;text-align:left;padding:12px 16px}
+  #chatbar button{min-width:0;padding:12px 20px;font-size:15px}
+  #toast{position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:30;background:rgba(20,28,51,.92);border:1px solid #ff7aa8;border-radius:16px;padding:14px 20px;font-size:15px;text-align:center;max-width:86vw;line-height:1.6}
+  #toast button{min-width:0;padding:8px 20px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="pill" id="hudStatus">單人模式</div>
+    <button id="btnLeave">離開</button>
+  </div>
+
+  <div id="controls" class="hidden">
+    <div id="dpad">
+      <div class="dbtn" id="dUp">▲</div><div class="dbtn" id="dDown">▼</div>
+      <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
+    </div>
+    <div id="actions">
+      <button class="abtn" id="btnHeart" aria-label="傳愛心">♥</button>
+      <button class="abtn" id="btnChat" aria-label="聊天">💬</button>
+    </div>
+  </div>
+
+  <div id="chatbar" class="hidden">
+    <input id="chatInput" maxlength="40" placeholder="說句話…" autocomplete="off">
+    <button id="btnSend">送出</button>
+  </div>
+
+  <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
+
+  <!-- 標題 -->
+  <div class="screen" id="scrTitle">
+    <h1>哲瑋 ♥ 咪嚕</h1>
+    <p class="sub">連線小天地（雙人 MVP）<br>一起走走、傳愛心、聊聊天</p>
+    <button id="btnSingle">單人模式</button>
+    <button id="btnMulti">雙人連線</button>
+    <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
+  </div>
+
+  <!-- 雙人選單 -->
+  <div class="screen hidden" id="scrMulti">
+    <h1 style="font-size:24px">雙人連線</h1>
+    <button id="btnHost">開房間（我是哲瑋）</button>
+    <p class="sub">— 或輸入對方的房間碼 —</p>
+    <input id="joinCode" maxlength="6" placeholder="房間碼" autocomplete="off">
+    <button id="btnJoin" class="secondary">加入房間（我是咪嚕）</button>
+    <div class="msg" id="multiMsg"></div>
+    <button id="btnBack" class="secondary" style="min-width:140px;padding:10px 20px;font-size:14px">返回</button>
+  </div>
+
+  <!-- 等待加入 -->
+  <div class="screen hidden" id="scrWait">
+    <h1 style="font-size:24px">房間開好了！</h1>
+    <p class="sub">把房間碼傳給咪嚕，請她選「加入房間」輸入：</p>
+    <div class="roomcode" id="roomCodeText">------</div>
+    <button id="btnCopy" class="secondary">複製房間碼</button>
+    <div class="msg" id="waitMsg">等待咪嚕加入中…</div>
+    <button id="btnCancelWait" class="secondary" style="min-width:140px;padding:10px 20px;font-size:14px">取消</button>
+  </div>
+</div>
+
+<script src="peerjs.min.js"></script>
+<script>
+"use strict";
+/* ============ 基本狀態 ============ */
+const $=id=>document.getElementById(id);
+const canvas=$("game"),ctx=canvas.getContext("2d");
+const WORLD={w:960,h:640};
+let mode=null;            // 'single' | 'host' | 'guest'
+let peer=null,conn=null,myCode=null,connected=false,leaving=false;
+let lastSend=0,lastPosSent={x:-1,y:-1,dir:"",moving:false};
+const PEER_PREFIX="zwml-room-";
+/* 預設用 PeerJS 雲端信令；?peerhost=127.0.0.1&peerport=9000 可改用本機信令（開發測試用） */
+const _qs=new URLSearchParams(location.search);
+const PEER_OPTS=_qs.get("peerhost")
+  ?{host:_qs.get("peerhost"),port:+(_qs.get("peerport")||9000),path:"/myapp",debug:0}
+  :{debug:0};
+
+function mkChar(name,x,y,colors){return{name,x,y,dir:"down",moving:false,frame:0,bubble:"",bubbleUntil:0,colors}}
+const me  =mkChar("哲瑋",WORLD.w/2-60,WORLD.h/2,{hair:"#3a2e28",skin:"#ffd9b3",top:"#3f7f5f",bottom:"#33507a"});
+const partner=mkChar("咪嚕",WORLD.w/2+60,WORLD.h/2,{hair:"#5a3a2a",skin:"#ffe3c4",top:"#ff8fb3",bottom:"#7a4a8a"});
+let hearts=[]; // {x,y,vy,until,from}
+let npcTarget=null,npcWaitUntil=0;
+
+/* ============ 畫面切換 ============ */
+function show(id){["scrTitle","scrMulti","scrWait"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
+function enterGame(statusText){
+  show(null);
+  $("hud").classList.remove("hidden");$("controls").classList.remove("hidden");
+  $("hudStatus").textContent=statusText;
+  resize();
+}
+function toast(text,btnText,onBtn){
+  $("toastText").textContent=text;$("toastBtn").textContent=btnText||"好";
+  $("toast").classList.remove("hidden");
+  $("toastBtn").onclick=()=>{$("toast").classList.add("hidden");if(onBtn)onBtn();};
+}
+function setMsg(el,text,isErr){el.textContent=text;el.classList.toggle("err",!!isErr);}
+
+/* ============ 場景繪製 ============ */
+function resize(){
+  const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.max(1,r.width*dpr);canvas.height=Math.max(1,r.height*dpr);
+}
+addEventListener("resize",resize);
+
+const trees=[[90,110],[220,80],[820,100],[700,150],[140,500],[850,480],[480,90],[60,320],[900,300]];
+const flowers=[];for(let i=0;i<70;i++)flowers.push([40+((i*137)%880),120+((i*89)%470),["#ffb3c9","#fff3a6","#c9b3ff"][i%3]]);
+
+function drawScene(now){
+  const W=canvas.width,H=canvas.height;
+  const scale=Math.min(W/WORLD.w,H/WORLD.h);
+  const ox=(W-WORLD.w*scale)/2,oy=(H-WORLD.h*scale)/2;
+  ctx.fillStyle="#16203c";ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
+  // 夜空 + 草地
+  const sky=ctx.createLinearGradient(0,0,0,180);sky.addColorStop(0,"#1b2440");sky.addColorStop(1,"#35508a");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,WORLD.w,180);
+  ctx.fillStyle="#fff6c9";ctx.beginPath();ctx.arc(860,60,26,0,7);ctx.fill();
+  ctx.fillStyle="#1b2440";ctx.beginPath();ctx.arc(848,52,22,0,7);ctx.fill();
+  ctx.fillStyle="#ffffff";
+  for(let i=0;i<60;i++){const sx=(i*167)%WORLD.w,sy=(i*53)%150;ctx.globalAlpha=.4+.6*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,3,3);}
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#2e6b4f";ctx.fillRect(0,180,WORLD.w,WORLD.h-180);
+  ctx.fillStyle="#357a59";ctx.fillRect(0,180,WORLD.w,14);
+  // 小湖
+  ctx.fillStyle="#3a6ea8";ctx.beginPath();ctx.ellipse(480,520,190,58,0,0,7);ctx.fill();
+  ctx.fillStyle="#5a93c9";ctx.beginPath();ctx.ellipse(440,505,90,20,0,0,7);ctx.fill();
+  // 花
+  flowers.forEach(f=>{ctx.fillStyle=f[2];ctx.fillRect(f[0],f[1],5,5);});
+  // 樹
+  trees.forEach(t=>{
+    ctx.fillStyle="#5a4230";ctx.fillRect(t[0]-6,t[1],12,34);
+    ctx.fillStyle="#1f4d38";ctx.beginPath();ctx.arc(t[0],t[1]-22,34,0,7);ctx.fill();
+    ctx.fillStyle="#2a6449";ctx.beginPath();ctx.arc(t[0]-14,t[1]-34,22,0,7);ctx.fill();
+  });
+  // 長椅
+  ctx.fillStyle="#8a5a3a";ctx.fillRect(420,300,120,10);ctx.fillRect(420,322,120,10);
+  ctx.fillRect(428,310,8,34);ctx.fillRect(524,310,8,34);
+  // 角色（y 小的先畫）
+  [me,partner].sort((a,b)=>a.y-b.y).forEach(c=>drawChar(c,now));
+  // 愛心
+  hearts=hearts.filter(h=>now<h.until);
+  hearts.forEach(h=>{
+    const t=1-(h.until-now)/2200;
+    ctx.font="26px sans-serif";ctx.textAlign="center";
+    ctx.globalAlpha=1-t*.6;
+    ctx.fillText("♥",h.x+Math.sin(t*6+h.seed)*10,h.y-t*90);
+    ctx.globalAlpha=1;
+  });
+  ctx.restore();
+}
+function drawChar(c,now){
+  const bob=c.moving?Math.abs(Math.sin(now/110))*4:Math.sin(now/600+c.x)*1.2;
+  const x=c.x,y=c.y-bob;
+  ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(c.x,c.y+26,20,6,0,0,7);ctx.fill();
+  const legSwing=c.moving?Math.sin(now/110)*7:0;
+  ctx.fillStyle=c.colors.bottom;
+  ctx.fillRect(x-13,y+8+Math.max(0,legSwing)*0,11,18-Math.abs(legSwing)*.4);
+  ctx.fillRect(x+2,y+8,11,18-Math.abs(legSwing)*.4);
+  ctx.fillStyle="#333";ctx.fillRect(x-14,y+24-Math.abs(legSwing)*.4,13,5);ctx.fillRect(x+1,y+24-Math.abs(legSwing)*.4,13,5);
+  ctx.fillStyle=c.colors.top;ctx.fillRect(x-16,y-16,32,26);
+  ctx.fillStyle=c.colors.skin;ctx.fillRect(x-21,y-12,7,18);ctx.fillRect(x+14,y-12,7,18);
+  ctx.fillRect(x-13,y-40,26,26);
+  ctx.fillStyle=c.colors.hair;ctx.fillRect(x-14,y-44,28,12);
+  if(c.name==="咪嚕"){ctx.fillRect(x-16,y-40,6,26);ctx.fillRect(x+10,y-40,6,26);}
+  ctx.fillStyle="#222";
+  if(c.dir!=="up"){ctx.fillRect(x-7,y-28,4,5);ctx.fillRect(x+3,y-28,4,5);}
+  ctx.fillStyle="#ff9db8";ctx.fillRect(x-12,y-21,5,4);ctx.fillRect(x+7,y-21,5,4);
+  // 名牌
+  ctx.font="bold 14px sans-serif";ctx.textAlign="center";
+  ctx.fillStyle="rgba(20,28,51,.7)";
+  const w=ctx.measureText(c.name).width+16;
+  ctx.beginPath();ctx.roundRect(x-w/2,y-72,w,20,10);ctx.fill();
+  ctx.fillStyle="#fff";ctx.fillText(c.name,x,y-58);
+  // 聊天泡泡
+  if(c.bubble&&now<c.bubbleUntil){
+    ctx.font="15px sans-serif";
+    const bw=Math.min(230,ctx.measureText(c.bubble).width+24);
+    ctx.fillStyle="#ffffff";
+    ctx.beginPath();ctx.roundRect(x-bw/2,y-112,bw,30,12);ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-6,y-82);ctx.lineTo(x+6,y-82);ctx.lineTo(x,y-72);ctx.fill();
+    ctx.fillStyle="#222";ctx.fillText(c.bubble,x,y-92,bw-16);
+  }
+}
+
+/* ============ 移動輸入 ============ */
+const keys={};const touchDir={x:0,y:0};
+addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  keys[e.key.toLowerCase()]=true;
+  if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(e.key.toLowerCase()))e.preventDefault();
+});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;});
+
+const dpad=$("dpad");const activePointers=new Map();
+function dpadUpdate(){
+  let x=0,y=0;
+  activePointers.forEach(p=>{x+=p.x;y+=p.y;});
+  touchDir.x=Math.sign(x);touchDir.y=Math.sign(y);
+  $("dUp").classList.toggle("on",touchDir.y<0);$("dDown").classList.toggle("on",touchDir.y>0);
+  $("dLeft").classList.toggle("on",touchDir.x<0);$("dRight").classList.toggle("on",touchDir.x>0);
+}
+function dpadPos(e){
+  const r=dpad.getBoundingClientRect();
+  const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  const dead=14;
+  return{x:Math.abs(dx)>dead?Math.sign(dx):0,y:Math.abs(dy)>dead?Math.sign(dy):0};
+}
+dpad.addEventListener("pointerdown",e=>{e.preventDefault();try{dpad.setPointerCapture(e.pointerId);}catch(err){}activePointers.set(e.pointerId,dpadPos(e));dpadUpdate();});
+dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){activePointers.set(e.pointerId,dpadPos(e));dpadUpdate();}});
+["pointerup","pointercancel","lostpointercapture"].forEach(ev=>dpad.addEventListener(ev,e=>{activePointers.delete(e.pointerId);dpadUpdate();}));
+dpad.addEventListener("contextmenu",e=>e.preventDefault());
+
+function inputVector(){
+  let x=touchDir.x,y=touchDir.y;
+  if(keys["arrowleft"]||keys["a"])x=-1;
+  if(keys["arrowright"]||keys["d"])x=1;
+  if(keys["arrowup"]||keys["w"])y=-1;
+  if(keys["arrowdown"]||keys["s"])y=1;
+  return{x,y};
+}
+
+/* ============ 主迴圈 ============ */
+let lastT=performance.now();
+function loop(now){
+  const dt=Math.min(50,now-lastT);lastT=now;
+  if(mode){
+    const v=inputVector(),speed=0.22*dt;
+    const len=Math.hypot(v.x,v.y)||1;
+    me.moving=!!(v.x||v.y);
+    if(me.moving){
+      me.x=Math.max(30,Math.min(WORLD.w-30,me.x+v.x/len*speed));
+      me.y=Math.max(205,Math.min(WORLD.h-30,me.y+v.y/len*speed));
+      me.dir=Math.abs(v.x)>Math.abs(v.y)?(v.x<0?"left":"right"):(v.y<0?"up":"down");
+    }
+    if(mode==="single")npcStep(now,dt);
+    if(conn&&connected)maybeSendPos(now);
+  }
+  drawScene(now);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function npcStep(now,dt){
+  // 單人模式：咪嚕 NPC 慢慢逛，靠近哲瑋時停下來
+  const d=Math.hypot(me.x-partner.x,me.y-partner.y);
+  if(d<90){partner.moving=false;return;}
+  if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12){
+    if(now<npcWaitUntil){partner.moving=false;return;}
+    npcTarget={x:120+Math.random()*720,y:260+Math.random()*300};
+    npcWaitUntil=now+1500+Math.random()*2500;
+  }
+  const dx=npcTarget.x-partner.x,dy=npcTarget.y-partner.y,l=Math.hypot(dx,dy)||1,s=0.09*dt;
+  partner.x+=dx/l*s;partner.y+=dy/l*s;partner.moving=true;
+  partner.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?"left":"right"):(dy<0?"up":"down");
+}
+
+/* ============ 連線（PeerJS / WebRTC） ============ */
+function genCode(){
+  const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";
+  for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+function cleanupPeer(){
+  leaving=true;
+  try{if(conn)conn.close();}catch(e){}
+  try{if(peer)peer.destroy();}catch(e){}
+  conn=null;peer=null;connected=false;leaving=false;
+}
+function setupConn(c,isHost){
+  conn=c;
+  c.on("open",()=>{
+    connected=true;
+    mode=isHost?"host":"guest";
+    if(isHost){
+      me.name="哲瑋";partner.name="咪嚕";
+      me.x=WORLD.w/2-60;partner.x=WORLD.w/2+60;
+    }else{
+      me.name="咪嚕";partner.name="哲瑋";
+      me.x=WORLD.w/2+60;partner.x=WORLD.w/2-60;
+      me.colors={hair:"#5a3a2a",skin:"#ffe3c4",top:"#ff8fb3",bottom:"#7a4a8a"};
+      partner.colors={hair:"#3a2e28",skin:"#ffd9b3",top:"#3f7f5f",bottom:"#33507a"};
+    }
+    me.y=partner.y=WORLD.h/2;
+    enterGame(isHost?"雙人連線 ♥ 房間 "+myCode:"雙人連線 ♥ 已加入");
+    send({t:"hello"});
+    sendPos(true);
+    toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
+  });
+  c.on("data",onData);
+  c.on("close",()=>{
+    if(leaving)return;
+    connected=false;
+    toast("對方離開了或連線中斷了。","回到標題",backToTitle);
+  });
+  c.on("error",err=>{
+    if(leaving)return;
+    toast("連線發生問題（"+err.type+"），請重新開房或加入。","回到標題",backToTitle);
+  });
+}
+function send(obj){if(conn&&connected){try{conn.send(obj);}catch(e){}}}
+function sendPos(force){
+  const now=performance.now();
+  if(!force&&now-lastSend<50)return;
+  const p={x:Math.round(me.x),y:Math.round(me.y),dir:me.dir,moving:me.moving};
+  if(!force&&p.x===lastPosSent.x&&p.y===lastPosSent.y&&p.dir===lastPosSent.dir&&p.moving===lastPosSent.moving)return;
+  lastSend=now;lastPosSent=p;
+  send({t:"pos",...p});
+}
+function maybeSendPos(now){sendPos(false);}
+function onData(d){
+  if(!d||typeof d!=="object")return;
+  if(d.t==="pos"){
+    partner.x=Math.max(0,Math.min(WORLD.w,+d.x||0));
+    partner.y=Math.max(0,Math.min(WORLD.h,+d.y||0));
+    partner.dir=["up","down","left","right"].includes(d.dir)?d.dir:"down";
+    partner.moving=!!d.moving;
+  }else if(d.t==="heart"){
+    spawnHearts(partner);
+    partner.bubble="♥";partner.bubbleUntil=performance.now()+1600;
+  }else if(d.t==="chat"&&typeof d.text==="string"){
+    partner.bubble=d.text.slice(0,40);partner.bubbleUntil=performance.now()+4200;
+  }else if(d.t==="hello"){
+    sendPos(true);
+  }
+}
+function spawnHearts(c){
+  for(let i=0;i<6;i++)hearts.push({x:c.x+(Math.random()-0.5)*36,y:c.y-46,seed:Math.random()*6,until:performance.now()+2200});
+}
+
+function hostGame(){
+  cleanupPeer();
+  myCode=genCode();
+  show("scrWait");
+  $("roomCodeText").textContent=myCode;
+  setMsg($("waitMsg"),"連接信令伺服器中…");
+  peer=new Peer(PEER_PREFIX+myCode,PEER_OPTS);
+  peer.on("open",()=>setMsg($("waitMsg"),"等待咪嚕加入中…（把房間碼傳給她）"));
+  peer.on("connection",c=>{if(connected){c.close();return;}setupConn(c,true);});
+  peer.on("disconnected",()=>{if(!leaving&&peer&&!peer.destroyed){setMsg($("waitMsg"),"信令連線中斷，嘗試重連中…");peer.reconnect();}});
+  peer.on("error",err=>{
+    if(leaving)return;
+    if(err.type==="unavailable-id"){hostGame();return;} // 房間碼撞號，換一組
+    setMsg($("waitMsg"),"開房失敗（"+err.type+"）。請檢查網路後再試一次。",true);
+  });
+}
+function joinGame(){
+  const code=$("joinCode").value.trim().toUpperCase();
+  if(code.length!==6){setMsg($("multiMsg"),"房間碼是 6 碼，請確認後再輸入。",true);return;}
+  cleanupPeer();
+  myCode=code;
+  setMsg($("multiMsg"),"連接中…");
+  $("btnJoin").disabled=true;
+  peer=new Peer(PEER_OPTS);
+  let settled=false;
+  const fail=text=>{
+    if(settled)return;settled=true;
+    $("btnJoin").disabled=false;
+    setMsg($("multiMsg"),text,true);
+    cleanupPeer();
+  };
+  const timer=setTimeout(()=>fail("連不上這個房間：房間碼可能打錯，或對方還沒開房、已經離開。請確認後再試。"),12000);
+  peer.on("open",()=>{
+    const c=peer.connect(PEER_PREFIX+code,{reliable:true});
+    setupConn(c,false);
+    c.on("open",()=>{settled=true;clearTimeout(timer);$("btnJoin").disabled=false;});
+  });
+  peer.on("disconnected",()=>{if(!leaving&&peer&&!peer.destroyed)peer.reconnect();});
+  peer.on("error",err=>{
+    if(leaving)return;
+    clearTimeout(timer);
+    if(err.type==="peer-unavailable")fail("找不到這個房間碼，請確認對方已開房、房間碼沒打錯。");
+    else fail("連線失敗（"+err.type+"）。請檢查網路後再試一次。");
+  });
+}
+function backToTitle(){
+  cleanupPeer();mode=null;
+  $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
+  me.name="哲瑋";partner.name="咪嚕";
+  me.colors={hair:"#3a2e28",skin:"#ffd9b3",top:"#3f7f5f",bottom:"#33507a"};
+  partner.colors={hair:"#5a3a2a",skin:"#ffe3c4",top:"#ff8fb3",bottom:"#7a4a8a"};
+  me.x=WORLD.w/2-60;partner.x=WORLD.w/2+60;me.y=partner.y=WORLD.h/2;
+  me.bubble=partner.bubble="";
+  show("scrTitle");
+}
+
+/* ============ UI 事件 ============ */
+$("btnSingle").onclick=()=>{
+  cleanupPeer();mode="single";
+  me.name="哲瑋";partner.name="咪嚕";
+  enterGame("單人模式 ♥ 咪嚕陪你逛");
+};
+$("btnMulti").onclick=()=>{setMsg($("multiMsg"),"");show("scrMulti");};
+$("btnBack").onclick=()=>show("scrTitle");
+$("btnHost").onclick=hostGame;
+$("btnJoin").onclick=joinGame;
+$("joinCode").addEventListener("keydown",e=>{if(e.key==="Enter")joinGame();});
+$("btnCancelWait").onclick=backToTitle;
+$("btnCopy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(myCode);setMsg($("waitMsg"),"房間碼已複製，傳給咪嚕吧！");}
+  catch(e){setMsg($("waitMsg"),"複製失敗，請手動把房間碼傳給她。",true);}
+};
+$("btnLeave").onclick=backToTitle;
+$("btnHeart").onclick=()=>{
+  spawnHearts(me);
+  me.bubble="♥";me.bubbleUntil=performance.now()+1600;
+  if(mode!=="single")send({t:"heart"});
+  else setTimeout(()=>{spawnHearts(partner);partner.bubble="♥";partner.bubbleUntil=performance.now()+1600;},600);
+};
+$("btnChat").onclick=()=>{
+  const bar=$("chatbar"),open=bar.classList.toggle("hidden")===false;
+  if(open)$("chatInput").focus();
+};
+function sendChat(){
+  const text=$("chatInput").value.trim();if(!text)return;
+  $("chatInput").value="";$("chatbar").classList.add("hidden");
+  me.bubble=text.slice(0,40);me.bubbleUntil=performance.now()+4200;
+  if(mode!=="single")send({t:"chat",text});
+  else setTimeout(()=>{partner.bubble="嗯嗯 ♥";partner.bubbleUntil=performance.now()+2500;},700);
+}
+$("btnSend").onclick=sendChat;
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
+
+/* 測試鉤子（自動化測試用，不影響遊玩） */
+window.__game={get mode(){return mode},get connected(){return connected},me,partner,hearts:()=>hearts,genCode};
+resize();
+</script>
+</body>
+</html>
