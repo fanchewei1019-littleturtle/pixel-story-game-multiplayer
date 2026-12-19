@@ -71,6 +71,18 @@
   #btnBeat{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:27;min-width:0;width:118px;height:118px;border-radius:50%;padding:0;font-size:19px;background:#f6c453;color:#5a3a08;box-shadow:0 6px 0 #b57d10;touch-action:none;user-select:none;-webkit-touch-callout:none}
   #btnBeat:active{transform:translateX(-50%) translateY(3px);box-shadow:0 3px 0 #b57d10}
   #btnBeat.pulse{animation:fishPulse .3s infinite alternate}
+  /* v6 回憶收集牆 */
+  #btnWall{background:#8a5aa8;box-shadow:0 4px 0 #5f3d78;font-size:24px}
+  #wallPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:82dvh;overflow-y:auto;background:rgba(20,28,51,.96);border:2px solid #f6c453;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #wallPanel h2{margin:0 34px 8px 0;font-size:19px}
+  #btnWallClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .wallItem{display:flex;gap:12px;align-items:center;background:#2b3a6b;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+  .wallItem .ico{font-size:34px;flex:0 0 44px;text-align:center}
+  .wallItem .cnt{font-weight:800;color:#ffd166}
+  .wallItem p{margin:3px 0 0;font-size:12.5px;line-height:1.55;color:#c9d4ff}
+  #wallPanel .wallBtns{display:flex;gap:8px}
+  #wallPanel .wallBtns button{min-width:0;flex:1;padding:11px 0;font-size:15px}
+  #wallNote{font-size:12px;opacity:.75;margin:10px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -80,7 +92,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v5 隔著牆一起聽</div>
+    <div class="verpill">v6 回憶收集牆</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -92,6 +104,7 @@
     <div id="actions">
       <button class="abtn" id="btnConcert" aria-label="演唱會">🎶</button>
       <button class="abtn" id="btnFish" aria-label="釣魚">🎣</button>
+      <button class="abtn" id="btnWall" aria-label="回憶收集牆">🖼️</button>
       <button class="abtn" id="btnWardrobe" aria-label="換衣服">👕</button>
       <button class="abtn" id="btnHeart" aria-label="傳愛心">♥</button>
       <button class="abtn" id="btnChat" aria-label="聊天">💬</button>
@@ -127,14 +140,26 @@
     <p id="wardrobeNote"></p>
   </div>
 
+  <!-- 回憶收集牆（v6） -->
+  <div id="wallPanel" class="hidden" role="dialog" aria-label="回憶收集牆">
+    <h2>🖼️ 回憶收集牆</h2>
+    <button id="btnWallClose" aria-label="關閉收集牆">✖</button>
+    <div id="wallItems"></div>
+    <div class="wallBtns">
+      <button id="btnWallConcert">🥭 去海報牆開演</button>
+      <button id="btnWallOk" class="secondary">好啦</button>
+    </div>
+    <p id="wallNote"></p>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v5 · 隔著牆一起聽：合作節奏</div>
+    <div class="verpill">v6 · 回憶收集牆：海報有地方貼了</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -469,11 +494,12 @@ function finishConcert(signOk){
   }
   concert.drop=drop;
   concert.lastJudge="🎶 散場啦！快樂值 "+concert.happy+" ♥ 最高連段 "+concert.bestCombo+
-    (drop==="towel"?"\n🧣 掉落稀有毛巾！一直沒買到的那條！":drop==="poster"?"\n🖼️ 拿到簽名海報！貼起來！":"\n沒要到簽名…下次再一起聽 ♥")+
+    (drop==="towel"?"\n🧣 掉落稀有毛巾！一直沒買到的那條！已掛上收集牆":drop==="poster"?"\n🖼️ 拿到簽名海報！已貼上收集牆，不用貼頭上":"\n沒要到簽名…下次再一起聽 ♥")+
     "\n她一路唱著歌回家 🎵";
   charOf("ml").bubble="今天好快樂！🎶";charOf("ml").bubbleUntil=performance.now()+3600;
   charOf("zw").bubble="隔著牆也一起聽完了 ♥";charOf("zw").bubbleUntil=performance.now()+3600;
   spawnHearts(me);spawnHearts(partner);
+  if(drop)sendCollection();
   syncConcertUi();
   setTimeout(()=>{if(concert.phase==="done"){concert.phase="idle";syncConcertUi();}},5200);
 }
@@ -613,6 +639,100 @@ function drawConcert(now){
     ctx.fillText(concert.drop==="towel"?"🧣":"🖼️",480,250+Math.sin(now/300)*8);
   }
 }
+/* ============ v6 回憶收集牆 ============ */
+/* 依據（查證摘要，原文不進公開 repo）：2025-04-02 咪嚕拿到芒果醬簽名海報，
+   想貼起來卻找不到地方貼、覺得有點太亂，哲瑋開玩笑叫她貼頭上／背上；
+   想買的芒果醬毛巾店家不賣，他還吐槽她連芒果的毛巾都還沒買。
+   所以小天地右邊立一面牆：海報有專屬位置貼、毛巾有鉤子掛，
+   不是泛用成就牆——是專門解決「找不到地方貼」的那面牆。 */
+const WALL={x:712,y:272};
+let wallOpen=false,wasNearWall=false;
+let partnerCollection={poster:0,towel:0};
+function dropCount(k){try{return Math.max(0,Math.min(999,parseInt(localStorage.getItem("zwml-drop-"+k),10)||0));}catch(e){return 0;}}
+function myCollection(){return{poster:dropCount("poster"),towel:dropCount("towel")};}
+function wallCounts(){const m=myCollection();return{poster:Math.max(m.poster,partnerCollection.poster),towel:Math.max(m.towel,partnerCollection.towel)};}
+function nearWall(c){return Math.hypot(c.x-WALL.x,c.y-(WALL.y+44))<104;}
+function sendCollection(){const m=myCollection();send({t:"collection",poster:m.poster,towel:m.towel});}
+function wallStep(now){
+  const near=nearWall(me);
+  if(near&&!wasNearWall&&concert.phase==="idle"&&!wallOpen){
+    const w=wallCounts();
+    if(w.poster>0&&w.towel>0){
+      me.bubble=me.who==="ml"?"海報跟毛巾都到齊了 ♥":"這面牆比貼頭上好吧 😂";
+    }else if(w.poster>0){
+      me.bubble=me.who==="ml"?"海報有地方貼了！就剩毛巾…":"不要貼頭上了，貼這裡 😂";
+    }else{
+      me.bubble=me.who==="ml"?"這面牆是留給簽名海報的 🖼️":"先去海報牆開演，幫妳要簽名";
+    }
+    me.bubbleUntil=now+3200;
+    addFloat("🖼️ 簽名海報 ×"+w.poster+"　🧣 毛巾 ×"+w.towel+"（按 🖼️ 看牆）",WALL.x,WALL.y-96,3200);
+  }
+  wasNearWall=near;
+}
+function renderWall(){
+  const m=myCollection(),w=wallCounts();
+  const item=(ico,name,cnt,have,empty)=>'<div class="wallItem"><div class="ico">'+ico+'</div><div><b>'+name+'</b> <span class="cnt">×'+cnt+'</span><p>'+(cnt>0?have:empty)+'</p></div></div>';
+  $("wallItems").innerHTML=
+    item("🖼️","簽名海報",w.poster,
+      "貼好了！不用再煩惱找不到地方貼，也不用貼頭上 😂",
+      "她有一張簽名海報，一直找不到地方貼——這面牆就是留給它的。去海報牆開演，散場時在後台門要到簽名就會貼上來。")+
+    item("🧣","芒果醬毛巾（稀有）",w.towel,
+      "一直沒買到的那條，終於掛上牆了 ♥",
+      "想買的毛巾店家不賣，成了未完成的願望。演唱會快樂值夠高（≥26）並要到簽名，才會掉這條。");
+  $("wallNote").textContent=(mode==="host"||mode==="guest")
+    ?"雙人連線：牆上顯示兩人收集的較多者（你這邊海報 ×"+m.poster+"、毛巾 ×"+m.towel+"；對方海報 ×"+partnerCollection.poster+"、毛巾 ×"+partnerCollection.towel+"）♥"
+    :"收集存在這台裝置；雙人連線時會跟對方同步牆上的數量 ♥";
+}
+function openWall(){
+  if(concert.phase!=="idle")return;
+  wallOpen=true;renderWall();
+  $("wallPanel").classList.remove("hidden");
+}
+function closeWall(){wallOpen=false;$("wallPanel").classList.add("hidden");}
+function drawWall(now){
+  const w=wallCounts();
+  // 木牆板
+  ctx.fillStyle="#5a4230";ctx.fillRect(WALL.x-92,WALL.y-74,10,118);ctx.fillRect(WALL.x+82,WALL.y-74,10,118);
+  ctx.fillStyle="#7a5a3a";ctx.fillRect(WALL.x-96,WALL.y-82,192,118);
+  ctx.fillStyle="#8a6a44";ctx.fillRect(WALL.x-88,WALL.y-74,176,102);
+  ctx.font="bold 15px sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff3d6";
+  ctx.fillText("🖼️ 回憶收集牆",WALL.x,WALL.y-54);
+  // 左槽：簽名海報
+  const px=WALL.x-44,py=WALL.y-6;
+  if(w.poster>0){
+    ctx.fillStyle="#f6c453";ctx.fillRect(px-32,py-38,64,72);
+    ctx.fillStyle="#fff3d6";ctx.fillRect(px-26,py-32,52,60);
+    ctx.font="24px sans-serif";ctx.fillText("🥭",px,py-4);
+    ctx.font="13px sans-serif";ctx.fillText("✍️♥",px,py+16);
+    ctx.font="bold 13px sans-serif";ctx.fillStyle="#fff3d6";
+    ctx.fillText("海報 ×"+w.poster,px,py+50);
+  }else{
+    ctx.strokeStyle="rgba(255,243,214,.65)";ctx.lineWidth=2;ctx.setLineDash([6,5]);
+    ctx.strokeRect(px-32,py-38,64,72);ctx.setLineDash([]);
+    ctx.font="20px sans-serif";ctx.fillStyle="rgba(255,243,214,.8)";ctx.fillText("？",px,py+2);
+    ctx.font="12px sans-serif";ctx.fillText("還沒貼",px,py+50);
+  }
+  // 右槽：毛巾（鉤子+垂掛）
+  const tx=WALL.x+44,ty=WALL.y-6;
+  ctx.strokeStyle="#ffd166";ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(tx,ty-34,6,Math.PI,0);ctx.stroke();
+  if(w.towel>0){
+    const sway=Math.sin(now/700)*2;
+    ctx.fillStyle="#ffc93c";ctx.fillRect(tx-26+sway,ty-30,52,58);
+    ctx.fillStyle="#4a9a5a";ctx.fillRect(tx-26+sway,ty-30,52,9);ctx.fillRect(tx-26+sway,ty+16,52,7);
+    ctx.font="20px sans-serif";ctx.fillText("🥭",tx+sway,ty+6);
+    ctx.strokeStyle="#e8a51c";ctx.lineWidth=2;
+    for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(tx-22+i*9+sway,ty+28);ctx.lineTo(tx-22+i*9+sway,ty+36);ctx.stroke();}
+    ctx.font="bold 13px sans-serif";ctx.fillStyle="#fff3d6";
+    ctx.fillText("毛巾 ×"+w.towel,tx,ty+50);
+  }else{
+    ctx.strokeStyle="rgba(255,243,214,.65)";ctx.lineWidth=2;ctx.setLineDash([6,5]);
+    ctx.strokeRect(tx-26,ty-30,52,58);ctx.setLineDash([]);
+    ctx.font="12px sans-serif";ctx.fillStyle="rgba(255,243,214,.85)";
+    ctx.fillText("他不賣啊…",tx,ty+2);
+    ctx.fillText("還沒掛",tx,ty+50);
+  }
+}
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
   const scale=Math.min(W/WORLD.w,H/WORLD.h);
@@ -673,6 +793,7 @@ function drawScene(now){
   ctx.font="16px sans-serif";ctx.fillStyle="#ffd9e6";
   for(let i=0;i<3;i++){const ny=POSTER.y-78-((now/28+i*22)%44);ctx.globalAlpha=.9-((now/28+i*22)%44)/60;ctx.fillText("♪",POSTER.x-34+i*34,ny);}
   ctx.globalAlpha=1;
+  drawWall(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -848,7 +969,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -873,6 +994,7 @@ function loop(now){
     if(me.moving&&me.fish)missFish(me,"收竿了",true);
     updateFish(now);
     posterStep(now);
+    wallStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -1008,7 +1130,7 @@ function setupConn(c,isHost){
     me.y=partner.y=WORLD.h/2;
     resetFishing();resetConcert();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
@@ -1068,10 +1190,15 @@ function onData(d){
     }
   }else if(d.t==="beat"){
     if(Number.isInteger(d.i)&&d.i>=0&&d.i<BEATS)concert.partnerHits[d.i]=true;
+  }else if(d.t==="collection"){
+    const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
+    partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
+    if(wallOpen)renderWall();
   }else if(d.t==="hello"){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
+    sendCollection();
     sendPos(true);
   }
 }
@@ -1125,7 +1252,8 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();resetConcert();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();
+  partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
   me.x=WORLD.w/2-60;partner.x=WORLD.w/2+60;me.y=partner.y=WORLD.h/2;
@@ -1136,7 +1264,8 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();resetConcert();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();
+  partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();
   enterGame("單人 ♥ 咪嚕陪逛");
@@ -1157,8 +1286,16 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"&&wardrobeOpen)closeWardrobe();});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();}});
 $("btnFish").onclick=()=>tryFish();
+$("btnWall").onclick=()=>wallOpen?closeWall():openWall();
+$("btnWallClose").onclick=closeWall;
+$("btnWallOk").onclick=closeWall;
+$("btnWallConcert").onclick=()=>{
+  closeWall();
+  me.bubble="海報牆在左邊長椅旁，走過去按 🎶";me.bubbleUntil=performance.now()+3000;
+  addFloat("🥭 海報牆在左邊長椅旁",me.x,me.y-128,3000);
+};
 $("btnConcert").onclick=()=>startConcert(false);
 (function(){
   const b=$("btnBeat");
@@ -1205,7 +1342,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v5",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert};
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v6",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection};
 updateFishHud();
 resize();
 </script>
