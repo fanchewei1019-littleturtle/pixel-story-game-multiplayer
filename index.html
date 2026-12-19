@@ -40,6 +40,12 @@
   #toast{position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:30;background:rgba(20,28,51,.92);border:1px solid #ff7aa8;border-radius:16px;padding:14px 20px;font-size:15px;text-align:center;max-width:86vw;line-height:1.6}
   #toast button{min-width:0;padding:8px 20px;font-size:14px;margin-top:10px}
   #btnWardrobe{background:#7a5aa8;box-shadow:0 4px 0 #543d78;font-size:24px}
+  #btnFish{background:#2a6ea8;box-shadow:0 4px 0 #1d4e78;font-size:24px}
+  #btnFish.biting{background:#ff5f96;box-shadow:0 4px 0 #c94f7c;animation:fishPulse .35s infinite alternate}
+  @keyframes fishPulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+  #fishHud{white-space:nowrap}
+  #fishBanner{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:28;background:rgba(20,28,51,.94);border:2px solid #ffd166;border-radius:18px;padding:14px 22px;font-size:17px;font-weight:700;text-align:center;max-width:88vw;line-height:1.6;pointer-events:none}
+  @media (max-width:560px){#hud .verpill{display:none}#hudStatus{font-size:12px;padding:6px 10px}#fishHud{font-size:12px;padding:6px 10px}}
   .verpill{font-size:12px;opacity:.75;background:rgba(20,28,51,.6);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px}
   /* 衣櫃面板 */
   #wardrobe{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:82dvh;overflow-y:auto;background:rgba(20,28,51,.96);border:2px solid #ff7aa8;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -67,7 +73,8 @@
 
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
-    <div class="verpill">v2 換衣服</div>
+    <div class="pill" id="fishHud">🎣 先釣到三隻</div>
+    <div class="verpill">v3 釣魚</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -77,6 +84,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnFish" aria-label="釣魚">🎣</button>
       <button class="abtn" id="btnWardrobe" aria-label="換衣服">👕</button>
       <button class="abtn" id="btnHeart" aria-label="傳愛心">♥</button>
       <button class="abtn" id="btnChat" aria-label="聊天">💬</button>
@@ -88,6 +96,7 @@
     <button id="btnSend">送出</button>
   </div>
 
+  <div id="fishBanner" class="hidden"></div>
   <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
 
   <!-- 衣櫃（v2 換衣服） -->
@@ -112,11 +121,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v2 · 換衣服系統</div>
+    <div class="verpill">v3 · 釣到三隻算不算？</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -186,13 +195,136 @@ function validOutfit(who,n){return Number.isInteger(n)&&n>=0&&n<OUTFITS[who].len
 function loadOutfit(who){try{return validOutfit(who,parseInt(localStorage.getItem("zwml-outfit-"+who),10));}catch(e){return 0;}}
 function saveOutfit(who,n){try{localStorage.setItem("zwml-outfit-"+who,String(n));}catch(e){}}
 
-function mkChar(who,x,y){return{who,name:WHO_NAME[who],x,y,dir:"down",moving:false,frame:0,bubble:"",bubbleUntil:0,outfit:loadOutfit(who)}}
+function mkChar(who,x,y){return{who,name:WHO_NAME[who],x,y,dir:"down",moving:false,frame:0,bubble:"",bubbleUntil:0,outfit:loadOutfit(who),fish:null,fishCount:0}}
 const me=mkChar("zw",WORLD.w/2-60,WORLD.h/2);
 const partner=mkChar("ml",WORLD.w/2+60,WORLD.h/2);
 function setWho(c,who){c.who=who;c.name=WHO_NAME[who];c.outfit=loadOutfit(who);}
 function outfitOf(c){return OUTFITS[c.who][validOutfit(c.who,c.outfit)];}
 let hearts=[]; // {x,y,vy,until,from}
 let npcTarget=null,npcWaitUntil=0;
+
+/* ============ v3 釣魚「釣到三隻算不算？」 ============ */
+/* 魚種：溪邊常見的幾種；小吳郭魚會觸發「小小隻算嗎」判定，大白鯊是兩人的玩笑稀有魚 */
+const FISH=[
+  {name:"石賓",min:12,max:28,w:22},
+  {name:"馬口",min:10,max:22,w:22},
+  {name:"溪哥",min:12,max:26,w:22},
+  {name:"吳郭魚",min:8,max:20,w:20},
+  {name:"土虱",min:18,max:38,w:11},
+  {name:"大白鯊？！",min:180,max:260,w:3},
+];
+let floats=[]; // {text,x,y,until}
+let npcJoinFish=false,npcFishCooldownUntil=0,fishCelebratingUntil=0,fishRound=1;
+function nearLake(c){const dx=(c.x-480)/235,dy=(c.y-520)/100;return dx*dx+dy*dy<=1;}
+function addFloat(text,x,y,ms){floats.push({text,x,y,until:performance.now()+(ms||3200)});}
+function updateFishHud(){
+  const zw=charOf("zw"),ml=charOf("ml");
+  $("fishHud").textContent="🎣 哲瑋 "+zw.fishCount+" · 咪嚕 "+ml.fishCount+"（先三隻）";
+}
+function pickFish(){
+  const total=FISH.reduce((a,f)=>a+f.w,0);let r=Math.random()*total;
+  for(let i=0;i<FISH.length;i++){r-=FISH[i].w;if(r<=0)return i;}
+  return 0;
+}
+function startCast(c){
+  if(c.fish||performance.now()<fishCelebratingUntil)return false;
+  const now=performance.now();
+  c.fish={state:"wait",biteAt:now+1400+Math.random()*2600,biteUntil:0,
+    bobX:480+(c.x-480)*0.5+(Math.random()-0.5)*70,
+    bobY:515+(c.y-520)*0.3+(Math.random()-0.5)*24,
+    npcReact:200+Math.random()*900};
+  c.dir=c.y<520?"down":"up";
+  return true;
+}
+function verdictOf(idx,size){
+  if(idx===5)return"大白鯊？！這隻絕對算！🦈";
+  if(size<15||(idx===3&&size<16))return"小小隻…這隻算嗎？🤔";
+  return"這隻算！♥";
+}
+function showCatch(c,idx,size){
+  const f=FISH[idx],now=performance.now();
+  c.fish=null;
+  c.bubble="釣到"+f.name+"！"+size+"cm";c.bubbleUntil=now+3400;
+  addFloat(verdictOf(idx,size),c.x,c.y-128);
+  spawnHearts(c);
+  updateFishHud();
+  if(c.fishCount>=3)winFishing(c);
+}
+function winFishing(c){
+  const now=performance.now();
+  fishCelebratingUntil=now+4200;
+  const banner=$("fishBanner");
+  banner.textContent="🎣 "+c.name+" 先釣到三隻！這次算數 ♥（第 "+fishRound+" 局）";
+  banner.classList.remove("hidden");
+  const other=c===me?partner:me;
+  setTimeout(()=>{other.bubble="算啦算啦，都算 ♥";other.bubbleUntil=performance.now()+3000;},900);
+  setTimeout(()=>{
+    banner.classList.add("hidden");
+    me.fishCount=0;partner.fishCount=0;me.fish=null;partner.fish=null;
+    fishRound++;updateFishHud();
+  },4200);
+}
+function catchFish(c){
+  const idx=pickFish(),f=FISH[idx];
+  const size=Math.round(f.min+Math.random()*(f.max-f.min));
+  c.fishCount=Math.min(3,c.fishCount+1);
+  showCatch(c,idx,size);
+  if(c===me){
+    send({t:"fishcatch",fish:idx,size:size,count:c.fishCount});
+    if(mode==="single"){
+      const small=verdictOf(idx,size).includes("算嗎");
+      setTimeout(()=>{partner.bubble=idx===5?"騙人啦 😂":(small?"算！三隻都算 ♥":"厲害喔 🎣");partner.bubbleUntil=performance.now()+3000;},1100);
+    }
+  }
+}
+function missFish(c,text,sync){
+  c.fish=null;
+  c.bubble=text;c.bubbleUntil=performance.now()+2600;
+  if(c===me&&sync)send({t:"fishmiss"});
+  if(c===partner&&mode==="single")npcFishCooldownUntil=performance.now()+2500+Math.random()*3000;
+}
+function reel(c){
+  if(!c.fish)return;
+  const now=performance.now();
+  if(c.fish.state==="bite"&&now<=c.fish.biteUntil)catchFish(c);
+  else if(c.fish.state==="bite")missFish(c,"魚把餌吃掉跑了…",true);
+  else missFish(c,"太早拉了，魚跑了…",true);
+}
+function tryFish(){
+  if(!mode||wardrobeOpen)return;
+  if(me.fish){reel(me);return;}
+  if(performance.now()<fishCelebratingUntil)return;
+  if(!nearLake(me)){
+    me.bubble="走到小湖邊再拋竿 🎣";me.bubbleUntil=performance.now()+2600;
+    addFloat("小湖在下面，站在湖邊按 🎣",me.x,me.y-128,2600);
+    return;
+  }
+  if(startCast(me)){
+    me.bubble="拋竿！等魚咬餌…";me.bubbleUntil=performance.now()+2000;
+    npcJoinFish=true;
+    send({t:"fishcast"});
+  }
+}
+function updateFish(now){
+  [me,partner].forEach(c=>{
+    if(!c.fish)return;
+    if(c.fish.state==="wait"&&now>=c.fish.biteAt){
+      c.fish.state="bite";c.fish.biteUntil=now+950;
+      c.bubble="！";c.bubbleUntil=now+950;
+    }else if(c.fish.state==="bite"&&now>c.fish.biteUntil){
+      missFish(c,"魚把餌吃掉跑了…",true);
+    }
+  });
+  const biting=!!(me.fish&&me.fish.state==="bite");
+  $("btnFish").classList.toggle("biting",biting);
+  $("btnFish").textContent=biting?"❗":"🎣";
+}
+function resetFishing(){
+  me.fish=null;partner.fish=null;me.fishCount=0;partner.fishCount=0;
+  npcJoinFish=false;fishCelebratingUntil=0;fishRound=1;floats=[];
+  $("fishBanner").classList.add("hidden");
+  updateFishHud();
+}
 
 /* ============ 畫面切換 ============ */
 function show(id){["scrTitle","scrMulti","scrWait"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
@@ -249,6 +381,26 @@ function drawScene(now){
   // 長椅
   ctx.fillStyle="#8a5a3a";ctx.fillRect(420,300,120,10);ctx.fillRect(420,322,120,10);
   ctx.fillRect(428,310,8,34);ctx.fillRect(524,310,8,34);
+  // 釣魚：浮標、魚線、咬餌水花
+  [me,partner].forEach(c=>{
+    if(!c.fish)return;
+    const f=c.fish;
+    ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(c.x+16,c.y-14);
+    ctx.quadraticCurveTo((c.x+f.bobX)/2,Math.min(c.y,f.bobY)-46,f.bobX,f.bobY);ctx.stroke();
+    ctx.strokeStyle="#8a5a3a";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(c.x+8,c.y-6);ctx.lineTo(c.x+24,c.y-30);ctx.stroke();
+    const dip=f.state==="bite"?3:Math.sin(now/300+c.x)*1.5;
+    ctx.fillStyle="#ff5f5f";ctx.beginPath();ctx.arc(f.bobX,f.bobY+dip,5,Math.PI,0);ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.bobX,f.bobY+dip,5,0,Math.PI);ctx.fill();
+    ctx.strokeStyle="rgba(191,224,255,.8)";ctx.lineWidth=2;
+    const rr=f.state==="bite"?10+((now/90)%14):8+Math.sin(now/500)*2;
+    ctx.beginPath();ctx.ellipse(f.bobX,f.bobY+3,rr,rr*0.36,0,0,7);ctx.stroke();
+    if(f.state==="bite"){
+      ctx.font="bold 30px sans-serif";ctx.textAlign="center";ctx.fillStyle="#ffd166";
+      ctx.fillText("！",f.bobX,f.bobY-22);
+    }
+  });
   // 角色（y 小的先畫）
   [me,partner].sort((a,b)=>a.y-b.y).forEach(c=>drawChar(c,now));
   // 愛心
@@ -259,6 +411,15 @@ function drawScene(now){
     ctx.globalAlpha=1-t*.6;
     ctx.fillText("♥",h.x+Math.sin(t*6+h.seed)*10,h.y-t*90);
     ctx.globalAlpha=1;
+  });
+  // 釣魚判定浮字
+  floats=floats.filter(f=>now<f.until);
+  floats.forEach(f=>{
+    ctx.font="bold 16px sans-serif";ctx.textAlign="center";
+    const w=ctx.measureText(f.text).width+22;
+    ctx.fillStyle="rgba(20,28,51,.88)";
+    ctx.beginPath();ctx.roundRect(f.x-w/2,f.y-18,w,27,13);ctx.fill();
+    ctx.fillStyle="#ffd9e6";ctx.fillText(f.text,f.x,f.y);
   });
   ctx.restore();
 }
@@ -417,6 +578,8 @@ function loop(now){
       me.y=Math.max(205,Math.min(WORLD.h-30,me.y+v.y/len*speed));
       me.dir=Math.abs(v.x)>Math.abs(v.y)?(v.x<0?"left":"right"):(v.y<0?"up":"down");
     }
+    if(me.moving&&me.fish)missFish(me,"收竿了",true);
+    updateFish(now);
     if(mode==="single")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
   }
@@ -426,7 +589,27 @@ function loop(now){
 requestAnimationFrame(loop);
 
 function npcStep(now,dt){
-  // 單人模式：咪嚕 NPC 慢慢逛，靠近哲瑋時停下來
+  // 單人模式：咪嚕 NPC 慢慢逛；哲瑋開始釣魚後她會走來湖邊陪釣，比誰先三隻
+  if(partner.fish){
+    partner.moving=false;
+    if(partner.fish.state==="bite"&&now>=partner.fish.biteAt+partner.fish.npcReact)reel(partner);
+    return;
+  }
+  if(npcJoinFish&&now>=fishCelebratingUntil){
+    const spot={x:600,y:452};
+    const dd=Math.hypot(spot.x-partner.x,spot.y-partner.y);
+    if(dd>16){
+      const dx=spot.x-partner.x,dy=spot.y-partner.y,l=dd||1,s=0.13*dt;
+      partner.x+=dx/l*s;partner.y+=dy/l*s;partner.moving=true;
+      partner.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?"left":"right"):(dy<0?"up":"down");
+      return;
+    }
+    partner.moving=false;partner.dir="down";
+    if(now>=npcFishCooldownUntil&&startCast(partner)){
+      partner.bubble="我也來釣 🎣";partner.bubbleUntil=now+2000;
+    }
+    return;
+  }
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12){
@@ -529,8 +712,9 @@ function setupConn(c,isHost){
       me.x=WORLD.w/2+60;partner.x=WORLD.w/2-60;
     }
     me.y=partner.y=WORLD.h/2;
-    enterGame(isHost?"雙人連線 ♥ 房間 "+myCode:"雙人連線 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit});
+    resetFishing();
+    enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
@@ -572,8 +756,19 @@ function onData(d){
     partner.outfit=validOutfit(partner.who,d.outfit);
     partner.bubble="換上「"+OUTFITS[partner.who][partner.outfit].name+"」✨";
     partner.bubbleUntil=performance.now()+2600;
+  }else if(d.t==="fishcast"){
+    startCast(partner);
+    partner.bubble="拋竿！🎣";partner.bubbleUntil=performance.now()+2000;
+  }else if(d.t==="fishcatch"){
+    const idx=Number.isInteger(d.fish)&&d.fish>=0&&d.fish<FISH.length?d.fish:0;
+    const size=Math.max(1,Math.min(300,Math.round(+d.size)||10));
+    partner.fishCount=Number.isInteger(d.count)?Math.max(0,Math.min(3,d.count)):Math.min(3,partner.fishCount+1);
+    showCatch(partner,idx,size);
+  }else if(d.t==="fishmiss"){
+    if(partner.fish)missFish(partner,"跑掉了…",false);
   }else if(d.t==="hello"){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
+    if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
     sendPos(true);
   }
@@ -633,6 +828,7 @@ function backToTitle(){
   setWho(me,"zw");setWho(partner,"ml");
   me.x=WORLD.w/2-60;partner.x=WORLD.w/2+60;me.y=partner.y=WORLD.h/2;
   me.bubble=partner.bubble="";
+  resetFishing();
   show("scrTitle");
 }
 
@@ -640,7 +836,8 @@ function backToTitle(){
 $("btnSingle").onclick=()=>{
   cleanupPeer();mode="single";closeWardrobe();
   setWho(me,"zw");setWho(partner,"ml");
-  enterGame("單人模式 ♥ 咪嚕陪你逛");
+  resetFishing();
+  enterGame("單人 ♥ 咪嚕陪逛");
 };
 $("btnMulti").onclick=()=>{closeWardrobe();setMsg($("multiMsg"),"");show("scrMulti");};
 $("btnBack").onclick=()=>show("scrTitle");
@@ -659,6 +856,11 @@ $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&wardrobeOpen)closeWardrobe();});
+$("btnFish").onclick=()=>tryFish();
+addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key.toLowerCase()==="f")tryFish();
+});
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
   me.bubble="♥";me.bubbleUntil=performance.now()+1600;
@@ -680,7 +882,8 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,version:"v2"};
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v3"};
+updateFishHud();
 resize();
 </script>
 </body>
