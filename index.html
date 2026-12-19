@@ -107,6 +107,10 @@
   .calWishBtn{min-width:0;padding:10px 6px;font-size:14px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
   .calWishBtn.sel{background:#ff7aa8;box-shadow:0 3px 0 #c94f7c}
   #calNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v9 一起看流星 */
+  #btnMeteor{background:#33407a;box-shadow:0 4px 0 #222a4a;font-size:24px}
+  #btnMeteor.shining{background:#ffd166;box-shadow:0 4px 0 #c9972f;animation:fishPulse .3s infinite alternate}
+  #meteorHud{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;background:rgba(20,28,51,.94);border:2px solid #ffd166;border-radius:18px;padding:9px 18px;font-size:14.5px;font-weight:700;text-align:center;max-width:92vw;line-height:1.55;pointer-events:none;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -116,7 +120,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v8 · 給你看我的日曆</div>
+    <div class="verpill">v9 · 這次一起看流星</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -126,6 +130,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnMeteor" aria-label="一起看流星">☄️</button>
       <button class="abtn" id="btnCal" aria-label="日曆">📅</button>
       <button class="abtn" id="btnConcert" aria-label="演唱會">🎶</button>
       <button class="abtn" id="btnFish" aria-label="釣魚">🎣</button>
@@ -143,6 +148,7 @@
 
   <div id="fishBanner" class="hidden"></div>
   <div id="concertHud" class="hidden"></div>
+  <div id="meteorHud" class="hidden"></div>
   <button id="btnBeat" class="hidden">買票！</button>
   <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
 
@@ -187,11 +193,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本<br>☄️ 右邊草地毯子按 ☄️：躺著等流星，兩人同時喊到才算一起看到</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v8 · 給你看我的日曆 📅 每日一頁</div>
+    <div class="verpill">v9 · 這次一起看流星 ☄️ 躺草地等流星雨</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -1058,6 +1064,237 @@ function drawCalendar(now){
   ctx.beginPath();ctx.roundRect(CAL.x-w/2,CAL.y+54,w,22,11);ctx.fill();
   ctx.fillStyle="#ffd9e6";ctx.fillText(label,CAL.x,CAL.y+69);
 }
+
+/* ============ v9「這次一起看流星」 ============ */
+/* 依據（查證摘要，原文不進公開 repo）：流星是兩人反覆出現的線——
+   2023-12-14 雙子座流星雨，她說要去海邊看，他說好孤單、想跟去，
+   她叫他躺操場看；她家會找地方躺路邊／草地整晚看流星，他也曾把床
+   拉到陽台躺著看。之後她多次去追流星，他問自己排第幾個才被找、
+   要她拍漂亮流星給他看、追問看到幾顆（她曾回看到 3 顆）。
+   2025-04-22 她說今天有流星雨，他說一起看，她把流星直播貼給他；
+   2026-12-14 她開車去追星，他在直播裡看到好多顆，她現場卻說根本
+   看不到。所以玩法不是泛用許願：兩人躺同一張草地毯子，流星劃過時
+   兩邊都要即時按 ☄️ 喊到，才算「一起看到」；只有一人看到，
+   就「拍下來傳給對方」；每一起看到 3 顆，一起許個願。 */
+const BLANKET={x:770,y:455};
+let wasNearBlanket=false,partnerMeteor={together:0,photo:0};
+const meteor={on:false,endsAt:0,nextSpawnAt:0,cur:null,seq:0,
+  sessionTogether:0,sessionPhoto:0,sessionMiss:0,npcSpotAt:0,hudSecond:-1};
+function meteorStore(k){try{return Math.max(0,Math.min(99999,parseInt(localStorage.getItem("zwml-meteor-"+k),10)||0));}catch(e){return 0;}}
+function meteorSave(k,v){try{localStorage.setItem("zwml-meteor-"+k,String(Math.max(0,Math.min(99999,v))));}catch(e){}}
+function myMeteor(){return{together:meteorStore("together"),photo:meteorStore("photo")};}
+function meteorCounts(){const m=myMeteor();return{together:Math.max(m.together,partnerMeteor.together),photo:Math.max(m.photo,partnerMeteor.photo)};}
+function sendMeteorCounts(){const m=myMeteor();send({t:"meteor",phase:"counts",together:m.together,photo:m.photo});}
+function nearBlanket(c){return Math.hypot(c.x-BLANKET.x,c.y-BLANKET.y)<112;}
+function meteorHudText(now){
+  const left=Math.max(0,Math.ceil((meteor.endsAt-now)/1000));
+  return "☄️ 流星雨中（剩 "+left+" 秒）\n一起看到 "+meteor.sessionTogether+" 顆 · 拍到 "+meteor.sessionPhoto+" 張"+
+    "\n流星劃過按 ☄️ 喊「有流星！」\n兩人都喊到才算一起看到 ♥";
+}
+function syncMeteorUi(now){
+  $("meteorHud").classList.toggle("hidden",!meteor.on);
+  if(meteor.on)$("meteorHud").textContent=meteorHudText(now||performance.now());
+  $("btnMeteor").classList.toggle("shining",!!(meteor.on&&meteor.cur&&!meteor.cur.resolved));
+}
+function blanketStep(now){
+  const near=nearBlanket(me);
+  if(near&&!wasNearBlanket&&concert.phase==="idle"&&!meteor.on){
+    const c=meteorCounts();
+    me.bubble=me.who==="ml"?"躺草地看流星 ☄️":"這次我排第幾個？😂";
+    me.bubbleUntil=now+3200;
+    addFloat("☄️ 按 ☄️ 躺下等流星雨（一起看到 ×"+c.together+" · 拍到 ×"+c.photo+"）",BLANKET.x,BLANKET.y-92,3400);
+  }
+  wasNearBlanket=near;
+}
+function startMeteor(fromRemote){
+  if(!mode||concert.phase!=="idle"||meteor.on)return false;
+  if(!fromRemote&&!nearBlanket(me)){
+    me.bubble="毯子在右邊草地，躺過去再看 ☄️";me.bubbleUntil=performance.now()+2800;
+    addFloat("☄️ 草地毯子在右邊，躺著等流星",me.x,me.y-128,2800);
+    return false;
+  }
+  const now=performance.now();
+  Object.assign(meteor,{on:true,endsAt:now+75000,nextSpawnAt:now+1200,cur:null,
+    sessionTogether:0,sessionPhoto:0,sessionMiss:0,npcSpotAt:0,hudSecond:-1});
+  charOf("ml").bubble="我要去看流星！☄️";charOf("ml").bubbleUntil=now+2800;
+  charOf("zw").bubble="這次一起看，不看直播了 ♥";charOf("zw").bubbleUntil=now+2800;
+  if(!fromRemote)send({t:"meteor",phase:"start"});
+  syncMeteorUi(now);
+  return true;
+}
+function spawnMeteor(){
+  const now=performance.now(),big=Math.random()<0.2;
+  meteor.seq++;
+  meteor.cur={id:meteor.seq,x:120+Math.random()*560,y:36+Math.random()*70,
+    vx:0.34+Math.random()*0.16,vy:0.13+Math.random()*0.07,big:big,
+    born:now,until:now+(big?2600:1800),mySpot:0,partnerSpot:0,resolved:false};
+  meteor.npcSpotAt=(mode==="single"&&Math.random()<0.82)?now+450+Math.random()*750:0;
+  const c=meteor.cur;
+  send({t:"meteor",phase:"spawn",id:c.id,x:Math.round(c.x),y:Math.round(c.y),
+    vx:+c.vx.toFixed(3),vy:+c.vy.toFixed(3),big:big});
+  syncMeteorUi(now);
+}
+function applyRemoteMeteor(d){
+  if(!meteor.on)return;
+  const now=performance.now(),big=!!d.big;
+  const cl=(v,lo,hi,def)=>Number.isFinite(+v)?Math.max(lo,Math.min(hi,+v)):def;
+  meteor.cur={id:Number.isInteger(d.id)?Math.max(0,Math.min(999999,d.id)):0,
+    x:cl(d.x,40,900,300),y:cl(d.y,20,160,60),
+    vx:cl(d.vx,0.1,0.8,0.4),vy:cl(d.vy,0.03,0.4,0.16),big:big,
+    born:now,until:now+(big?2600:1800),mySpot:0,partnerSpot:0,resolved:false};
+  syncMeteorUi(now);
+}
+function meteorClaimEnd(c){
+  const first=Math.min(c.mySpot||Infinity,c.partnerSpot||Infinity);
+  return Math.max(c.until,first===Infinity?0:first+1700);
+}
+function pressMeteor(){
+  if(!mode||concert.phase!=="idle")return false;
+  if(!meteor.on)return startMeteor(false);
+  const now=performance.now(),c=meteor.cur;
+  if(!c||c.resolved||now>meteorClaimEnd(c)){
+    me.bubble="還沒出現，躺好等…🌌";me.bubbleUntil=now+1800;
+    return true;
+  }
+  if(c.mySpot)return true;
+  c.mySpot=now;
+  me.bubble=c.big?"超大顆的！☄️":"有流星！☄️";me.bubbleUntil=now+2200;
+  beep(1180,.16,"sine",.1);
+  send({t:"meteor",phase:"spot",id:c.id});
+  if(mode==="single"&&!c.partnerSpot&&Math.random()<0.75)
+    meteor.npcSpotAt=Math.min(meteor.npcSpotAt||Infinity,now+350+Math.random()*700);
+  checkMeteorResolve(now);
+  return true;
+}
+function partnerSpotMeteor(id){
+  const c=meteor.cur,now=performance.now();
+  if(!meteor.on||!c||c.resolved||c.id!==id||c.partnerSpot)return;
+  if(now>meteorClaimEnd(c))return;
+  c.partnerSpot=now;
+  partner.bubble=c.big?"超大顆的！☄️":"有流星！☄️";partner.bubbleUntil=now+2200;
+  checkMeteorResolve(now);
+}
+function checkMeteorResolve(now){
+  const c=meteor.cur;
+  if(!c||c.resolved)return;
+  if(c.mySpot&&c.partnerSpot){resolveMeteor(now);return;}
+  if(now>meteorClaimEnd(c))resolveMeteor(now);
+}
+function resolveMeteor(now){
+  const c=meteor.cur;if(!c||c.resolved)return;
+  c.resolved=true;
+  const ml=charOf("ml"),zw=charOf("zw");
+  if(c.mySpot&&c.partnerSpot){
+    meteor.sessionTogether++;
+    meteorSave("together",meteorStore("together")+1);
+    const total=meteorCounts().together;
+    spawnHearts(me);spawnHearts(partner);
+    beep(880,.2,"sine",.12);setTimeout(()=>beep(1320,.24,"sine",.1),140);
+    addFloat("☄️ 一起看到了！"+(c.big?"超大顆的！":"")+"累計 "+total+" 顆 ♥",480,150,3400);
+    ml.bubble="一起看到了 ♥";ml.bubbleUntil=now+2800;
+    zw.bubble="這次不是看直播了 😂";zw.bubbleUntil=now+2800;
+    if(meteor.sessionTogether%3===0){
+      const banner=$("fishBanner");
+      banner.textContent="🌠 看到 "+meteor.sessionTogether+" 顆了！一起許個願 ♥\n（下次流星雨也要一起躺草地）";
+      banner.classList.remove("hidden");
+      setTimeout(()=>banner.classList.add("hidden"),4200);
+      ml.bubble="許願：下次還要一起看 ☄️";ml.bubbleUntil=now+3600;
+      zw.bubble="許願：我排第一個 ♥";zw.bubbleUntil=now+3600;
+    }
+    sendMeteorCounts();
+  }else if(c.mySpot||c.partnerSpot){
+    meteor.sessionPhoto++;
+    meteorSave("photo",meteorStore("photo")+1);
+    const whoSaw=c.mySpot?me:partner,whoMissed=c.mySpot?partner:me;
+    whoSaw.bubble="拍下來傳給你 📸";whoSaw.bubbleUntil=now+3000;
+    whoMissed.bubble="我沒看到…傳給我看 ☄️";whoMissed.bubbleUntil=now+3000;
+    addFloat("📸 只有一人看到，拍下來傳給對方（拍到 ×"+meteorCounts().photo+"）",480,150,3400);
+    sendMeteorCounts();
+  }else{
+    meteor.sessionMiss++;
+    addFloat("☄️ 飛過去了…下一顆要喊快一點",480,150,2600);
+    ml.bubble="根本看不到 😭";ml.bubbleUntil=now+2400;
+  }
+  meteor.cur=null;
+  meteor.nextSpawnAt=now+2600+Math.random()*3200;
+  syncMeteorUi(now);
+}
+function endMeteor(){
+  const c=meteorCounts();
+  meteor.on=false;meteor.cur=null;
+  const banner=$("fishBanner");
+  banner.textContent="☄️ 流星雨結束：一起看到 "+meteor.sessionTogether+" 顆 · 拍到 "+meteor.sessionPhoto+" 張"+
+    "\n累計一起看到 ×"+c.together+" ♥ 回家路上小心喔";
+  banner.classList.remove("hidden");
+  setTimeout(()=>banner.classList.add("hidden"),4800);
+  charOf("ml").bubble="回家路上小心喔 ☄️";charOf("ml").bubbleUntil=performance.now()+3400;
+  charOf("zw").bubble="下次還要一起躺草地 ♥";charOf("zw").bubbleUntil=performance.now()+3400;
+  syncMeteorUi();
+}
+function resetMeteor(){
+  meteor.on=false;meteor.cur=null;meteor.npcSpotAt=0;
+  partnerMeteor={together:0,photo:0};
+  syncMeteorUi();
+}
+function meteorStep(now){
+  blanketStep(now);
+  if(!meteor.on)return;
+  const sec=Math.ceil((meteor.endsAt-now)/1000);
+  if(sec!==meteor.hudSecond){meteor.hudSecond=sec;syncMeteorUi(now);}
+  if(now>=meteor.endsAt){
+    if(meteor.cur&&!meteor.cur.resolved)resolveMeteor(now);
+    endMeteor();return;
+  }
+  // 單人：咪嚕 NPC 先喊（她總是先發現流星的那個）
+  if(mode==="single"&&meteor.cur&&meteor.npcSpotAt&&now>=meteor.npcSpotAt){
+    meteor.npcSpotAt=0;
+    partnerSpotMeteor(meteor.cur.id);
+  }
+  if(meteor.cur)checkMeteorResolve(now);
+  // 只有 host／單人負責生流星，guest 等同步（避免兩邊看到不同顆）
+  if(!meteor.cur&&mode!=="guest"&&now>=meteor.nextSpawnAt)spawnMeteor();
+}
+function drawBlanket(now){
+  const x=BLANKET.x,y=BLANKET.y;
+  // 格紋毯子（躺草地看流星的那張）
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.05);
+  for(let i=0;i<6;i++)for(let j=0;j<3;j++){
+    ctx.fillStyle=(i+j)%2?"#a85a7a":"#f2d7e0";
+    ctx.fillRect(-84+i*28,-30+j*22,28,22);
+  }
+  ctx.strokeStyle="#7a3a56";ctx.lineWidth=3;ctx.strokeRect(-84,-30,168,66);
+  // 兩個枕頭
+  ctx.fillStyle="#fff3e0";
+  ctx.beginPath();ctx.roundRect(-76,-24,42,20,8);ctx.fill();
+  ctx.beginPath();ctx.roundRect(34,-24,42,20,8);ctx.fill();
+  ctx.font="15px sans-serif";ctx.textAlign="center";
+  ctx.fillText("♥",-55,-9);ctx.fillText("☄️",55,-9);
+  ctx.restore();
+  const c=meteorCounts();
+  const label=meteor.on?"☄️ 流星雨中…躺好喊有流星":"☄️ 一起看到 ×"+c.together+" · 拍到 ×"+c.photo;
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const w=ctx.measureText(label).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(x-w/2,y+42,w,22,11);ctx.fill();
+  ctx.fillStyle="#ffe9b8";ctx.fillText(label,x,y+57);
+}
+function drawMeteor(now){
+  const c=meteor.cur;
+  if(!c||c.resolved)return;
+  const t=now-c.born,x=c.x+c.vx*t,y=c.y+c.vy*t;
+  const len=c.big?150:100;
+  const grad=ctx.createLinearGradient(x,y,x-len,y-len*0.42);
+  grad.addColorStop(0,"rgba(255,255,230,.95)");
+  grad.addColorStop(0.35,"rgba(255,209,102,.75)");
+  grad.addColorStop(1,"rgba(255,209,102,0)");
+  ctx.strokeStyle=grad;ctx.lineWidth=c.big?7:4.5;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-len,y-len*0.42);ctx.stroke();
+  ctx.fillStyle="#fffbe8";
+  ctx.beginPath();ctx.arc(x,y,c.big?8:5.5,0,7);ctx.fill();
+  ctx.font=(c.big?"26px":"19px")+" sans-serif";ctx.textAlign="center";
+  ctx.fillText("☄️",x+14,y-12);
+}
+
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
   const scale=Math.min(W/WORLD.w,H/WORLD.h);
@@ -1090,6 +1327,7 @@ function drawScene(now){
   ctx.fillStyle="#ffffff";
   for(let i=0;i<60;i++){const sx=(i*167)%WORLD.w,sy=(i*53)%150;ctx.globalAlpha=.4+.6*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,3,3);}
   ctx.globalAlpha=1;
+  drawMeteor(now);
   ctx.fillStyle="#2e6b4f";ctx.fillRect(0,180,WORLD.w,WORLD.h-180);
   ctx.fillStyle="#357a59";ctx.fillRect(0,180,WORLD.w,14);
   // 小湖
@@ -1120,6 +1358,7 @@ function drawScene(now){
   ctx.globalAlpha=1;
   drawWall(now);
   drawCalendar(now);
+  drawBlanket(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -1322,6 +1561,7 @@ function loop(now){
     posterStep(now);
     wallStep(now);
     calendarStep(now);
+    meteorStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -1455,16 +1695,16 @@ function setupConn(c,isHost){
       me.x=WORLD.w/2+60;partner.x=WORLD.w/2-60;
     }
     me.y=partner.y=WORLD.h/2;
-    resetFishing();resetConcert();resetCalSession();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();
+    connected=false;resetConcert();resetCalSession();resetMeteor();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -1531,6 +1771,14 @@ function onData(d){
           if(calOpen)renderCalendar();checkCalComplete();}
       }
     }
+  }else if(d.t==="meteor"){
+    if(d.phase==="start")startMeteor(true);
+    else if(d.phase==="spawn")applyRemoteMeteor(d);
+    else if(d.phase==="spot"&&Number.isInteger(d.id))partnerSpotMeteor(d.id);
+    else if(d.phase==="counts"){
+      const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(99999,v)):0;
+      partnerMeteor={together:cl(d.together),photo:cl(d.photo)};
+    }
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -1539,7 +1787,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();sendCalPages();
+    sendCollection();sendCalPages();sendMeteorCounts();
     sendPos(true);
   }
 }
@@ -1593,7 +1841,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -1605,7 +1853,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();
@@ -1639,6 +1887,7 @@ $("btnWallConcert").onclick=()=>{
 };
 $("btnConcert").onclick=()=>startConcert(false);
 $("btnCal").onclick=()=>calOpen?closeCalendar():openCalendar();
+$("btnMeteor").onclick=()=>pressMeteor();
 $("btnCalClose").onclick=closeCalendar;
 (function(){
   const b=$("btnBeat");
@@ -1663,6 +1912,7 @@ addEventListener("keyup",e=>{
 addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT")return;
   if(e.key.toLowerCase()==="f")tryFish();
+  if(e.key.toLowerCase()==="m")pressMeteor();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -1685,11 +1935,14 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v8",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v9",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
-  setCalDateOverride:v=>{calDateOverride=v;resetCalendarProgress();}};
+  setCalDateOverride:v=>{calDateOverride=v;resetCalendarProgress();},
+  BLANKET,nearBlanket,startMeteor,pressMeteor,meteor,meteorCounts,myMeteor,resetMeteor,
+  spawnMeteor:()=>spawnMeteor(),partnerSpotMeteor,
+  setMeteorEndsAt:v=>{meteor.endsAt=v;}};
 updateFishHud();
 resize();
 </script>
