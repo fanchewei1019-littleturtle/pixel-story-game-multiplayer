@@ -74,7 +74,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v3 釣魚</div>
+    <div class="verpill">v4 演唱會籌備中</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -121,11 +121,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 演唱會海報牆出現了，走近看看</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v3 · 釣到三隻算不算？</div>
+    <div class="verpill">v4 · 研究版：隔著牆一起聽（籌備中）</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -351,6 +351,19 @@ addEventListener("resize",resize);
 const trees=[[90,110],[220,80],[820,100],[700,150],[140,500],[850,480],[480,90],[60,320],[900,300]];
 const flowers=[];for(let i=0;i<70;i++)flowers.push([40+((i*137)%880),120+((i*89)%470),["#ffb3c9","#fff3a6","#c9b3ff"][i%3]]);
 
+/* ============ v4 研究版：演唱會海報牆（v5「隔著牆一起聽」籌備中） ============ */
+const POSTER={x:250,y:268};
+function nearPoster(c){return Math.hypot(c.x-POSTER.x,c.y-(POSTER.y+34))<86;}
+let wasNearPoster=false;
+function posterStep(now){
+  const near=nearPoster(me);
+  if(near&&!wasNearPoster){
+    me.bubble=me.who==="ml"?"下一場一起聽！🥭🎶":"這次不要再隔著牆聽了 😂";
+    me.bubbleUntil=now+3000;
+    addFloat("🥭🎶 演唱會籌備中：隔著牆一起聽",POSTER.x,POSTER.y-64,3000);
+  }
+  wasNearPoster=near;
+}
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
   const scale=Math.min(W/WORLD.w,H/WORLD.h);
@@ -381,6 +394,18 @@ function drawScene(now){
   // 長椅
   ctx.fillStyle="#8a5a3a";ctx.fillRect(420,300,120,10);ctx.fillRect(420,322,120,10);
   ctx.fillRect(428,310,8,34);ctx.fillRect(524,310,8,34);
+  // v4 演唱會海報牆：芒果黃海報 + 音符，v5 舞台預告
+  ctx.fillStyle="#5a4230";ctx.fillRect(POSTER.x-52,POSTER.y-58,8,92);ctx.fillRect(POSTER.x+44,POSTER.y-58,8,92);
+  ctx.fillStyle="#f6c453";ctx.fillRect(POSTER.x-56,POSTER.y-66,112,84);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(POSTER.x-48,POSTER.y-58,96,68);
+  ctx.font="30px sans-serif";ctx.textAlign="center";ctx.fillText("🥭",POSTER.x,POSTER.y-24);
+  ctx.font="bold 15px sans-serif";ctx.fillStyle="#7a4a12";
+  ctx.fillText("演唱會",POSTER.x,POSTER.y-2);
+  ctx.font="bold 12px sans-serif";ctx.fillStyle="#b06a1b";
+  ctx.fillText("籌備中 🎶",POSTER.x,POSTER.y+14);
+  ctx.font="16px sans-serif";ctx.fillStyle="#ffd9e6";
+  for(let i=0;i<3;i++){const ny=POSTER.y-78-((now/28+i*22)%44);ctx.globalAlpha=.9-((now/28+i*22)%44)/60;ctx.fillText("♪",POSTER.x-34+i*34,ny);}
+  ctx.globalAlpha=1;
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -580,6 +605,7 @@ function loop(now){
     }
     if(me.moving&&me.fish)missFish(me,"收竿了",true);
     updateFish(now);
+    posterStep(now);
     if(mode==="single")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
   }
@@ -882,7 +908,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v3"};
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v4",POSTER,nearPoster};
 updateFishHud();
 resize();
 </script>
