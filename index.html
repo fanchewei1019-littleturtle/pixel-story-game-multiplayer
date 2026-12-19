@@ -120,7 +120,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v9 · 這次一起看流星</div>
+    <div class="verpill">v10 · 研究版：交換日記</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -193,11 +193,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本<br>☄️ 右邊草地毯子按 ☄️：躺著等流星，兩人同時喊到才算一起看到</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本<br>☄️ 右邊草地毯子按 ☄️：躺著等流星，兩人同時喊到才算一起看到<br>📓 長椅旁的交換日記本：她寫滿滿、他畫圖回覆，最後一頁寫滿才能看（v11 籌備中）</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v9 · 這次一起看流星 ☄️ 躺草地等流星雨</div>
+    <div class="verpill">v10 · 研究版：交換日記 📓 最後一頁鎖著</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -1295,6 +1295,62 @@ function drawMeteor(now){
   ctx.fillText("☄️",x+14,y-12);
 }
 
+/* ============ v10 研究版「交換日記」預告 ============ */
+/* 依據（查證摘要，原文不進公開 repo）：2025-05-27 咪嚕分享她和朋友輪流寫的
+   筆記本、拿到都很開心，哲瑋說想寫跟咪嚕出去玩的故事、約好買一本來交換，
+   她還開玩笑要買有密碼的；2025-06-03 她寫了日記本、要他拿到了慢慢看，
+   笑說再寫下去就變成她自己的日記、不用換了；2025-06-08 他看完寫了回覆，
+   卻需要時間作畫——筆快沒水、沒有膠帶貼紙，她說她都會隨身攜帶；
+   2025-06-17 她寫得很快、寫完就想馬上丟給他，他主要畫圖加回覆，
+   評價要寫在日記裡不在聊天裡講，她說要送他彩虹筆；
+   2025-07-24 她花快一小時寫旅行日記，內容多半是好吃好棒好讚，
+   最後一頁要整本寫滿才能看，每頁只寫一個字的偷吃步被他否決、要寫滿滿。
+   所以 v11 不是泛用留言板：是「本子在誰手上誰才能寫、她寫字他畫圖、
+   寫完傳給對方、最後一頁鎖到寫滿」的輪流交換。設計詳見 ROADMAP.md。 */
+const DIARY={x:620,y:365};
+function nearDiary(c){return Math.hypot(c.x-DIARY.x,c.y-(DIARY.y+26))<92;}
+let wasNearDiary=false;
+function diaryStep(now){
+  const near=nearDiary(me);
+  if(near&&!wasNearDiary&&concert.phase==="idle"&&!meteor.on){
+    me.bubble=me.who==="ml"?"寫完就想馬上丟給你 📓":"我要回家拿色筆畫畫 🎨";
+    me.bubbleUntil=now+3200;
+    addFloat("📓 交換日記本（v11 籌備中）",DIARY.x,DIARY.y-84,3400);
+  }
+  wasNearDiary=near;
+}
+function drawDiary(now){
+  const x=DIARY.x,y=DIARY.y;
+  // 木箱小桌
+  ctx.fillStyle="#8a5a3a";ctx.fillRect(x-46,y+18,92,12);
+  ctx.fillStyle="#6e452a";ctx.fillRect(x-40,y+30,10,30);ctx.fillRect(x+30,y+30,10,30);
+  ctx.fillStyle="#a06a42";ctx.fillRect(x-46,y+18,92,4);
+  // 交換日記本（粉紅封面、微微晃動像在等人翻開）
+  const bob=Math.sin(now/700)*1.6;
+  ctx.save();ctx.translate(x-8,y+bob);ctx.rotate(-.06);
+  ctx.fillStyle="#ff8fb5";ctx.beginPath();ctx.roundRect(-34,-30,68,52,6);ctx.fill();
+  ctx.strokeStyle="#c94f7c";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle="#fff6fa";ctx.fillRect(-26,-22,52,36);
+  ctx.strokeStyle="#f3b8cd";ctx.lineWidth=2;
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-20,-13+i*9);ctx.lineTo(20,-13+i*9);ctx.stroke();}
+  ctx.font="17px sans-serif";ctx.textAlign="center";ctx.fillStyle="#ff5f8f";
+  ctx.fillText("♥",0,4);
+  // 最後一頁的小鎖
+  ctx.font="15px sans-serif";ctx.fillText("🔒",24,-18);
+  ctx.restore();
+  // 彩虹筆（她說要送他的那支）
+  ctx.save();ctx.translate(x+38,y+8);ctx.rotate(.7);
+  const rainbow=["#ff5f5f","#ffa53c","#ffd93c","#5fc95f","#4a90d9","#9b6dd6"];
+  rainbow.forEach((col,i)=>{ctx.fillStyle=col;ctx.fillRect(-3,-22+i*6,6,6);});
+  ctx.fillStyle="#f2d7a0";ctx.beginPath();ctx.moveTo(-3,14);ctx.lineTo(3,14);ctx.lineTo(0,22);ctx.fill();
+  ctx.restore();
+  const label="📓 交換日記 · 最後一頁 🔒";
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const w=ctx.measureText(label).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(x-w/2,y+62,w,22,11);ctx.fill();
+  ctx.fillStyle="#ffd9e6";ctx.fillText(label,x,y+77);
+}
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
   const scale=Math.min(W/WORLD.w,H/WORLD.h);
@@ -1359,6 +1415,7 @@ function drawScene(now){
   drawWall(now);
   drawCalendar(now);
   drawBlanket(now);
+  drawDiary(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -1562,6 +1619,7 @@ function loop(now){
     wallStep(now);
     calendarStep(now);
     meteorStep(now);
+    diaryStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -1935,14 +1993,14 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v9",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v10",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
   setCalDateOverride:v=>{calDateOverride=v;resetCalendarProgress();},
   BLANKET,nearBlanket,startMeteor,pressMeteor,meteor,meteorCounts,myMeteor,resetMeteor,
   spawnMeteor:()=>spawnMeteor(),partnerSpotMeteor,
-  setMeteorEndsAt:v=>{meteor.endsAt=v;}};
+  setMeteorEndsAt:v=>{meteor.endsAt=v;},DIARY,nearDiary};
 updateFishHud();
 resize();
 </script>
