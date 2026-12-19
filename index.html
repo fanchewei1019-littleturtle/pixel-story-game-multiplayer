@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>哲瑋 ♥ 咪嚕 連線小天地</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E♥%3C/text%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%;background:#1b2440;color:#fff;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
@@ -38,6 +39,26 @@
   #chatbar button{min-width:0;padding:12px 20px;font-size:15px}
   #toast{position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:30;background:rgba(20,28,51,.92);border:1px solid #ff7aa8;border-radius:16px;padding:14px 20px;font-size:15px;text-align:center;max-width:86vw;line-height:1.6}
   #toast button{min-width:0;padding:8px 20px;font-size:14px;margin-top:10px}
+  #btnWardrobe{background:#7a5aa8;box-shadow:0 4px 0 #543d78;font-size:24px}
+  .verpill{font-size:12px;opacity:.75;background:rgba(20,28,51,.6);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px}
+  /* 衣櫃面板 */
+  #wardrobe{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:82dvh;overflow-y:auto;background:rgba(20,28,51,.96);border:2px solid #ff7aa8;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #wardrobe h2{margin:0 34px 8px 0;font-size:19px;text-align:left}
+  #btnWardrobeClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  #wardrobeTabs{display:flex;gap:8px;margin-bottom:10px}
+  #wardrobeTabs button{min-width:0;flex:1;padding:9px 0;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  #wardrobeTabs button.sel{background:#ff7aa8;box-shadow:0 3px 0 #c94f7c}
+  #wardrobeTabs button:disabled{opacity:.4}
+  #wardrobeMain{display:flex;gap:12px;align-items:flex-start}
+  #wardrobePreview{flex:0 0 104px;text-align:center}
+  #previewCanvas{width:104px;height:128px;background:linear-gradient(180deg,#2b3a6b,#2e6b4f);border-radius:14px;border:1px solid rgba(255,255,255,.3)}
+  #previewName{font-size:13px;margin-top:5px;color:#ffd9e6;line-height:1.4}
+  #previewWhy{font-size:11.5px;margin-top:3px;color:#c9d4ff;line-height:1.45}
+  #outfitGrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .outfitBtn{min-width:0;padding:9px 6px;font-size:13.5px;background:#2b3a6b;box-shadow:0 3px 0 #1b2440;border:2px solid transparent;line-height:1.35}
+  .outfitBtn.sel{border-color:#ffd166;background:#3d4f8a}
+  .outfitBtn .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 2px;vertical-align:-1px;border:1px solid rgba(255,255,255,.5)}
+  #wardrobeNote{font-size:12px;opacity:.75;margin:10px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -46,6 +67,7 @@
 
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
+    <div class="verpill">v2 換衣服</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -55,6 +77,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnWardrobe" aria-label="換衣服">👕</button>
       <button class="abtn" id="btnHeart" aria-label="傳愛心">♥</button>
       <button class="abtn" id="btnChat" aria-label="聊天">💬</button>
     </div>
@@ -67,12 +90,33 @@
 
   <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
 
+  <!-- 衣櫃（v2 換衣服） -->
+  <div id="wardrobe" class="hidden" role="dialog" aria-label="換衣服">
+    <h2>👕 換衣服</h2>
+    <button id="btnWardrobeClose" aria-label="關閉衣櫃">✖</button>
+    <div id="wardrobeTabs">
+      <button id="tabZW">哲瑋</button>
+      <button id="tabML">咪嚕</button>
+    </div>
+    <div id="wardrobeMain">
+      <div id="wardrobePreview">
+        <canvas id="previewCanvas" width="208" height="256"></canvas>
+        <div id="previewName"></div>
+        <div id="previewWhy"></div>
+      </div>
+      <div id="outfitGrid"></div>
+    </div>
+    <p id="wardrobeNote"></p>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地（雙人 MVP）<br>一起走走、傳愛心、聊聊天</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
+    <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
+    <div class="verpill">v2 · 換衣服系統</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -106,6 +150,7 @@ const $=id=>document.getElementById(id);
 const canvas=$("game"),ctx=canvas.getContext("2d");
 const WORLD={w:960,h:640};
 let mode=null;            // 'single' | 'host' | 'guest'
+let wardrobeOpen=false,wardrobeWho="zw";
 let peer=null,conn=null,myCode=null,connected=false,leaving=false;
 let lastSend=0,lastPosSent={x:-1,y:-1,dir:"",moving:false};
 const PEER_PREFIX="zwml-room-";
@@ -115,9 +160,37 @@ const PEER_OPTS=_qs.get("peerhost")
   ?{host:_qs.get("peerhost"),port:+(_qs.get("peerport")||9000),path:"/myapp",debug:0}
   :{debug:0};
 
-function mkChar(name,x,y,colors){return{name,x,y,dir:"down",moving:false,frame:0,bubble:"",bubbleUntil:0,colors}}
-const me  =mkChar("哲瑋",WORLD.w/2-60,WORLD.h/2,{hair:"#3a2e28",skin:"#ffd9b3",top:"#3f7f5f",bottom:"#33507a"});
-const partner=mkChar("咪嚕",WORLD.w/2+60,WORLD.h/2,{hair:"#5a3a2a",skin:"#ffe3c4",top:"#ff8fb3",bottom:"#7a4a8a"});
+/* ============ v2 換衣服：服裝資料 ============ */
+/* 每套：name 名稱、top 上衣、bottom 下身、acc 配件種類、accColor 配件色 */
+const OUTFITS={
+  zw:[
+    {name:"綠色的海",     top:"#3f7f5f",bottom:"#33507a",acc:"none",     accColor:"#3f7f5f",why:"他喜歡的綠色的海"},
+    {name:"溪邊釣魚裝",   top:"#2a6ea8",bottom:"#4a5a3a",acc:"fisherHat",accColor:"#c9b078",why:"第一次聊天就聊到釣魚，後來她也陪他釣"},
+    {name:"烏龜綠帽T",    top:"#4caf7d",bottom:"#3a6b4f",acc:"turtle",   accColor:"#2e7d5b",why:"他的烏龜，她還問過傑尼是不是烏龜"},
+    {name:"魔法學院風",   top:"#3a2e4a",bottom:"#2b2440",acc:"scarf",    accColor:"#a8323e",why:"他愛哈利波特，她說看不下去的拌嘴回憶"},
+    {name:"烤肉圍裙",     top:"#f0e6d2",bottom:"#33507a",acc:"apron",    accColor:"#c94f3e",why:"從公館到嘉義，一起吃過的烤肉"},
+    {name:"聯名睡衣",     top:"#33407a",bottom:"#222a4a",acc:"nightcap", accColor:"#4a5aa8",why:"她慫恿他買的聯名睡衣，說比手燈酷"},
+  ],
+  ml:[
+    {name:"小粉紅日常",   top:"#ff8fb3",bottom:"#7a4a8a",acc:"bow",      accColor:"#ff5f96",why:"她的小粉紅"},
+    {name:"藍色洋裝",     top:"#5a93c9",bottom:"#3a6ea8",acc:"dress",    accColor:"#bfe0ff",why:"她喜歡藍色，天空跟大海的顏色"},
+    {name:"貓耳帽T",      top:"#ffb3c9",bottom:"#8a6aa8",acc:"catears",  accColor:"#ff8fb3",why:"她說自己是貓派"},
+    {name:"芒果醬黃",     top:"#ffc93c",bottom:"#7a9a4a",acc:"leaf",     accColor:"#4a9a5a",why:"她是芒果醬的粉絲"},
+    {name:"做蛋糕圍裙",   top:"#fff3e0",bottom:"#a85a7a",acc:"apron",    accColor:"#ff8fb3",why:"她做蛋糕的手藝，第一次見面的生日蛋糕"},
+    {name:"國小運動服睡衣",top:"#f2f2f2",bottom:"#33507a",acc:"gym",      accColor:"#3a6ea8",why:"她表妹到現在還穿她的國小運動服當睡衣"},
+  ],
+};
+const WHO_NAME={zw:"哲瑋",ml:"咪嚕"};
+const WHO_BASE={zw:{hair:"#3a2e28",skin:"#ffd9b3"},ml:{hair:"#5a3a2a",skin:"#ffe3c4"}};
+function validOutfit(who,n){return Number.isInteger(n)&&n>=0&&n<OUTFITS[who].length?n:0;}
+function loadOutfit(who){try{return validOutfit(who,parseInt(localStorage.getItem("zwml-outfit-"+who),10));}catch(e){return 0;}}
+function saveOutfit(who,n){try{localStorage.setItem("zwml-outfit-"+who,String(n));}catch(e){}}
+
+function mkChar(who,x,y){return{who,name:WHO_NAME[who],x,y,dir:"down",moving:false,frame:0,bubble:"",bubbleUntil:0,outfit:loadOutfit(who)}}
+const me=mkChar("zw",WORLD.w/2-60,WORLD.h/2);
+const partner=mkChar("ml",WORLD.w/2+60,WORLD.h/2);
+function setWho(c,who){c.who=who;c.name=WHO_NAME[who];c.outfit=loadOutfit(who);}
+function outfitOf(c){return OUTFITS[c.who][validOutfit(c.who,c.outfit)];}
 let hearts=[]; // {x,y,vy,until,from}
 let npcTarget=null,npcWaitUntil=0;
 
@@ -182,44 +255,114 @@ function drawScene(now){
   hearts=hearts.filter(h=>now<h.until);
   hearts.forEach(h=>{
     const t=1-(h.until-now)/2200;
-    ctx.font="26px sans-serif";ctx.textAlign="center";
+    ctx.font="26px sans-serif";ctx.textAlign="center";ctx.fillStyle="#ff7aa8";
     ctx.globalAlpha=1-t*.6;
     ctx.fillText("♥",h.x+Math.sin(t*6+h.seed)*10,h.y-t*90);
     ctx.globalAlpha=1;
   });
   ctx.restore();
 }
-function drawChar(c,now){
+function drawChar(c,now,g,opts){
+  g=g||ctx;opts=opts||{};
+  const o=outfitOf(c),base=WHO_BASE[c.who];
   const bob=c.moving?Math.abs(Math.sin(now/110))*4:Math.sin(now/600+c.x)*1.2;
   const x=c.x,y=c.y-bob;
-  ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(c.x,c.y+26,20,6,0,0,7);ctx.fill();
+  if(!opts.noShadow){g.fillStyle="rgba(0,0,0,.3)";g.beginPath();g.ellipse(c.x,c.y+26,20,6,0,0,7);g.fill();}
   const legSwing=c.moving?Math.sin(now/110)*7:0;
-  ctx.fillStyle=c.colors.bottom;
-  ctx.fillRect(x-13,y+8+Math.max(0,legSwing)*0,11,18-Math.abs(legSwing)*.4);
-  ctx.fillRect(x+2,y+8,11,18-Math.abs(legSwing)*.4);
-  ctx.fillStyle="#333";ctx.fillRect(x-14,y+24-Math.abs(legSwing)*.4,13,5);ctx.fillRect(x+1,y+24-Math.abs(legSwing)*.4,13,5);
-  ctx.fillStyle=c.colors.top;ctx.fillRect(x-16,y-16,32,26);
-  ctx.fillStyle=c.colors.skin;ctx.fillRect(x-21,y-12,7,18);ctx.fillRect(x+14,y-12,7,18);
-  ctx.fillRect(x-13,y-40,26,26);
-  ctx.fillStyle=c.colors.hair;ctx.fillRect(x-14,y-44,28,12);
-  if(c.name==="咪嚕"){ctx.fillRect(x-16,y-40,6,26);ctx.fillRect(x+10,y-40,6,26);}
-  ctx.fillStyle="#222";
-  if(c.dir!=="up"){ctx.fillRect(x-7,y-28,4,5);ctx.fillRect(x+3,y-28,4,5);}
-  ctx.fillStyle="#ff9db8";ctx.fillRect(x-12,y-21,5,4);ctx.fillRect(x+7,y-21,5,4);
-  // 名牌
-  ctx.font="bold 14px sans-serif";ctx.textAlign="center";
-  ctx.fillStyle="rgba(20,28,51,.7)";
-  const w=ctx.measureText(c.name).width+16;
-  ctx.beginPath();ctx.roundRect(x-w/2,y-72,w,20,10);ctx.fill();
-  ctx.fillStyle="#fff";ctx.fillText(c.name,x,y-58);
-  // 聊天泡泡
+  const legH=18-Math.abs(legSwing)*.4;
+  /* 烏龜殼背包（身體後面） */
+  if(o.acc==="turtle"){
+    g.fillStyle=o.accColor;g.beginPath();g.ellipse(x,y-2,24,20,0,0,7);g.fill();
+    g.fillStyle="#3f9a72";g.beginPath();g.ellipse(x,y-2,17,14,0,0,7);g.fill();
+    g.strokeStyle="#256b4c";g.lineWidth=2;
+    g.beginPath();g.moveTo(x-17,y-2);g.lineTo(x+17,y-2);g.moveTo(x,y-16);g.lineTo(x,y+12);g.stroke();
+  }
+  /* 腿 / 洋裝裙 */
+  if(o.acc==="dress"){
+    g.fillStyle=o.bottom;
+    g.beginPath();g.moveTo(x-13,y+2);g.lineTo(x+13,y+2);g.lineTo(x+21,y+26);g.lineTo(x-21,y+26);g.closePath();g.fill();
+    g.fillStyle=base.skin;g.fillRect(x-11,y+24,8,7);g.fillRect(x+3,y+24,8,7);
+    g.fillStyle="#333";g.fillRect(x-13,y+29,12,5);g.fillRect(x+1,y+29,12,5);
+  }else{
+    g.fillStyle=o.bottom;
+    g.fillRect(x-13,y+8,11,legH);
+    g.fillRect(x+2,y+8,11,legH);
+    g.fillStyle="#333";g.fillRect(x-14,y+8+legH-2,13,5);g.fillRect(x+1,y+8+legH-2,13,5);
+  }
+  /* 上衣 + 手臂 */
+  g.fillStyle=o.top;g.fillRect(x-16,y-16,32,26);
+  g.fillStyle=base.skin;g.fillRect(x-21,y-12,7,18);g.fillRect(x+14,y-12,7,18);
+  if(o.acc==="apron"){
+    g.fillStyle=o.accColor;g.fillRect(x-12,y-10,24,22);
+    g.fillStyle="rgba(255,255,255,.85)";g.fillRect(x-12,y-10,24,4);
+    g.font="13px sans-serif";g.textAlign="center";g.fillText("♥",x,y+6);
+  }
+  if(o.acc==="scarf"){
+    for(let i=0;i<4;i++){g.fillStyle=i%2?"#d8a03c":o.accColor;g.fillRect(x-15+i*8,y-18,8,7);}
+    g.fillStyle=o.accColor;g.fillRect(x+6,y-11,8,16);
+    g.fillStyle="#d8a03c";g.fillRect(x+6,y-3,8,4);
+  }
+  if(o.acc==="gym"){
+    g.fillStyle=o.accColor;g.fillRect(x-16,y-14,32,6);g.fillRect(x-16,y-2,32,4);
+    g.fillStyle="#ff8fb3";g.font="12px sans-serif";g.textAlign="center";g.fillText("♥",x,y+9);
+  }
+  if(o.acc==="nightcap"){
+    g.fillStyle="#fff6c9";
+    [[-9,-6],[6,-12],[0,2],[-4,-14]].forEach(pt=>g.fillRect(x+pt[0],y+pt[1],3,3));
+  }
+  /* 頭 + 頭髮 */
+  g.fillStyle=base.skin;g.fillRect(x-13,y-40,26,26);
+  g.fillStyle=base.hair;g.fillRect(x-14,y-44,28,12);
+  if(c.who==="ml"){g.fillRect(x-16,y-40,6,26);g.fillRect(x+10,y-40,6,26);}
+  g.fillStyle="#222";
+  if(c.dir!=="up"){g.fillRect(x-7,y-28,4,5);g.fillRect(x+3,y-28,4,5);}
+  g.fillStyle="#ff9db8";g.fillRect(x-12,y-21,5,4);g.fillRect(x+7,y-21,5,4);
+  /* 頭部配件 */
+  if(o.acc==="fisherHat"){
+    g.fillStyle=o.accColor;g.fillRect(x-21,y-46,42,6);g.fillRect(x-13,y-56,26,11);
+    g.fillStyle="#8a7a4a";g.fillRect(x-13,y-48,26,3);
+  }else if(o.acc==="nightcap"){
+    g.fillStyle=o.accColor;
+    g.beginPath();g.moveTo(x-14,y-42);g.lineTo(x+14,y-42);g.lineTo(x+22,y-58);g.closePath();g.fill();
+    g.fillStyle="#fff6c9";g.beginPath();g.arc(x+23,y-58,5,0,7);g.fill();
+  }else if(o.acc==="catears"){
+    g.fillStyle=o.accColor;
+    g.beginPath();g.moveTo(x-14,y-42);g.lineTo(x-12,y-56);g.lineTo(x-3,y-44);g.closePath();g.fill();
+    g.beginPath();g.moveTo(x+14,y-42);g.lineTo(x+12,y-56);g.lineTo(x+3,y-44);g.closePath();g.fill();
+    g.fillStyle="#fff";
+    g.beginPath();g.moveTo(x-11,y-45);g.lineTo(x-10,y-52);g.lineTo(x-6,y-45);g.closePath();g.fill();
+    g.beginPath();g.moveTo(x+11,y-45);g.lineTo(x+10,y-52);g.lineTo(x+6,y-45);g.closePath();g.fill();
+  }else if(o.acc==="bow"||o.acc==="dress"){
+    g.fillStyle=o.acc==="bow"?o.accColor:"#ff5f96";
+    g.beginPath();g.moveTo(x+8,y-46);g.lineTo(x+20,y-52);g.lineTo(x+20,y-40);g.closePath();g.fill();
+    g.beginPath();g.moveTo(x+8,y-46);g.lineTo(x-2,y-52);g.lineTo(x-2,y-40);g.closePath();g.fill();
+    g.beginPath();g.arc(x+8,y-46,4,0,7);g.fill();
+  }else if(o.acc==="leaf"){
+    g.fillStyle=o.accColor;
+    g.beginPath();g.ellipse(x+13,y-48,9,4.5,-.6,0,7);g.fill();
+    g.fillStyle="#ffc93c";g.beginPath();g.arc(x+7,y-44,4,0,7);g.fill();
+  }else if(o.acc==="star"){
+    g.fillStyle=o.accColor;g.font="17px sans-serif";g.textAlign="center";
+    g.fillText("★",x+14,y-40);
+  }else if(o.acc==="turtle"){
+    g.fillStyle=o.accColor;g.fillRect(x-14,y-48,28,6);
+    g.fillStyle="#ffd166";g.beginPath();g.arc(x,y-45,4,0,7);g.fill();
+  }
+  if(opts.noName)return;
+  /* 名牌 */
+  g.font="bold 14px sans-serif";g.textAlign="center";
+  g.fillStyle="rgba(20,28,51,.7)";
+  const w=g.measureText(c.name).width+16;
+  g.beginPath();g.roundRect(x-w/2,y-72,w,20,10);g.fill();
+  g.fillStyle="#fff";g.fillText(c.name,x,y-58);
+  /* 聊天泡泡 */
   if(c.bubble&&now<c.bubbleUntil){
-    ctx.font="15px sans-serif";
-    const bw=Math.min(230,ctx.measureText(c.bubble).width+24);
-    ctx.fillStyle="#ffffff";
-    ctx.beginPath();ctx.roundRect(x-bw/2,y-112,bw,30,12);ctx.fill();
-    ctx.beginPath();ctx.moveTo(x-6,y-82);ctx.lineTo(x+6,y-82);ctx.lineTo(x,y-72);ctx.fill();
-    ctx.fillStyle="#222";ctx.fillText(c.bubble,x,y-92,bw-16);
+    g.font="15px sans-serif";
+    const bw=Math.min(230,g.measureText(c.bubble).width+24);
+    g.fillStyle="#ffffff";
+    g.beginPath();g.roundRect(x-bw/2,y-112,bw,30,12);g.fill();
+    g.beginPath();g.moveTo(x-6,y-82);g.lineTo(x+6,y-82);g.lineTo(x,y-72);g.fill();
+    g.fillStyle="#222";g.fillText(c.bubble,x,y-92,bw-16);
   }
 }
 
@@ -252,6 +395,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
+  if(wardrobeOpen)return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -295,6 +439,71 @@ function npcStep(now,dt){
   partner.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?"left":"right"):(dy<0?"up":"down");
 }
 
+/* ============ v2 衣櫃 ============ */
+function charOf(who){return me.who===who?me:partner;}
+function canDress(who){
+  if(mode==="host"||mode==="guest")return me.who===who; // 雙人只能換自己的
+  return true; // 標題 / 單人：兩人都能換
+}
+function applyOutfit(who,n,opts){
+  opts=opts||{};
+  const c=charOf(who);
+  c.outfit=validOutfit(who,n);
+  if(opts.save!==false)saveOutfit(who,c.outfit);
+  if(opts.announce){
+    c.bubble="換上「"+OUTFITS[who][c.outfit].name+"」✨";
+    c.bubbleUntil=performance.now()+2600;
+  }
+  if(opts.sync&&(mode==="host"||mode==="guest"))send({t:"outfit",outfit:c.outfit});
+  if(wardrobeOpen)renderWardrobe();
+  return c.outfit;
+}
+function renderWardrobe(){
+  const who=wardrobeWho,c=charOf(who);
+  $("tabZW").classList.toggle("sel",who==="zw");
+  $("tabML").classList.toggle("sel",who==="ml");
+  $("tabZW").disabled=!canDress("zw");
+  $("tabML").disabled=!canDress("ml");
+  const grid=$("outfitGrid");grid.innerHTML="";
+  OUTFITS[who].forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="outfitBtn"+(c.outfit===i?" sel":"");
+    b.dataset.outfit=i;
+    b.innerHTML='<span class="sw" style="background:'+o.top+'"></span><span class="sw" style="background:'+o.bottom+'"></span><span class="sw" style="background:'+o.accColor+'"></span><br>'+o.name;
+    b.onclick=()=>applyOutfit(who,i,{announce:true,sync:true});
+    grid.appendChild(b);
+  });
+  $("previewName").textContent=WHO_NAME[who]+" · "+OUTFITS[who][c.outfit].name;
+  $("previewWhy").textContent=OUTFITS[who][c.outfit].why;
+  $("wardrobeNote").textContent=(mode==="host"||mode==="guest")
+    ?"雙人連線中只能換自己的衣服，換好對方馬上看得到 ♥"
+    :"單人模式兩人都能換；雙人連線時換裝會即時同步給對方 ♥";
+  drawPreview();
+}
+function drawPreview(){
+  const pc=$("previewCanvas"),g=pc.getContext("2d");
+  g.clearRect(0,0,pc.width,pc.height);
+  const c=charOf(wardrobeWho);
+  const ghost={who:c.who,name:c.name,x:104,y:124,dir:"down",moving:false,bubble:"",bubbleUntil:0,outfit:c.outfit};
+  g.save();g.scale(1.9,1.9);g.translate(-49,-42);
+  drawChar(ghost,performance.now(),g,{noName:true,noShadow:true});
+  g.restore();
+}
+let previewTimer=null;
+function openWardrobe(who){
+  wardrobeWho=canDress(who||me.who)?(who||me.who):me.who;
+  wardrobeOpen=true;
+  $("wardrobe").classList.remove("hidden");
+  renderWardrobe();
+  clearInterval(previewTimer);
+  previewTimer=setInterval(()=>{if(wardrobeOpen)drawPreview();},120);
+}
+function closeWardrobe(){
+  wardrobeOpen=false;
+  $("wardrobe").classList.add("hidden");
+  clearInterval(previewTimer);
+}
+
 /* ============ 連線（PeerJS / WebRTC） ============ */
 function genCode(){
   const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";
@@ -313,17 +522,15 @@ function setupConn(c,isHost){
     connected=true;
     mode=isHost?"host":"guest";
     if(isHost){
-      me.name="哲瑋";partner.name="咪嚕";
+      setWho(me,"zw");setWho(partner,"ml");
       me.x=WORLD.w/2-60;partner.x=WORLD.w/2+60;
     }else{
-      me.name="咪嚕";partner.name="哲瑋";
+      setWho(me,"ml");setWho(partner,"zw");
       me.x=WORLD.w/2+60;partner.x=WORLD.w/2-60;
-      me.colors={hair:"#5a3a2a",skin:"#ffe3c4",top:"#ff8fb3",bottom:"#7a4a8a"};
-      partner.colors={hair:"#3a2e28",skin:"#ffd9b3",top:"#3f7f5f",bottom:"#33507a"};
     }
     me.y=partner.y=WORLD.h/2;
     enterGame(isHost?"雙人連線 ♥ 房間 "+myCode:"雙人連線 ♥ 已加入");
-    send({t:"hello"});
+    send({t:"hello",outfit:me.outfit});
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
@@ -342,8 +549,8 @@ function send(obj){if(conn&&connected){try{conn.send(obj);}catch(e){}}}
 function sendPos(force){
   const now=performance.now();
   if(!force&&now-lastSend<50)return;
-  const p={x:Math.round(me.x),y:Math.round(me.y),dir:me.dir,moving:me.moving};
-  if(!force&&p.x===lastPosSent.x&&p.y===lastPosSent.y&&p.dir===lastPosSent.dir&&p.moving===lastPosSent.moving)return;
+  const p={x:Math.round(me.x),y:Math.round(me.y),dir:me.dir,moving:me.moving,outfit:me.outfit};
+  if(!force&&p.x===lastPosSent.x&&p.y===lastPosSent.y&&p.dir===lastPosSent.dir&&p.moving===lastPosSent.moving&&p.outfit===lastPosSent.outfit)return;
   lastSend=now;lastPosSent=p;
   send({t:"pos",...p});
 }
@@ -355,12 +562,19 @@ function onData(d){
     partner.y=Math.max(0,Math.min(WORLD.h,+d.y||0));
     partner.dir=["up","down","left","right"].includes(d.dir)?d.dir:"down";
     partner.moving=!!d.moving;
+    if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
   }else if(d.t==="heart"){
     spawnHearts(partner);
     partner.bubble="♥";partner.bubbleUntil=performance.now()+1600;
   }else if(d.t==="chat"&&typeof d.text==="string"){
     partner.bubble=d.text.slice(0,40);partner.bubbleUntil=performance.now()+4200;
+  }else if(d.t==="outfit"){
+    partner.outfit=validOutfit(partner.who,d.outfit);
+    partner.bubble="換上「"+OUTFITS[partner.who][partner.outfit].name+"」✨";
+    partner.bubbleUntil=performance.now()+2600;
   }else if(d.t==="hello"){
+    if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
+    send({t:"outfit",outfit:me.outfit});
     sendPos(true);
   }
 }
@@ -414,11 +628,9 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;
+  cleanupPeer();mode=null;closeWardrobe();
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
-  me.name="哲瑋";partner.name="咪嚕";
-  me.colors={hair:"#3a2e28",skin:"#ffd9b3",top:"#3f7f5f",bottom:"#33507a"};
-  partner.colors={hair:"#5a3a2a",skin:"#ffe3c4",top:"#ff8fb3",bottom:"#7a4a8a"};
+  setWho(me,"zw");setWho(partner,"ml");
   me.x=WORLD.w/2-60;partner.x=WORLD.w/2+60;me.y=partner.y=WORLD.h/2;
   me.bubble=partner.bubble="";
   show("scrTitle");
@@ -426,11 +638,11 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";
-  me.name="哲瑋";partner.name="咪嚕";
+  cleanupPeer();mode="single";closeWardrobe();
+  setWho(me,"zw");setWho(partner,"ml");
   enterGame("單人模式 ♥ 咪嚕陪你逛");
 };
-$("btnMulti").onclick=()=>{setMsg($("multiMsg"),"");show("scrMulti");};
+$("btnMulti").onclick=()=>{closeWardrobe();setMsg($("multiMsg"),"");show("scrMulti");};
 $("btnBack").onclick=()=>show("scrTitle");
 $("btnHost").onclick=hostGame;
 $("btnJoin").onclick=joinGame;
@@ -441,6 +653,12 @@ $("btnCopy").onclick=async()=>{
   catch(e){setMsg($("waitMsg"),"複製失敗，請手動把房間碼傳給她。",true);}
 };
 $("btnLeave").onclick=backToTitle;
+$("btnWardrobe").onclick=()=>wardrobeOpen?closeWardrobe():openWardrobe(me.who);
+$("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
+$("btnWardrobeClose").onclick=closeWardrobe;
+$("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
+$("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&wardrobeOpen)closeWardrobe();});
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
   me.bubble="♥";me.bubbleUntil=performance.now()+1600;
@@ -462,7 +680,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},me,partner,hearts:()=>hearts,genCode};
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,version:"v2"};
 resize();
 </script>
 </body>
