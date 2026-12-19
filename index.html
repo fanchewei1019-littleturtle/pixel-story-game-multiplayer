@@ -45,6 +45,7 @@
   @keyframes fishPulse{from{transform:scale(1)}to{transform:scale(1.14)}}
   #fishHud{white-space:nowrap}
   #fishBanner{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:28;background:rgba(20,28,51,.94);border:2px solid #ffd166;border-radius:18px;padding:14px 22px;font-size:17px;font-weight:700;text-align:center;max-width:88vw;line-height:1.6;pointer-events:none}
+  @media (max-height:720px){.abtn{width:54px;height:54px;font-size:22px}#actions{gap:7px}}
   @media (max-width:560px){#hud .verpill{display:none}#hudStatus{font-size:12px;padding:6px 10px}#fishHud{font-size:12px;padding:6px 10px}}
   .verpill{font-size:12px;opacity:.75;background:rgba(20,28,51,.6);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px}
   /* 衣櫃面板 */
@@ -83,6 +84,29 @@
   #wallPanel .wallBtns{display:flex;gap:8px}
   #wallPanel .wallBtns button{min-width:0;flex:1;padding:11px 0;font-size:15px}
   #wallNote{font-size:12px;opacity:.75;margin:10px 0 0;line-height:1.5}
+  /* v8 日曆每日一頁 */
+  #btnCal{background:#e85a7a;box-shadow:0 4px 0 #b03a56;font-size:24px}
+  #calPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #e85a7a;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #calPanel h2{margin:0 34px 8px 0;font-size:19px}
+  #btnCalClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .calPage{background:#fff8ec;color:#2b2440;border-radius:14px;padding:10px 14px;text-align:center;margin-bottom:10px;position:relative}
+  .calPage .calMonth{background:#e85a7a;color:#fff;font-weight:800;border-radius:8px;padding:3px 0;margin:-2px -6px 4px}
+  .calPage .calDay{font-size:52px;font-weight:800;line-height:1.05}
+  .calPage .calSub{font-size:12.5px;color:#8a6a7a;line-height:1.5}
+  .calPage .calPaper{display:inline-block;margin-top:6px;padding:3px 14px;border-radius:6px;font-size:13px;font-weight:700;transform:rotate(-2deg)}
+  #calStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  #tearBar{position:relative;height:28px;background:#2b3a6b;border:1px solid rgba(255,255,255,.3);border-radius:999px;margin:0 0 10px;overflow:hidden}
+  #tearZone{position:absolute;top:0;bottom:0;background:rgba(255,217,60,.55);border-left:2px dashed #ffd93c;border-right:2px dashed #ffd93c}
+  #tearMarker{position:absolute;top:2px;bottom:2px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 6px #ffd93c}
+  #btnTear{width:100%;margin-bottom:10px}
+  .calColors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .calColorBtn{min-width:0;padding:10px 6px;font-size:14px;color:#2b2440;box-shadow:0 3px 0 rgba(0,0,0,.35);line-height:1.4}
+  .calColorBtn small{display:block;font-size:11px;opacity:.75;font-weight:400}
+  .calColorBtn.sel{outline:3px solid #fff}
+  .calWishes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .calWishBtn{min-width:0;padding:10px 6px;font-size:14px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  .calWishBtn.sel{background:#ff7aa8;box-shadow:0 3px 0 #c94f7c}
+  #calNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -92,7 +116,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v7 研究版 · 給你看我的日曆</div>
+    <div class="verpill">v8 · 給你看我的日曆</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -102,6 +126,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnCal" aria-label="日曆">📅</button>
       <button class="abtn" id="btnConcert" aria-label="演唱會">🎶</button>
       <button class="abtn" id="btnFish" aria-label="釣魚">🎣</button>
       <button class="abtn" id="btnWall" aria-label="回憶收集牆">🖼️</button>
@@ -152,14 +177,21 @@
     <p id="wallNote"></p>
   </div>
 
+  <!-- 日曆每日一頁（v8） -->
+  <div id="calPanel" class="hidden" role="dialog" aria-label="給你看我的日曆">
+    <h2>📅 給你看我的日曆</h2>
+    <button id="btnCalClose" aria-label="關閉日曆">✖</button>
+    <div id="calBody"></div>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架：給你看我的日曆（v8 籌備中）</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v7 · 研究版：給你看我的日曆 📅</div>
+    <div class="verpill">v8 · 給你看我的日曆 📅 每日一頁</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -733,23 +765,260 @@ function drawWall(now){
     ctx.fillText("還沒掛",tx,ty+50);
   }
 }
-/* ============ v7 研究版「給你看我的日曆」預告 ============ */
+/* ============ v8「給你看我的日曆」每日一頁 ============ */
 /* 依據（查證摘要，原文不進公開 repo）：2023-10-15 兩人剛認識，咪嚕第一天就
-   分享她的日曆（撕紙貼色紙、要寫的不多）；哲瑋之後常問「今天寫日曆了沒」，
-   還笑日曆先生偷懶；2025-03-14 她回憶當初願意加 LINE，是想給他看日曆；
-   2025-07-04 她想丟掉 2023 年日曆，他急著說怎麼可以丟掉。
-   v8 設計見 ROADMAP：每日一頁、兩人一起撕頁貼色紙、把頁收回日曆本。 */
+   分享她的日曆（撕紙貼色紙、要寫的不多，她喜歡藍色、那天選了黃色紙）；
+   哲瑋之後常問「今天寫日曆了沒」、笑日曆先生偷懶；2023-10-25 她笑說日曆
+   是她的小本本、會記他的罪刑；2024-01-01 最後一頁要計畫今年，她說 0、
+   他說一起計畫；2025-03-14 她回憶當初願意加 LINE，是想給他看日曆；
+   2025-03-26 他的日曆停在十月沒翻頁被她唸；2025-07-04 她想丟掉 2023 年
+   日曆，他急著阻止。所以玩法不是泛用簽到：咪嚕負責「給你看」與撕頁、
+   哲瑋負責提醒與貼色紙，兩半都完成才算今天這頁完成，撕下的頁收回
+   日曆本不丟掉——頁數就是兩人一起留下的日子。 */
 const CAL={x:175,y:415};
-let wasNearCal=false;
+const CAL_COLORS=[
+  {id:"yellow",name:"黃色紙",hex:"#ffd93c",why:"認識第一天她選的黃"},
+  {id:"blue",name:"藍色紙",hex:"#5a93c9",why:"她喜歡的天空與海"},
+  {id:"pink",name:"小粉紅紙",hex:"#ffb3c9",why:"她的小粉紅"},
+  {id:"green",name:"綠色紙",hex:"#7fc98a",why:"他喜歡的綠色的海"},
+];
+const CAL_WISHES=["一起去溪邊釣魚 🎣","一起聽演唱會 🥭","一起吃烤肉 🍖","一起翻日曆 📅"];
+let wasNearCal=false,calOpen=false,partnerCalPages=0,calDateOverride=null;
+let calTimer=null,calNpcTimer=null,calPagesCache=null;
+const cal={date:"",tear:false,quality:"",color:"",wishMe:"",wishPartner:"",done:false,
+  marker:0,dir:1,paperSince:0,nagged:false,practice:false,practiceStarted:false};
+function todayKey(){
+  if(calDateOverride)return calDateOverride;
+  const d=new Date(),z=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate());
+}
+function calIsRestDay(key){let h=0;for(const ch of key)h+=ch.charCodeAt(0);return h%5===0;}
+function calIsYearEnd(key){return key.endsWith("-12-31");}
+function loadCalPages(){
+  if(calPagesCache)return calPagesCache;
+  try{const v=JSON.parse(localStorage.getItem("zwml-cal-pages")||"{}");
+    calPagesCache=(v&&typeof v==="object"&&!Array.isArray(v))?v:{};}
+  catch(e){calPagesCache={};}
+  return calPagesCache;
+}
+function calPageCount(){return Object.keys(loadCalPages()).length;}
+function sendCalPages(){send({t:"calendar",phase:"pages",count:calPageCount()});}
+function resetCalendarProgress(){
+  cal.date=todayKey();cal.tear=false;cal.quality="";cal.color="";
+  cal.wishMe="";cal.wishPartner="";cal.done=false;cal.marker=0;cal.dir=1;
+  cal.paperSince=0;cal.nagged=false;cal.practiceStarted=false;
+  cal.practice=!!loadCalPages()[cal.date];
+}
+function ensureCalDate(){if(cal.date!==todayKey())resetCalendarProgress();}
 function nearCalendar(c){return Math.hypot(c.x-CAL.x,c.y-(CAL.y+52))<96;}
+function calColorOf(id){return CAL_COLORS.find(c=>c.id===id)||null;}
 function calendarStep(now){
   const near=nearCalendar(me);
-  if(near&&!wasNearCal&&concert.phase==="idle"){
+  if(near&&!wasNearCal&&concert.phase==="idle"&&!calOpen){
+    ensureCalDate();
     me.bubble=me.who==="ml"?"給你看我的日曆 📅":"你今天寫日曆了沒？";
     me.bubbleUntil=now+3200;
-    addFloat("📅 v8 籌備中：一起撕今天那一頁",CAL.x,CAL.y-76,3200);
+    addFloat(loadCalPages()[cal.date]
+      ?"📅 今天這頁已收好（日曆本 ×"+calPageCount()+" 頁，按 📅 練習）"
+      :"📅 按 📅 一起撕今天那一頁（日曆本 ×"+calPageCount()+" 頁）",CAL.x,CAL.y-76,3200);
   }
   wasNearCal=near;
+}
+function openCalendar(){
+  if(!mode||concert.phase!=="idle")return false;
+  ensureCalDate();
+  if(!nearCalendar(me)){
+    me.bubble="日曆架在左邊草地，走過去再撕 📅";me.bubbleUntil=performance.now()+2800;
+    addFloat("📅 日曆架在左邊草地",me.x,me.y-128,2800);
+    return false;
+  }
+  closeWardrobe();closeWall();
+  calOpen=true;
+  $("calPanel").classList.remove("hidden");
+  renderCalendar();
+  clearInterval(calTimer);
+  calTimer=setInterval(()=>{
+    if(!calOpen)return;
+    if(!cal.tear&&me.who==="ml"){
+      cal.marker+=cal.dir*2.4;
+      if(cal.marker>=100){cal.marker=100;cal.dir=-1;}
+      if(cal.marker<=0){cal.marker=0;cal.dir=1;}
+      const mk=$("tearMarker");if(mk)mk.style.left=cal.marker+"%";
+    }
+    if(cal.tear&&!cal.color&&cal.paperSince&&!cal.nagged&&performance.now()-cal.paperSince>12000){
+      cal.nagged=true;
+      const ml=charOf("ml");ml.bubble="你的日曆要翻頁！📅";ml.bubbleUntil=performance.now()+3000;
+      if(calOpen)renderCalendar();
+    }
+  },30);
+  scheduleNpcCal();
+  return true;
+}
+function closeCalendar(){
+  calOpen=false;
+  $("calPanel").classList.add("hidden");
+  clearInterval(calTimer);calTimer=null;
+}
+function resetCalSession(){
+  closeCalendar();
+  clearTimeout(calNpcTimer);calNpcTimer=null;
+  partnerCalPages=0;
+  resetCalendarProgress();
+}
+function scheduleNpcCal(){
+  clearTimeout(calNpcTimer);
+  if(mode!=="single"||cal.done)return;
+  if(loadCalPages()[cal.date]&&!cal.practiceStarted&&!cal.tear&&!cal.color)return; // 已收好：等玩家按練習
+  if(!cal.tear&&me.who==="zw"){
+    // 單人：咪嚕 NPC 負責「給你看」與撕頁，哲瑋等著貼色紙
+    calNpcTimer=setTimeout(()=>{
+      if(mode!=="single"||cal.tear)return;
+      partner.bubble="給你看我的日曆 📅";partner.bubbleUntil=performance.now()+3000;
+      applyTear("good",false);
+    },1400);
+  }else if(cal.tear&&!cal.color&&me.who==="ml"){
+    calNpcTimer=setTimeout(()=>{
+      if(mode!=="single"||cal.color)return;
+      applyPaper("blue",false);
+    },1400);
+  }
+}
+function tearCalendar(){
+  ensureCalDate();
+  if(cal.tear||me.who!=="ml")return false;
+  const rest=calIsRestDay(cal.date),half=rest?16:10,d=Math.abs(cal.marker-50);
+  const quality=d<=5?"perfect":d<=half?"good":"crooked";
+  applyTear(quality,true);
+  return true;
+}
+function applyTear(quality,mine){
+  ensureCalDate();
+  if(cal.tear)return;
+  cal.tear=true;cal.quality=quality;cal.paperSince=performance.now();cal.nagged=false;
+  const ml=charOf("ml"),zw=charOf("zw"),now=performance.now();
+  if(quality==="crooked"){
+    ml.bubble="撕歪了…小本本記一筆 📓";ml.bubbleUntil=now+3200;
+  }else{
+    ml.bubble=quality==="perfect"?"撕得超漂亮！✨":"撕下來了 📄";ml.bubbleUntil=now+3000;
+    zw.bubble="你今天寫日曆了沒？";zw.bubbleUntil=now+3000;
+  }
+  if(mine)send({t:"calendar",phase:"tear",quality:quality,date:cal.date});
+  else if(mode!=="single")addFloat("📅 咪嚕撕好今天那一頁了，換哲瑋貼色紙",CAL.x,CAL.y-76,3200);
+  if(calOpen)renderCalendar();
+  scheduleNpcCal();
+  checkCalComplete();
+}
+function pickCalColor(id){
+  ensureCalDate();
+  if(!cal.tear||cal.color||me.who!=="zw"||!calColorOf(id))return false;
+  applyPaper(id,true);
+  return true;
+}
+function applyPaper(id,mine){
+  ensureCalDate();
+  if(!cal.tear||cal.color||!calColorOf(id))return;
+  cal.color=id;
+  const zw=charOf("zw"),now=performance.now();
+  zw.bubble="貼上"+calColorOf(id).name+"了 ♥";zw.bubbleUntil=now+3000;
+  if(mine)send({t:"calendar",phase:"paper",color:id,date:cal.date});
+  else if(mode!=="single")addFloat("📅 哲瑋貼上"+calColorOf(id).name+"了",CAL.x,CAL.y-76,3200);
+  if(calOpen)renderCalendar();
+  checkCalComplete();
+}
+function pickWish(i){
+  ensureCalDate();
+  if(!calIsYearEnd(cal.date)||!cal.color||cal.wishMe!==""||!Number.isInteger(i)||i<0||i>=CAL_WISHES.length)return false;
+  cal.wishMe=i;
+  me.bubble="明年想"+CAL_WISHES[i];me.bubbleUntil=performance.now()+3200;
+  send({t:"calendar",phase:"wish",wish:i,date:cal.date});
+  if(mode==="single"&&cal.wishPartner===""){
+    cal.wishPartner=(i+1)%CAL_WISHES.length;
+    partner.bubble="那我選"+CAL_WISHES[cal.wishPartner];partner.bubbleUntil=performance.now()+3200;
+  }
+  if(calOpen)renderCalendar();
+  checkCalComplete();
+  return true;
+}
+function checkCalComplete(){
+  ensureCalDate();
+  if(cal.done||!cal.tear||!cal.color)return;
+  if(calIsYearEnd(cal.date)&&(cal.wishMe===""||cal.wishPartner===""))return;
+  cal.done=true;
+  const pages=loadCalPages();
+  if(!pages[cal.date]){
+    pages[cal.date]={color:cal.color,quality:cal.quality,
+      wishMe:cal.wishMe,wishPartner:cal.wishPartner};
+    try{localStorage.setItem("zwml-cal-pages",JSON.stringify(pages));}catch(e){}
+  }
+  const ml=charOf("ml"),zw=charOf("zw"),now=performance.now();
+  ml.bubble="收回日曆本，不丟掉 ♥";ml.bubbleUntil=now+3600;
+  zw.bubble="我們一起留下的日子 📅";zw.bubbleUntil=now+3600;
+  spawnHearts(me);spawnHearts(partner);
+  addFloat("📅 今天這頁收好了（日曆本 ×"+calPageCount()+" 頁）",CAL.x,CAL.y-76,3600);
+  sendCalPages();
+  if(calOpen)renderCalendar();
+}
+function renderCalendar(){
+  ensureCalDate();
+  const key=cal.date,parts=key.split("-"),rest=calIsRestDay(key),yearEnd=calIsYearEnd(key);
+  const saved=loadCalPages()[key];
+  const shownColor=calColorOf(cal.color)||(saved?calColorOf(saved.color):null);
+  let status;
+  if(cal.done||saved&&!cal.tear&&!cal.color){
+    status="今天這頁已經收回日曆本了 ♥\n日曆本裡有 "+calPageCount()+" 頁，都是我們一起留下的日子。\n（可以再撕一次練習，不會重複計數）";
+  }else if(!cal.tear){
+    status=me.who==="ml"
+      ?"換妳撕頁：白色記號跑到黃色虛線區時按「撕下來！」\n撕得漂亮，哲瑋才有色紙好貼。"
+      :"等咪嚕「給你看」並撕下今天那一頁…\n"+(mode==="single"?"她馬上就撕給你看 ♥":"她撕好會通知你貼色紙。");
+  }else if(!cal.color){
+    status=(cal.quality==="crooked"?"撕歪了一點，小本本記一筆 📓\n":"撕好了！")+
+      (me.who==="zw"?"換你貼色紙：選一張顏色貼上今天這頁。":"等哲瑋貼色紙…他再不動就要被唸翻頁了 😂");
+  }else if(yearEnd&&(cal.wishMe===""||cal.wishPartner==="")){
+    status="最後一頁要計畫明年——她說計畫是 0，他說一起計畫。\n兩人各選一個明年的小願望貼上去 ♥";
+  }else{
+    status="今天這頁完成了 ♥";
+  }
+  if(rest&&!cal.done)status="今天是日曆先生偷懶的休息日，不用寫什麼，撕頁就好 😴\n"+status;
+  if(yearEnd&&!cal.done)status="年末特別頁：一起計畫明年 🎆\n"+status;
+  const half=rest?16:10;
+  const alreadySaved=!!saved&&!cal.practiceStarted&&!cal.tear&&!cal.color&&!cal.done;
+  let html='<div class="calPage"><div class="calMonth">'+(+parts[1])+' 月</div>'+
+    '<div class="calDay">'+(+parts[2])+'</div>'+
+    '<div class="calSub">'+parts[0]+' 年 · '+(rest?"日曆先生偷懶休息日 😴":yearEnd?"一起計畫特別頁 🎆":"給你看我的日曆")+'</div>'+
+    (shownColor?'<span class="calPaper" style="background:'+shownColor.hex+'">'+shownColor.name+' ♥</span>':"")+
+    '</div><p id="calStatus"></p>';
+  if(alreadySaved){
+    html+='<button id="btnCalAgain" class="secondary" style="width:100%;margin-bottom:10px">再撕一次練習</button>';
+  }else if(!cal.tear){
+    html+='<div id="tearBar"><div id="tearZone" style="left:'+(50-half)+'%;width:'+(half*2)+'%"></div>'+
+      '<div id="tearMarker" style="left:'+cal.marker+'%"></div></div>'+
+      '<button id="btnTear"'+(me.who==="ml"?"":" disabled")+'>'+
+      (me.who==="ml"?"✂️ 撕下來！":"等咪嚕撕頁…")+'</button>';
+  }
+  if(cal.tear&&!cal.done){
+    html+='<div class="calColors">'+CAL_COLORS.map(c=>
+      '<button class="calColorBtn'+(cal.color===c.id?" sel":"")+'" data-color="'+c.id+'"'+
+      ' style="background:'+c.hex+'"'+((me.who==="zw"&&!cal.color)?"":" disabled")+'>'+
+      c.name+'<small>'+c.why+'</small></button>').join("")+'</div>';
+  }
+  if(yearEnd&&cal.color&&!cal.done){
+    html+='<div class="calWishes">'+CAL_WISHES.map((w,i)=>
+      '<button class="calWishBtn'+(cal.wishMe===i?" sel":"")+'" data-wish="'+i+'"'+
+      (cal.wishMe===""?"":" disabled")+'>'+w+'</button>').join("")+'</div>';
+  }
+  if(cal.done){
+    html+='<button id="btnCalAgain" class="secondary" style="width:100%;margin-bottom:10px">再撕一次練習</button>';
+  }
+  html+='<p id="calNote">日曆本已收好 '+calPageCount()+' 頁'+
+    ((mode==="host"||mode==="guest")?"（對方那本 "+partnerCalPages+" 頁）":"")+
+    '。同一天只計一頁；頁收回日曆本，不丟掉 ♥</p>';
+  $("calBody").innerHTML=html;
+  $("calStatus").textContent=status;
+  const bt=$("btnTear");if(bt)bt.onclick=()=>tearCalendar();
+  document.querySelectorAll(".calColorBtn").forEach(b=>b.onclick=()=>pickCalColor(b.dataset.color));
+  document.querySelectorAll(".calWishBtn").forEach(b=>b.onclick=()=>pickWish(+b.dataset.wish));
+  const ba=$("btnCalAgain");
+  if(ba)ba.onclick=()=>{resetCalendarProgress();cal.practiceStarted=true;renderCalendar();scheduleNpcCal();};
 }
 function drawCalendar(now){
   const d=new Date();
@@ -767,12 +1036,27 @@ function drawCalendar(now){
   [-26,-9,9,26].forEach(x=>{ctx.beginPath();ctx.arc(x,4,3,0,7);ctx.fill();});
   ctx.fillStyle="#2b2440";ctx.font="bold 40px sans-serif";
   ctx.fillText(String(d.getDate()),0,62);
-  // 撕紙貼上的色紙（她那天選了黃色；藍色是她喜歡的天空與海）
-  ctx.fillStyle="#ffd93c";ctx.save();ctx.translate(-22,74);ctx.rotate(-.12);ctx.fillRect(-11,-7,22,14);ctx.restore();
-  ctx.fillStyle="#5a93c9";ctx.save();ctx.translate(20,76);ctx.rotate(.1);ctx.fillRect(-11,-7,22,14);ctx.restore();
-  ctx.font="11px sans-serif";ctx.fillStyle="#8a6a7a";
-  ctx.fillText("給你看我的日曆",0,88);
+  // 撕紙貼上的色紙（今天貼的顏色；還沒貼就顯示她那天選的黃與她喜歡的藍）
+  ensureCalDate();
+  const saved=loadCalPages()[cal.date];
+  const todayColor=calColorOf(cal.color)||(saved?calColorOf(saved.color):null);
+  if(todayColor){
+    ctx.fillStyle=todayColor.hex;ctx.save();ctx.translate(0,76);ctx.rotate(-.06);ctx.fillRect(-20,-8,40,16);ctx.restore();
+    ctx.font="11px sans-serif";ctx.fillStyle="#2b2440";ctx.fillText("收好了 ♥",0,80);
+  }else{
+    ctx.fillStyle="#ffd93c";ctx.save();ctx.translate(-22,74);ctx.rotate(-.12);ctx.fillRect(-11,-7,22,14);ctx.restore();
+    ctx.fillStyle="#5a93c9";ctx.save();ctx.translate(20,76);ctx.rotate(.1);ctx.fillRect(-11,-7,22,14);ctx.restore();
+    ctx.font="11px sans-serif";ctx.fillStyle="#8a6a7a";
+    ctx.fillText("給你看我的日曆",0,88);
+  }
   ctx.restore();
+  // 日曆本頁數（收回不丟掉的那些頁）
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const label="📅 日曆本 ×"+calPageCount()+" 頁";
+  const w=ctx.measureText(label).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(CAL.x-w/2,CAL.y+54,w,22,11);ctx.fill();
+  ctx.fillStyle="#ffd9e6";ctx.fillText(label,CAL.x,CAL.y+69);
 }
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
@@ -1011,7 +1295,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -1171,16 +1455,16 @@ function setupConn(c,isHost){
       me.x=WORLD.w/2+60;partner.x=WORLD.w/2-60;
     }
     me.y=partner.y=WORLD.h/2;
-    resetFishing();resetConcert();
+    resetFishing();resetConcert();resetCalSession();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();
+    connected=false;resetConcert();resetCalSession();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -1233,6 +1517,20 @@ function onData(d){
     }
   }else if(d.t==="beat"){
     if(Number.isInteger(d.i)&&d.i>=0&&d.i<BEATS)concert.partnerHits[d.i]=true;
+  }else if(d.t==="calendar"){
+    if(d.phase==="pages"){
+      partnerCalPages=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(calOpen)renderCalendar();
+    }else if(typeof d.date==="string"&&d.date===todayKey()){
+      if(d.phase==="tear"&&["perfect","good","crooked"].includes(d.quality))applyTear(d.quality,false);
+      else if(d.phase==="paper"&&calColorOf(d.color))applyPaper(d.color,false);
+      else if(d.phase==="wish"&&Number.isInteger(d.wish)&&d.wish>=0&&d.wish<CAL_WISHES.length){
+        ensureCalDate();
+        if(cal.wishPartner===""){cal.wishPartner=d.wish;
+          partner.bubble="明年想"+CAL_WISHES[d.wish];partner.bubbleUntil=performance.now()+3200;
+          if(calOpen)renderCalendar();checkCalComplete();}
+      }
+    }
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -1241,7 +1539,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();
+    sendCollection();sendCalPages();
     sendPos(true);
   }
 }
@@ -1295,7 +1593,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -1307,7 +1605,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();
@@ -1329,7 +1627,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -1340,6 +1638,8 @@ $("btnWallConcert").onclick=()=>{
   addFloat("🥭 海報牆在左邊長椅旁",me.x,me.y-128,3000);
 };
 $("btnConcert").onclick=()=>startConcert(false);
+$("btnCal").onclick=()=>calOpen?closeCalendar():openCalendar();
+$("btnCalClose").onclick=closeCalendar;
 (function(){
   const b=$("btnBeat");
   const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
@@ -1385,7 +1685,11 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v7",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar};
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v8",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+  calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
+  get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
+  setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
+  setCalDateOverride:v=>{calDateOverride=v;resetCalendarProgress();}};
 updateFishHud();
 resize();
 </script>
