@@ -92,7 +92,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v6 回憶收集牆</div>
+    <div class="verpill">v7 研究版 · 給你看我的日曆</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -155,11 +155,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架：給你看我的日曆（v8 籌備中）</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v6 · 回憶收集牆：海報有地方貼了</div>
+    <div class="verpill">v7 · 研究版：給你看我的日曆 📅</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -733,6 +733,47 @@ function drawWall(now){
     ctx.fillText("還沒掛",tx,ty+50);
   }
 }
+/* ============ v7 研究版「給你看我的日曆」預告 ============ */
+/* 依據（查證摘要，原文不進公開 repo）：2023-10-15 兩人剛認識，咪嚕第一天就
+   分享她的日曆（撕紙貼色紙、要寫的不多）；哲瑋之後常問「今天寫日曆了沒」，
+   還笑日曆先生偷懶；2025-03-14 她回憶當初願意加 LINE，是想給他看日曆；
+   2025-07-04 她想丟掉 2023 年日曆，他急著說怎麼可以丟掉。
+   v8 設計見 ROADMAP：每日一頁、兩人一起撕頁貼色紙、把頁收回日曆本。 */
+const CAL={x:175,y:415};
+let wasNearCal=false;
+function nearCalendar(c){return Math.hypot(c.x-CAL.x,c.y-(CAL.y+52))<96;}
+function calendarStep(now){
+  const near=nearCalendar(me);
+  if(near&&!wasNearCal&&concert.phase==="idle"){
+    me.bubble=me.who==="ml"?"給你看我的日曆 📅":"你今天寫日曆了沒？";
+    me.bubbleUntil=now+3200;
+    addFloat("📅 v8 籌備中：一起撕今天那一頁",CAL.x,CAL.y-76,3200);
+  }
+  wasNearCal=near;
+}
+function drawCalendar(now){
+  const d=new Date();
+  const sway=Math.sin(now/800)*1.5;
+  // 木架
+  ctx.fillStyle="#5a4230";ctx.fillRect(CAL.x-44,CAL.y-52,8,104);ctx.fillRect(CAL.x+36,CAL.y-52,8,104);
+  ctx.fillRect(CAL.x-48,CAL.y-58,96,8);
+  // 日曆頁（撕頁式，頂部裝訂孔）
+  ctx.save();ctx.translate(CAL.x+sway,CAL.y-50);ctx.rotate(Math.sin(now/900)*0.015);
+  ctx.fillStyle="#fff8ec";ctx.fillRect(-38,0,76,92);
+  ctx.fillStyle="#e85a7a";ctx.fillRect(-38,0,76,20);
+  ctx.fillStyle="#fff";ctx.font="bold 12px sans-serif";ctx.textAlign="center";
+  ctx.fillText((d.getMonth()+1)+" 月",0,14);
+  ctx.fillStyle="#c9b8a8";
+  [-26,-9,9,26].forEach(x=>{ctx.beginPath();ctx.arc(x,4,3,0,7);ctx.fill();});
+  ctx.fillStyle="#2b2440";ctx.font="bold 40px sans-serif";
+  ctx.fillText(String(d.getDate()),0,62);
+  // 撕紙貼上的色紙（她那天選了黃色；藍色是她喜歡的天空與海）
+  ctx.fillStyle="#ffd93c";ctx.save();ctx.translate(-22,74);ctx.rotate(-.12);ctx.fillRect(-11,-7,22,14);ctx.restore();
+  ctx.fillStyle="#5a93c9";ctx.save();ctx.translate(20,76);ctx.rotate(.1);ctx.fillRect(-11,-7,22,14);ctx.restore();
+  ctx.font="11px sans-serif";ctx.fillStyle="#8a6a7a";
+  ctx.fillText("給你看我的日曆",0,88);
+  ctx.restore();
+}
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
   const scale=Math.min(W/WORLD.w,H/WORLD.h);
@@ -794,6 +835,7 @@ function drawScene(now){
   for(let i=0;i<3;i++){const ny=POSTER.y-78-((now/28+i*22)%44);ctx.globalAlpha=.9-((now/28+i*22)%44)/60;ctx.fillText("♪",POSTER.x-34+i*34,ny);}
   ctx.globalAlpha=1;
   drawWall(now);
+  drawCalendar(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -995,6 +1037,7 @@ function loop(now){
     updateFish(now);
     posterStep(now);
     wallStep(now);
+    calendarStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -1342,7 +1385,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v6",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection};
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v7",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar};
 updateFishHud();
 resize();
 </script>
