@@ -128,6 +128,23 @@
   .diaryBtn.main{background:#ff7aa8;box-shadow:0 3px 0 #c94f7c}
   .diaryWide{width:100%;margin-bottom:10px}
   #diaryNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v12 明信片要用寄的 */
+  #btnPost{background:#2a9d6e;box-shadow:0 4px 0 #1d7050;font-size:24px}
+  #postPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #5fd6a5;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #postPanel h2{margin:0 34px 8px 0;font-size:19px}
+  #btnPostClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .postCard{background:#fff8ec;color:#2b2440;border-radius:12px;padding:12px 14px;min-height:104px;margin-bottom:10px;position:relative;overflow:hidden}
+  .postCard .stampBox{position:absolute;top:10px;right:12px;width:52px;height:62px;border:2px dashed #c94f7c;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.7)}
+  .postCard .postmark{position:absolute;top:16px;right:52px;border:2px solid rgba(43,36,64,.55);color:rgba(43,36,64,.75);border-radius:50%;width:64px;height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:800;transform:rotate(-12deg);line-height:1.3}
+  .postCard .lines{margin-top:14px;line-height:2;color:#6a5a7a;font-size:14px}
+  #postStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  #postBar{height:16px;background:#2b3a6b;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden;margin-bottom:10px}
+  #postBarFill{height:100%;background:linear-gradient(90deg,#5fd6a5,#ffd93c,#ff8fb5);width:0%}
+  .postGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .postBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  .postBtn.sel{outline:3px solid #ffd166;background:#2a9d6e;box-shadow:0 3px 0 #1d7050}
+  .postWide{width:100%;margin-bottom:10px}
+  #postNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -137,7 +154,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v11 · 交換日記：輪流傳本</div>
+    <div class="verpill">v12 · 明信片就是要用寄的</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -147,6 +164,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnPost" aria-label="寄明信片">📮</button>
       <button class="abtn" id="btnDiary" aria-label="交換日記">📓</button>
       <button class="abtn" id="btnMeteor" aria-label="一起看流星">☄️</button>
       <button class="abtn" id="btnCal" aria-label="日曆">📅</button>
@@ -215,14 +233,21 @@
     <div id="diaryBody"></div>
   </div>
 
+  <!-- 明信片要用寄的（v12） -->
+  <div id="postPanel" class="hidden" role="dialog" aria-label="寄明信片">
+    <h2>📮 明信片就是要用寄的</h2>
+    <button id="btnPostClose" aria-label="關閉明信片">✖</button>
+    <div id="postBody"></div>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本<br>☄️ 右邊草地毯子按 ☄️：躺著等流星，兩人同時喊到才算一起看到<br>📓 長椅旁按 📓 交換日記：本子在誰手上誰才能寫，她寫滿滿、他畫圖回覆，最後一頁寫滿才能一起看</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本<br>☄️ 右邊草地毯子按 ☄️：躺著等流星，兩人同時喊到才算一起看到<br>📓 長椅旁按 📓 交換日記：本子在誰手上誰才能寫，她寫滿滿、他畫圖回覆，最後一頁寫滿才能一起看<br>📮 湖邊郵筒按 📮 寄明信片：不能當面給，要收郵票跟印章，寄回來靠緣分</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v11 · 交換日記 📓 輪流傳本 · 最後一頁鎖著</div>
+    <div class="verpill">v12 · 明信片 📮 就是要用寄的 · 靠緣分送達</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -748,6 +773,7 @@ function renderWall(){
 }
 function openWall(){
   if(concert.phase!=="idle")return;
+  closePostcard();
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
 }
@@ -863,7 +889,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊草地",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();
+  closeWardrobe();closeWall();closeDiary();closePostcard();
   calOpen=true;
   $("calPanel").classList.remove("hidden");
   renderCalendar();
@@ -1386,7 +1412,7 @@ function openDiary(){
     addFloat("📓 日記本在長椅旁",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();
   diaryOpen=true;diary.npcNextAt=performance.now()+700;
   $("diaryPanel").classList.remove("hidden");
   renderDiary();
@@ -1653,6 +1679,400 @@ function drawDiary(now){
   ctx.beginPath();ctx.roundRect(x-w/2,y+62,w,22,11);ctx.fill();
   ctx.fillStyle="#ffd9e6";ctx.fillText(label,x,y+77);
 }
+
+/* ============ v12「明信片就是要用寄的」 ============ */
+/* 依據（查證摘要，原文不進公開 repo）：2023-12-06 哲瑋等一張從國外寄的
+   明信片等不到，咪嚕說被扣下來了、寄得回來都靠緣分，他說希望有鳥把
+   它叼回來、要給它信心；2024-03-02 他想從學校寄明信片到她家，她堅持
+   明信片就是要收郵票跟印章、要用寄的，他問她喜歡什麼顏色，她說都行；
+   2024-04-19 他買了明信片想跟生日禮物一起當面給，她說為什麼不用寄的、
+   這樣早就收到了，她還買了放明信片的本子、大的只能橫的放；2024-09-03
+   他又想寫了當面給，她再次堅持要用寄的；2024-09-24 她收到明信片、
+   叫他也可以去看看，他急著去找自己的；2025-02-11 她寄的明信片光速
+   送達，兩人笑說速度最快、以後的人沒看過紙張明信片；2025-03-03 她
+   寄之前先確認他的宿舍地址有沒有換，叮嚀不要亂丟明信片，寄完還說
+   差點明信片就慘了。所以玩法不是留言卡：不能當面給、要選顏色貼郵票、
+   先確認地址、投進郵筒後靠緣分在路上等，到了蓋郵戳橫著收進本子。 */
+const MAILBOX={x:372,y:432};
+const POST_COLORS=[
+  {id:"yellow",name:"💛 黃色",css:"#ffd93c",why:"認識第一天她選的紙"},
+  {id:"blue",name:"💙 藍色",css:"#7ec3f0",why:"她喜歡的天空與海"},
+  {id:"pink",name:"💗 粉紅",css:"#ffb3c9",why:"小粉紅"},
+  {id:"green",name:"💚 綠色",css:"#9fe3b8",why:"綠色的海"}];
+const POST_STAMPS=["🐢 烏龜","☄️ 流星","📅 日曆","🥭 芒果"];
+const POST_FATES=["held","bird","close","fast","smooth"];
+function nearMailbox(c){return Math.hypot(c.x-MAILBOX.x,c.y-(MAILBOX.y+20))<92;}
+let wasNearMailbox=false,postOpen=false,partnerPostCount=0,partnerPostStamps=[];
+const post={phase:"compose",sender:"ml",color:-1,stamp:-1,addressOk:false,
+  progress:0,fate:"smooth",event:"",eventDone:false,checks:0,confidence:0,
+  opened:false,npcNextAt:0,doneAt:0,shownProgress:-1};
+function postReceiver(){return post.sender==="ml"?"zw":"ml";}
+function postCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-postcard-count"),10)||0));}catch(e){return 0;}}
+function postStamps(){
+  try{const a=JSON.parse(localStorage.getItem("zwml-postcard-stamps")||"[]");
+    return Array.isArray(a)?[...new Set(a.filter(v=>Number.isInteger(v)&&v>=0&&v<POST_STAMPS.length))]:[];
+  }catch(e){return[];}
+}
+function postTotal(){return Math.max(postCount(),partnerPostCount);}
+function postStampTotal(){return [...new Set([...postStamps(),...partnerPostStamps])];}
+function sendPostCounts(){send({t:"postcard",phase:"counts",count:postCount(),stamps:postStamps()});}
+function resetPostcard(){
+  closePostcard();
+  Object.assign(post,{phase:"compose",sender:"ml",color:-1,stamp:-1,addressOk:false,
+    progress:0,fate:"smooth",event:"",eventDone:false,checks:0,confidence:0,
+    opened:false,npcNextAt:0,shownProgress:-1});
+  partnerPostCount=0;partnerPostStamps=[];
+}
+function postStep(now,dt){
+  const near=nearMailbox(me);
+  if(near&&!wasNearMailbox&&concert.phase==="idle"&&!meteor.on&&!postOpen){
+    me.bubble=me.who==="ml"?"明信片就是要用寄的啊！！📮":"我的明信片寄到了沒？";
+    me.bubbleUntil=now+3200;
+    addFloat("📮 按 📮 寄明信片（已收 "+postTotal()+" 張，郵票 "+postStampTotal().length+"/"+POST_STAMPS.length+"）",MAILBOX.x,MAILBOX.y-92,3400);
+  }
+  wasNearMailbox=near;
+  // 單人：咪嚕 NPC 補上她的那半（選卡寄出／確認地址／路上事件／收卡入本）
+  if(mode==="single"&&postOpen&&now>=post.npcNextAt){
+    if(post.phase==="compose"&&post.sender==="ml"&&post.color<0){
+      post.color=Math.floor(Math.random()*POST_COLORS.length);
+      post.stamp=Math.floor(Math.random()*POST_STAMPS.length);
+      charOf("ml").bubble="這張超美的，寄這張！📮";charOf("ml").bubbleUntil=now+3000;
+      post.npcNextAt=now+999999;renderPostcard();
+    }else if(post.phase==="compose"&&post.sender==="ml"&&post.addressOk){
+      post.npcNextAt=now+999999;mailPostcard(false);
+    }else if(post.phase==="compose"&&post.sender==="zw"&&!post.addressOk){
+      post.npcNextAt=now+999999;confirmPostAddress(false);
+    }else if(post.phase==="transit"&&post.event&&!post.eventDone&&postEventRole()===partner.who){
+      post.npcNextAt=now+999999;resolvePostEvent(false);
+    }else if(post.phase==="arrived"&&postReceiver()===partner.who){
+      if(!post.opened){post.npcNextAt=now+1600;openPostcardMail(false);}
+      else{post.npcNextAt=now+999999;collectPostcard(false);}
+    }
+  }
+  // 寄送中：靠緣分前進（關掉面板也繼續寄）
+  if(post.phase==="transit"&&!(post.event&&!post.eventDone)){
+    post.progress=Math.min(100,post.progress+dt*0.0045);
+    if(!post.eventDone&&post.progress>=35&&post.fate!=="smooth"){
+      if(post.fate==="fast"){
+        post.eventDone=true;post.progress=Math.min(100,post.progress+38);
+        addFloat("📮 速度最快的明信片！⚡",MAILBOX.x,MAILBOX.y-92,3600);
+        charOf("ml").bubble="速度最快的明信片 ⚡";charOf("ml").bubbleUntil=now+3200;
+        charOf("zw").bubble="明信片怎麼不都這樣寄啊 😂";charOf("zw").bubbleUntil=now+3400;
+      }else{
+        post.event=post.fate;post.npcNextAt=now+1800;
+        const msg=post.event==="held"?"📮 明信片被扣下來了…寄回來靠緣分":
+          post.event==="bird"?"🐦 鳥鳥叼著明信片飛過來了！":"📮 差點明信片就慘了！小心接住";
+        addFloat(msg,MAILBOX.x,MAILBOX.y-92,4000);
+        charOf("ml").bubble=post.event==="held"?"被扣下來了吧 😂":post.event==="bird"?"鳥鳥叼回來了！🐦":"差點就慘了…😅";
+        charOf("ml").bubbleUntil=now+3400;
+        charOf("zw").bubble=post.event==="held"?"不行啦！我的明信片！":post.event==="bird"?"真的有鳥鳥！":"小心小心！";
+        charOf("zw").bubbleUntil=now+3400;
+      }
+      if(postOpen)renderPostcard();
+    }
+    if(post.progress>=100){
+      post.phase="arrived";post.opened=false;post.npcNextAt=now+1500;
+      addFloat("📮 明信片寄到了！去信箱看看",MAILBOX.x,MAILBOX.y-92,4200);
+      charOf(postReceiver()).bubble="我收到明信片了！📮";charOf(postReceiver()).bubbleUntil=now+3800;
+      spawnHearts(charOf(postReceiver()));
+      if(postOpen)renderPostcard();
+    }else if(postOpen&&Math.floor(post.progress)!==post.shownProgress){
+      post.shownProgress=Math.floor(post.progress);renderPostcard();
+    }
+  }
+}
+function openPostcard(){
+  if(!mode||concert.phase!=="idle")return false;
+  if(!nearMailbox(me)){
+    me.bubble="郵筒在湖邊草地，走過去再寄 📮";me.bubbleUntil=performance.now()+2800;
+    addFloat("📮 郵筒在湖邊草地",me.x,me.y-128,2800);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();
+  postOpen=true;post.npcNextAt=performance.now()+800;post.shownProgress=-1;
+  $("postPanel").classList.remove("hidden");
+  renderPostcard();
+  return true;
+}
+function closePostcard(){
+  postOpen=false;
+  const p=$("postPanel");if(p)p.classList.add("hidden");
+}
+function pickPostColor(i,mine){
+  if(post.phase!=="compose"||!Number.isInteger(i)||i<0||i>=POST_COLORS.length)return false;
+  if(mine&&post.sender!==me.who)return false;
+  post.color=i;
+  if(mine)send({t:"postcard",phase:"pick",color:post.color,stamp:post.stamp});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function pickPostStamp(i,mine){
+  if(post.phase!=="compose"||!Number.isInteger(i)||i<0||i>=POST_STAMPS.length)return false;
+  if(mine&&post.sender!==me.who)return false;
+  post.stamp=i;
+  if(mine)send({t:"postcard",phase:"pick",color:post.color,stamp:post.stamp});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function confirmPostAddress(mine){
+  if(post.phase!=="compose"||post.addressOk)return false;
+  if(mine&&postReceiver()!==me.who)return false;
+  post.addressOk=true;post.npcNextAt=performance.now()+900;
+  const r=charOf(postReceiver());
+  r.bubble="地址沒有換，還是住這裡 📮";r.bubbleUntil=performance.now()+3200;
+  if(mine)send({t:"postcard",phase:"address"});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function handPostcard(){
+  const ml=charOf("ml"),zw=charOf("zw"),now=performance.now();
+  ml.bubble="明信片就是要用寄的啊！！📮";ml.bubbleUntil=now+3400;
+  zw.bubble="可是我想當面給妳…😢";zw.bubbleUntil=now+3200;
+  addFloat("📮 當面給被否決：要收郵票跟印章，用寄的！",MAILBOX.x,MAILBOX.y-92,3600);
+  send({t:"postcard",phase:"hand"});
+  return false;
+}
+function mailPostcard(mine,fate){
+  if(post.phase!=="compose"||post.color<0||post.stamp<0||!post.addressOk)return false;
+  if(mine&&post.sender!==me.who)return false;
+  if(fate!==undefined){
+    if(!POST_FATES.includes(fate))return false;
+    post.fate=fate;
+  }else if(mine){
+    const r=Math.random();
+    post.fate=r<0.24?"held":r<0.46?"bird":r<0.62?"close":r<0.78?"fast":"smooth";
+  }
+  post.phase="transit";post.progress=0;post.event="";post.eventDone=false;
+  post.checks=0;post.confidence=0;post.shownProgress=-1;
+  const s=charOf(post.sender);
+  s.bubble="投進郵筒了，靠緣分送到 📮";s.bubbleUntil=performance.now()+3400;
+  addFloat("📮 明信片出發了（"+POST_COLORS[post.color].name+" · "+POST_STAMPS[post.stamp]+"郵票）",MAILBOX.x,MAILBOX.y-92,3600);
+  if(mine)send({t:"postcard",phase:"mail",color:post.color,stamp:post.stamp,fate:post.fate});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function postEventRole(){return post.event==="held"?post.sender:postReceiver();}
+function resolvePostEvent(mine){
+  if(post.phase!=="transit"||!post.event||post.eventDone)return false;
+  if(mine&&postEventRole()!==me.who)return false;
+  const ev=post.event;
+  post.eventDone=true;post.event="";
+  post.progress=Math.min(100,post.progress+10);
+  const now=performance.now();
+  if(ev==="held"){
+    charOf(post.sender).bubble="給它信心，它會寄回來的 ♥";charOf(post.sender).bubbleUntil=now+3400;
+    addFloat("📮 信心送到，明信片又出發了",MAILBOX.x,MAILBOX.y-92,3400);
+  }else if(ev==="bird"){
+    charOf(postReceiver()).bubble="鳥鳥謝謝你 🐦♥";charOf(postReceiver()).bubbleUntil=now+3400;
+    addFloat("🐦 鳥鳥把明信片叼回來了",MAILBOX.x,MAILBOX.y-92,3400);
+  }else{
+    charOf(postReceiver()).bubble="接住了，差點就慘了 😅";charOf(postReceiver()).bubbleUntil=now+3400;
+    addFloat("📮 小心接住，明信片沒事",MAILBOX.x,MAILBOX.y-92,3400);
+  }
+  if(mine)send({t:"postcard",phase:"eventDone"});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function checkPostMailbox(mine){
+  if(post.phase!=="transit")return false;
+  if(mine&&postReceiver()!==me.who)return false;
+  post.checks=Math.min(999,post.checks+1);
+  const r=charOf(postReceiver());
+  r.bubble=post.event?"還沒到…它被卡住了 📮":"還沒到，寄回來靠緣分 📮";
+  r.bubbleUntil=performance.now()+3000;
+  if(mine)send({t:"postcard",phase:"check"});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function givePostConfidence(mine){
+  if(post.phase!=="transit")return false;
+  if(post.event==="held")return resolvePostEvent(mine);
+  if(mine&&post.sender!==me.who)return false;
+  post.confidence=Math.min(999,post.confidence+1);
+  post.progress=Math.min(99,post.progress+2);
+  const s=charOf(post.sender);
+  s.bubble="給明信片信心 ♥ 它會到的";s.bubbleUntil=performance.now()+3000;
+  if(mine)send({t:"postcard",phase:"confidence"});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function openPostcardMail(mine){
+  if(post.phase!=="arrived"||post.opened)return false;
+  if(mine&&postReceiver()!==me.who)return false;
+  post.opened=true;post.npcNextAt=performance.now()+1600;
+  const r=charOf(postReceiver());
+  r.bubble="郵票跟印章都有，好看！📮";r.bubbleUntil=performance.now()+3400;
+  spawnHearts(r);
+  if(mine)send({t:"postcard",phase:"open"});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function verticalPostcard(){
+  const ml=charOf("ml"),now=performance.now();
+  ml.bubble="這樣塞不下，只能橫的放 😂";ml.bubbleUntil=now+3200;
+  addFloat("📮 明信片本子只能橫著放",MAILBOX.x,MAILBOX.y-92,3200);
+  send({t:"postcard",phase:"vertical"});
+  return false;
+}
+function collectPostcard(mine){
+  if(post.phase!=="arrived"||!post.opened)return false;
+  if(mine&&postReceiver()!==me.who)return false;
+  post.phase="done";post.doneAt=performance.now();
+  try{
+    localStorage.setItem("zwml-postcard-count",String(postCount()+1));
+    const set=new Set(postStamps());set.add(post.stamp);
+    localStorage.setItem("zwml-postcard-stamps",JSON.stringify([...set]));
+  }catch(e){}
+  const ml=charOf("ml"),zw=charOf("zw"),now=performance.now();
+  ml.bubble="收進本子裡，不要亂丟喔 📮";ml.bubbleUntil=now+3600;
+  zw.bubble="我收在桌上，根本不會不見 ♥";zw.bubbleUntil=now+3600;
+  addFloat("📮 明信片收好了（共 "+postTotal()+" 張 · 郵票 "+postStampTotal().length+"/"+POST_STAMPS.length+"）",MAILBOX.x,MAILBOX.y-92,4200);
+  spawnHearts(me);spawnHearts(partner);
+  if(mine)send({t:"postcard",phase:"collect"});
+  sendPostCounts();
+  if(postOpen)renderPostcard();
+  return true;
+}
+function nextPostcard(mine){
+  if(post.phase!=="done")return false;
+  if(performance.now()-post.doneAt<800)return false; // 防手指放開的 click 誤觸
+  const next=postReceiver();
+  Object.assign(post,{phase:"compose",sender:next,color:-1,stamp:-1,addressOk:false,
+    progress:0,fate:"smooth",event:"",eventDone:false,checks:0,confidence:0,
+    opened:false,npcNextAt:performance.now()+800,shownProgress:-1});
+  if(mine)send({t:"postcard",phase:"next",sender:next});
+  if(postOpen)renderPostcard();
+  return true;
+}
+function renderPostcard(){
+  const senderName=WHO_NAME[post.sender],receiverName=WHO_NAME[postReceiver()];
+  const iAmSender=post.sender===me.who,iAmReceiver=postReceiver()===me.who;
+  const color=post.color>=0?POST_COLORS[post.color]:null;
+  const stampText=post.stamp>=0?POST_STAMPS[post.stamp].split(" ")[0]:"？";
+  const today=new Date();
+  const postmark=today.getFullYear()+"."+(today.getMonth()+1)+"."+today.getDate();
+  let status="",html="";
+  html+='<div class="postCard"'+(color?' style="border:4px solid '+color.css+'"':"")+'>'+
+    '<div class="stampBox">'+stampText+'</div>'+
+    (post.phase==="arrived"||post.phase==="done"?'<div class="postmark">郵戳<br>'+postmark+'</div>':"")+
+    '<b>'+senderName+' → '+receiverName+'</b>'+
+    '<div class="lines">'+(color?color.name+"明信片（"+color.why+"）":"選一張明信片吧")+'<br>'+
+    (post.stamp>=0?POST_STAMPS[post.stamp]+"郵票":"還沒貼郵票")+'<br>'+
+    (post.addressOk?"地址確認：沒有換 ✓":"地址還沒確認")+'</div></div>';
+  if(post.phase==="compose"){
+    if(iAmSender){
+      status="這張換你寄給"+receiverName+" 📮\n先選顏色（她說都行，你挑）跟郵票——明信片就是要收郵票跟印章。";
+      html+='<div class="postGrid">'+POST_COLORS.map((c,i)=>
+        '<button class="postBtn'+(post.color===i?" sel":"")+'" data-pcolor="'+i+'">'+c.name+'</button>').join("")+'</div>';
+      html+='<div class="postGrid">'+POST_STAMPS.map((t,i)=>
+        '<button class="postBtn'+(post.stamp===i?" sel":"")+'" data-pstamp="'+i+'">'+t+'郵票</button>').join("")+'</div>';
+      html+='<button id="btnPostHand" class="postWide secondary">當面給就好啦 😏</button>';
+      html+='<button id="btnPostMail" class="postWide"'+((post.color<0||post.stamp<0||!post.addressOk)?" disabled":"")+'>'+
+        (post.addressOk?"投進郵筒 📮":"等"+receiverName+"確認地址…")+'</button>';
+    }else{
+      status=senderName+"要寄明信片給你 📮\n寄之前先確認：你的地址有沒有換？";
+      if(!post.addressOk)html+='<button id="btnPostAddress" class="postWide">地址沒有換，還是住這裡 ✓</button>';
+      else html+='<button class="postWide" disabled>地址確認好了，等'+senderName+'投郵筒…</button>';
+      html+='<button id="btnPostHand" class="postWide secondary">叫他當面給就好 😏</button>';
+    }
+  }else if(post.phase==="transit"){
+    const pct=Math.floor(post.progress);
+    status="明信片在路上了（"+pct+"%）📮 靠緣分送達中…\n"+
+      (post.event==="held"?"它被扣下來了！"+(iAmSender?"按下面給它信心。":"等"+senderName+"給它信心。"):
+       post.event==="bird"?"鳥鳥叼著它飛過來了！"+(iAmReceiver?"對鳥鳥揮揮手。":"等"+receiverName+"揮手接它。"):
+       post.event==="close"?"差點明信片就慘了！"+(iAmReceiver?"小心接住它。":"等"+receiverName+"小心接住。"):
+       receiverName+"已經查看信箱 "+post.checks+" 次，"+senderName+"給了 "+post.confidence+" 次信心 ♥");
+    html+='<div id="postBar"><div id="postBarFill" style="width:'+pct+'%"></div></div>';
+    if(post.event&&postEventRole()===me.who)
+      html+='<button id="btnPostEvent" class="postWide">'+
+        (post.event==="held"?"給它信心 ♥ 它會寄回來的":post.event==="bird"?"對鳥鳥揮揮手 🐦":"小心接住！📮")+'</button>';
+    if(iAmReceiver)html+='<button id="btnPostCheck" class="postWide secondary">查看信箱 👀（到了沒？）</button>';
+    if(iAmSender)html+='<button id="btnPostConfidence" class="postWide secondary">給它信心 ♥</button>';
+  }else if(post.phase==="arrived"){
+    if(!post.opened){
+      status="明信片寄到了！郵戳蓋好了 📮\n"+(iAmReceiver?"打開信箱收下它吧。":"等"+receiverName+"打開信箱…");
+      if(iAmReceiver)html+='<button id="btnPostOpen" class="postWide">打開信箱收明信片 📮</button>';
+    }else{
+      status="郵票跟印章都有，好看！♥\n收進明信片本子裡——不要亂丟喔。";
+      if(iAmReceiver)html+='<div class="postGrid">'+
+        '<button class="postBtn" id="btnPostVertical">直的放進本子</button>'+
+        '<button class="postBtn" id="btnPostCollect">橫的放進本子 ✓</button></div>';
+      else html+='<button class="postWide" disabled>等'+receiverName+'把明信片收進本子…</button>';
+    }
+  }else{
+    status="收好了 📮 已收 "+postTotal()+" 張，郵票收集 "+postStampTotal().length+"/"+POST_STAMPS.length+
+      "（"+postStampTotal().map(i=>POST_STAMPS[i]).join("、")+"）\n下一張換"+receiverName+"寄。";
+    html+='<button id="btnPostNext" class="postWide">再寄一張，換'+receiverName+'寄 📮</button>';
+  }
+  html='<p id="postStatus"></p>'+html+
+    '<p id="postNote">不能當面給——要選顏色、貼郵票、確認地址、投郵筒，靠緣分等它到，'+
+    '到了蓋郵戳橫著收進本子。已收 '+postTotal()+' 張 📮</p>';
+  $("postBody").innerHTML=html;
+  $("postStatus").textContent=status;
+  document.querySelectorAll("[data-pcolor]").forEach(b=>b.onclick=()=>pickPostColor(+b.dataset.pcolor,true));
+  document.querySelectorAll("[data-pstamp]").forEach(b=>b.onclick=()=>pickPostStamp(+b.dataset.pstamp,true));
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnPostAddress",()=>confirmPostAddress(true));
+  bind("btnPostHand",handPostcard);
+  bind("btnPostMail",()=>mailPostcard(true));
+  bind("btnPostEvent",()=>resolvePostEvent(true));
+  bind("btnPostCheck",()=>checkPostMailbox(true));
+  bind("btnPostConfidence",()=>givePostConfidence(true));
+  bind("btnPostOpen",()=>openPostcardMail(true));
+  bind("btnPostVertical",verticalPostcard);
+  bind("btnPostCollect",()=>collectPostcard(true));
+  bind("btnPostNext",()=>nextPostcard(true));
+}
+function drawMailbox(now){
+  const x=MAILBOX.x,y=MAILBOX.y;
+  // 郵筒柱 + 紅綠雙筒（限時／普通）
+  ctx.fillStyle="#5a4230";ctx.fillRect(x-5,y+18,10,44);
+  const bob=post.phase==="transit"?Math.sin(now/300)*1.5:0;
+  [["#2a9d6e",-34],["#d64545",4]].forEach(([col,dx])=>{
+    ctx.fillStyle=col;
+    ctx.beginPath();ctx.roundRect(x+dx,y-34+bob,30,56,7);ctx.fill();
+    ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(x+dx+5,y-24+bob,20,5);
+    ctx.fillStyle="#fff";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
+    ctx.fillText("郵",x+dx+15,y+2+bob);
+  });
+  // 筒上待寄的明信片
+  if(post.phase==="compose"){
+    ctx.save();ctx.translate(x,y-48+Math.sin(now/700)*2);ctx.rotate(-.08);
+    ctx.fillStyle="#fff8ec";ctx.fillRect(-24,-15,48,30);
+    ctx.strokeStyle="#c94f7c";ctx.lineWidth=2;ctx.strokeRect(-24,-15,48,30);
+    ctx.font="14px sans-serif";ctx.textAlign="center";ctx.fillStyle="#ff5f8f";
+    ctx.fillText("♥",-8,5);
+    ctx.strokeStyle="#f3b8cd";ctx.beginPath();ctx.moveTo(2,-6);ctx.lineTo(18,-6);ctx.moveTo(2,2);ctx.lineTo(18,2);ctx.stroke();
+    ctx.restore();
+  }
+  // 寄送中的明信片（飛在路上，靠緣分）
+  if(post.phase==="transit"){
+    const t=post.progress/100;
+    const fx=x+40+t*300,fy=y-90-Math.sin(t*Math.PI)*70+Math.sin(now/280)*3;
+    ctx.save();ctx.translate(fx,fy);ctx.rotate(Math.sin(now/400)*.18);
+    ctx.fillStyle="#fff8ec";ctx.fillRect(-20,-13,40,26);
+    ctx.strokeStyle="#2a9d6e";ctx.lineWidth=2;ctx.strokeRect(-20,-13,40,26);
+    ctx.font="13px sans-serif";ctx.textAlign="center";ctx.fillText("📮",0,5);
+    ctx.restore();
+    if(post.event==="bird"){
+      ctx.font="24px sans-serif";ctx.textAlign="center";
+      ctx.fillText("🐦",fx,fy-24+Math.sin(now/200)*3);
+    }
+  }
+  if(post.phase==="arrived"){
+    ctx.font="22px sans-serif";ctx.textAlign="center";
+    ctx.fillText("✨",x-30,y-52+Math.sin(now/300)*3);
+    ctx.fillText("✨",x+30,y-58+Math.cos(now/300)*3);
+  }
+  const label=post.phase==="transit"?"📮 明信片寄送中 "+Math.floor(post.progress)+"% · 靠緣分":
+    post.phase==="arrived"?"📮 明信片寄到了！":
+    "📮 明信片 · 已收 "+postTotal()+" 張 · 郵票 "+postStampTotal().length+"/"+POST_STAMPS.length;
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const w=ctx.measureText(label).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(x-w/2,y+62,w,22,11);ctx.fill();
+  ctx.fillStyle="#c9f5df";ctx.fillText(label,x,y+77);
+}
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
   const scale=Math.min(W/WORLD.w,H/WORLD.h);
@@ -1718,6 +2138,7 @@ function drawScene(now){
   drawCalendar(now);
   drawBlanket(now);
   drawDiary(now);
+  drawMailbox(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -1893,7 +2314,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -1922,6 +2343,7 @@ function loop(now){
     calendarStep(now);
     meteorStep(now);
     diaryStep(now);
+    postStep(now,dt);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -2055,16 +2477,16 @@ function setupConn(c,isHost){
       me.x=WORLD.w/2+60;partner.x=WORLD.w/2-60;
     }
     me.y=partner.y=WORLD.h/2;
-    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();
+    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -2168,6 +2590,41 @@ function onData(d){
         myHold:false,partnerHold:false,holdSince:0,booksDone:false});
       if(diaryOpen)renderDiary();
     }
+  }else if(d.t==="postcard"){
+    if(d.phase==="counts"){
+      partnerPostCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      partnerPostStamps=Array.isArray(d.stamps)?[...new Set(d.stamps.filter(v=>Number.isInteger(v)&&v>=0&&v<POST_STAMPS.length))]:[];
+      if(postOpen)renderPostcard();
+    }else if(d.phase==="pick"&&post.sender===partner.who&&post.phase==="compose"){
+      if(Number.isInteger(d.color)&&d.color>=-1&&d.color<POST_COLORS.length)post.color=d.color;
+      if(Number.isInteger(d.stamp)&&d.stamp>=-1&&d.stamp<POST_STAMPS.length)post.stamp=d.stamp;
+      if(postOpen)renderPostcard();
+    }else if(d.phase==="address"&&postReceiver()===partner.who){
+      confirmPostAddress(false);
+    }else if(d.phase==="hand"){
+      const now=performance.now();
+      charOf("ml").bubble="明信片就是要用寄的啊！！📮";charOf("ml").bubbleUntil=now+3400;
+      charOf("zw").bubble="可是我想當面給妳…😢";charOf("zw").bubbleUntil=now+3200;
+    }else if(d.phase==="mail"&&post.sender===partner.who&&post.phase==="compose"&&post.addressOk&&
+        Number.isInteger(d.color)&&d.color>=0&&d.color<POST_COLORS.length&&
+        Number.isInteger(d.stamp)&&d.stamp>=0&&d.stamp<POST_STAMPS.length&&POST_FATES.includes(d.fate)){
+      post.color=d.color;post.stamp=d.stamp;
+      mailPostcard(false,d.fate);
+    }else if(d.phase==="eventDone"&&postEventRole()===partner.who){
+      resolvePostEvent(false);
+    }else if(d.phase==="check"&&postReceiver()===partner.who){
+      checkPostMailbox(false);
+    }else if(d.phase==="confidence"&&post.sender===partner.who){
+      givePostConfidence(false);
+    }else if(d.phase==="open"&&postReceiver()===partner.who){
+      openPostcardMail(false);
+    }else if(d.phase==="vertical"&&postReceiver()===partner.who){
+      const ml=charOf("ml");ml.bubble="這樣塞不下，只能橫的放 😂";ml.bubbleUntil=performance.now()+3200;
+    }else if(d.phase==="collect"&&postReceiver()===partner.who){
+      collectPostcard(false);
+    }else if(d.phase==="next"&&post.phase==="done"&&d.sender===postReceiver()){
+      post.doneAt=0;nextPostcard(false);
+    }
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -2176,7 +2633,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();
+    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();
     sendPos(true);
   }
 }
@@ -2230,7 +2687,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -2242,7 +2699,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();
@@ -2264,7 +2721,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -2280,6 +2737,8 @@ $("btnMeteor").onclick=()=>pressMeteor();
 $("btnCalClose").onclick=closeCalendar;
 $("btnDiary").onclick=()=>diaryOpen?closeDiary():openDiary();
 $("btnDiaryClose").onclick=closeDiary;
+$("btnPost").onclick=()=>postOpen?closePostcard():openPostcard();
+$("btnPostClose").onclick=closePostcard;
 (function(){
   const b=$("btnBeat");
   const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
@@ -2305,6 +2764,7 @@ addEventListener("keydown",e=>{
   if(e.key.toLowerCase()==="f")tryFish();
   if(e.key.toLowerCase()==="m")pressMeteor();
   if(e.key.toLowerCase()==="n")diaryOpen?closeDiary():openDiary();
+  if(e.key.toLowerCase()==="p")postOpen?closePostcard():openPostcard();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -2327,7 +2787,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v11",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v12",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -2337,7 +2797,12 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   setMeteorEndsAt:v=>{meteor.endsAt=v;},DIARY,nearDiary,diary,openDiary,closeDiary,
   pressDiaryStamp,passDiary,pressDiaryEval,refillPen,pressGiveSticker,diaryPeek,diaryCheat,
   diaryUrge,diaryHoldStart,diaryHoldEnd,newDiaryBook,diaryBooks,DIARY_PAGES,
-  get diaryOpen(){return diaryOpen},partnerDiaryBooks:()=>partnerDiaryBooks};
+  get diaryOpen(){return diaryOpen},partnerDiaryBooks:()=>partnerDiaryBooks,
+  MAILBOX,nearMailbox,post,openPostcard,closePostcard,pickPostColor,pickPostStamp,
+  confirmPostAddress,handPostcard,mailPostcard,checkPostMailbox,givePostConfidence,
+  resolvePostEvent,openPostcardMail,verticalPostcard,collectPostcard,nextPostcard,
+  postCount,postStamps,postTotal,POST_COLORS,POST_STAMPS,resetPostcard,
+  get postOpen(){return postOpen},partnerPostCount:()=>partnerPostCount};
 updateFishHud();
 resize();
 </script>
