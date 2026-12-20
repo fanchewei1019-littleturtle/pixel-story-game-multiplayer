@@ -148,12 +148,12 @@
   #postNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v13 這次坐副駕 */
   #btnCar{background:#6a7a8a;box-shadow:0 4px 0 #48545f;font-size:24px}
-  #carPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #a8bfd4;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
-  #carPanel h2{margin:0 34px 8px 0;font-size:19px}
-  #btnCarClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  #carPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:46dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #a8bfd4;border-radius:18px;padding:12px 14px 12px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #carPanel h2{margin:0 34px 6px 0;font-size:17px}
+  #btnCarClose{position:absolute;top:8px;right:8px;min-width:0;width:36px;height:36px;border-radius:50%;padding:0;font-size:16px;background:#3d4f8a;box-shadow:none}
   .carView{background:linear-gradient(180deg,#35508a,#2e6b4f 55%);border-radius:14px;padding:12px 10px 10px;margin-bottom:10px;text-align:center;font-size:15px;line-height:1.7}
   .carView .carEmoji{font-size:52px;line-height:1.15;display:block;filter:grayscale(.9) brightness(1.15)}
-  #carStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  #carStatus{font-size:14px;line-height:1.6;margin:0 0 8px;white-space:pre-line}
   #carBar{position:relative;height:28px;background:#2b3a6b;border:1px solid rgba(255,255,255,.3);border-radius:999px;margin:0 0 10px;overflow:hidden}
   #carZone{position:absolute;top:0;bottom:0;left:38%;width:24%;background:rgba(95,214,165,.55);border-left:2px dashed #5fd6a5;border-right:2px dashed #5fd6a5}
   #carMarker{position:absolute;top:2px;bottom:2px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 6px #5fd6a5}
@@ -161,7 +161,7 @@
   #cakeBarFill{height:100%;background:linear-gradient(90deg,#ff8fb5,#ffd93c);width:100%}
   .carGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
   .carBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
-  .carWide{width:100%;margin-bottom:10px}
+  .carWide{width:100%;margin-bottom:8px;padding:12px 10px;font-size:15px}
   #carNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v17 嘉義懷舊行程 */
   #btnTrip{background:#3a6ea8;box-shadow:0 4px 0 #23406b;font-size:24px}
@@ -222,7 +222,7 @@
   .campWide{width:100%;margin-bottom:8px;padding:12px 10px;font-size:15px}
   #campNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* 體驗修正二：所有活動面板一併縮小靠下、半透明，角色與泡泡看得到 */
-  #wardrobe,#wallPanel,#calPanel,#diaryPanel,#postPanel,#carPanel,#tripPanel,#hikePanel,#bakePanel{max-height:52dvh;background:rgba(20,28,51,.94)}
+  #wardrobe,#wallPanel,#calPanel,#diaryPanel,#postPanel,#tripPanel,#hikePanel,#bakePanel{max-height:52dvh;background:rgba(20,28,51,.94)}
 </style>
 </head>
 <body>
@@ -232,7 +232,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v21 · 投票露營</div>
+    <div class="verpill">v22 · 副駕實景</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -324,7 +324,7 @@
     <div id="postBody"></div>
   </div>
 
-  <!-- 這次坐副駕（v13） -->
+  <!-- 這次坐副駕（v13，v22 邀請＋實景場景） -->
   <div id="carPanel" class="hidden" role="dialog" aria-label="這次坐副駕">
     <h2>🚗 這次坐副駕</h2>
     <button id="btnCarClose" aria-label="關閉副駕">✖</button>
@@ -362,11 +362,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v21 · ⛺ 投票露營 · 半數同意算同意</div>
+    <div class="verpill">v22 · 🚗 這次坐副駕 · 邀請＋實景坐車</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -1023,6 +1023,9 @@ function renderWall(){
     item("🎂","一起做的蛋糕",bakeTotal(),
       "像買的一樣好看，但這顆是兩人一起做的——她抹面、他扶碗，收拾也一起收 ♥",
       "她去跟朋友做蛋糕，他吃醋說我也想要做。去左下內側做蛋糕桌按 🎂，這次不只吃，要一起做。")+
+    item("🚗","副駕的位置",carTotal(),
+      "坐進副駕了！那個曾經「沒有你的位置」的位置，現在是他的，蛋糕也扶好了 ♥",
+      "第一次見面他坐了後座，她後來問為什麼不坐副駕。去上方灰灰的車按 🚗 邀請對方，兩人同意進車邊場景，她挪開樹、他扶蛋糕，坐進副駕就收進來。")+
     item("⛺","投票露營",campTotal(),
       "投票吵出營地、把無聊的露營玩成好玩的——她帶魚給他釣、一起烤肉、營火聊天，這次沒人趕作業 ♥",
       "朋友找四個露營地投票沒揪他，他喊民主、我也要投票。去右下內側帳篷按 ⛺ 邀請對方，兩人同意進營地投票。");
@@ -2350,26 +2353,95 @@ function drawMailbox(now){
 const CAR={x:960,y:300};
 const CAR_CLEAR=70;
 function nearCar(c){return Math.hypot(c.x-CAR.x,c.y-(CAR.y+18))<104;}
-let wasNearCar=false,carOpen=false,partnerCarCount=0;
-const car={phase:"drive",pos:0,cake:100,tilt:0,moves:0,tries:0,
-  marker:0,markerDir:1,doneAt:0,npcNextAt:0,note:""};
+let wasNearCar=false,carOpen=false,carScene=false,partnerCarCount=0;
+const car={phase:"idle",pos:0,displayPos:0,cake:100,tilt:0,moves:0,tries:0,
+  marker:0,markerDir:1,doneAt:0,npcNextAt:0,note:"",inviteFrom:"",inviteUntil:0,
+  returnMe:null,returnPartner:null,driveAt:0};
 function carCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-copassenger-count"),10)||0));}catch(e){return 0;}}
 function carTotal(){return Math.max(carCount(),partnerCarCount);}
 function sendCarCounts(){send({t:"car",phase:"counts",count:carCount()});}
-function resetCar(){
-  closeCar();
-  Object.assign(car,{phase:"drive",pos:0,cake:100,tilt:0,moves:0,tries:0,
-    marker:0,markerDir:1,doneAt:0,npcNextAt:0,note:""});
-  partnerCarCount=0;
+function carBubbles(zwText,mlText,zwEmoji,mlEmoji){
+  const now=performance.now();
+  if(zwText){charOf("zw").bubble=zwText;charOf("zw").bubbleUntil=now+3600;}
+  if(mlText){charOf("ml").bubble=mlText;charOf("ml").bubbleUntil=now+3800;}
+  if(zwEmoji)charOf("zw").act={emoji:zwEmoji,until:now+1800};
+  if(mlEmoji)charOf("ml").act={emoji:mlEmoji,until:now+1800};
+}
+function resetCarState(){
+  Object.assign(car,{phase:"idle",pos:0,displayPos:0,cake:100,tilt:0,moves:0,tries:0,
+    marker:0,markerDir:1,doneAt:0,npcNextAt:0,note:"",inviteFrom:"",inviteUntil:0,
+    returnMe:null,returnPartner:null,driveAt:0});
+}
+function exitCarScene(){
+  if(carScene){
+    if(car.returnMe){me.x=car.returnMe.x;me.y=car.returnMe.y;}
+    if(mode==="single"&&car.returnPartner){partner.x=car.returnPartner.x;partner.y=car.returnPartner.y;}
+    snapCam();sendPos(true);
+  }
+  carScene=false;carOpen=false;
+  const p=$("carPanel");if(p)p.classList.add("hidden");
+  if(mode)$("controls").classList.remove("hidden");
+}
+function closeCar(){
+  if(car.phase==="invite"&&car.inviteFrom===me.who)send({t:"car",phase:"decline"});
+  else if(carScene)send({t:"car",phase:"leave"});
+  exitCarScene();resetCarState();
+}
+function resetCar(){exitCarScene();resetCarState();partnerCarCount=0;}
+function enterCarScene(){
+  car.returnMe={x:me.x,y:me.y};
+  car.returnPartner={x:partner.x,y:partner.y};
+  carScene=true;carOpen=true;
+  $("controls").classList.add("hidden"); // 場景內只留小面板，角色與泡泡不被按鈕擋住
+  Object.assign(car,{phase:"drive",pos:0,displayPos:0,cake:100,tilt:0,moves:0,tries:0,
+    marker:0,markerDir:1,note:"",npcNextAt:performance.now()+2600,driveAt:0});
+  floats=[];hearts=[];
+  $("carPanel").classList.remove("hidden");
+  carBubbles("這次我要坐副駕！🚗","為什麼你不坐副駕要坐後面 🚗","🚗","🍰");
+  renderCar();
+}
+function acceptCarInvite(mine){
+  if(car.phase!=="invite")return false;
+  if(mine)send({t:"car",phase:"accept"});
+  enterCarScene();
+  return true;
+}
+function declineCarInvite(mine){
+  if(car.phase!=="invite")return false;
+  if(mine)send({t:"car",phase:"decline"});
+  const wasInviter=car.inviteFrom===me.who;
+  resetCarState();
+  car.note=wasInviter?"對方這次先不要…不硬拉，改天再坐副駕 🚗":"好，先不坐，改天再一起坐副駕 🚗";
+  carBubbles(wasInviter?"好啦，改天再坐副駕 😢":"那我先不坐後座 😂",
+             wasInviter?"改天啦，副駕留給你 ♥":"改天啦，副駕留給你 ♥","🚗","♥");
+  if(carOpen)renderCar();
+  return true;
+}
+function leaveCar(mine){
+  if(car.phase==="invite")return declineCarInvite(mine);
+  if(mine&&carScene)send({t:"car",phase:"leave"});
+  exitCarScene();resetCarState();
+  return true;
 }
 function carStep(now,dt){
   const near=nearCar(me);
-  if(near&&!wasNearCar&&concert.phase==="idle"&&!meteor.on&&!carOpen){
+  if(near&&!wasNearCar&&concert.phase==="idle"&&!meteor.on&&!carOpen&&!carScene&&car.phase==="idle"){
     me.bubble=me.who==="ml"?"為什麼你不坐副駕要坐後面 🚗":"這次我要坐副駕！";
     me.bubbleUntil=now+3200;
-    addFloat("🚗 按 🚗 這次坐副駕（已坐 "+carTotal()+" 次）",CAR.x,CAR.y-92,3400);
+    addFloat("🚗 按 🚗 邀請一起坐副駕（已坐 "+carTotal()+" 次）",CAR.x,CAR.y-92,3400);
   }
   wasNearCar=near;
+  if(car.phase==="invite"&&now>car.inviteUntil){
+    const wasInviter=car.inviteFrom===me.who;
+    resetCarState();
+    car.note="邀請逾時了，改天再一起坐副駕 🚗";
+    if(carOpen)renderCar();
+    if(wasInviter)addFloat("🚗 邀請逾時，不硬拉人",me.x,me.y-128,2800);
+  }
+  // 車慢慢往前挪：顯示位置平滑追上邏輯位置，樹與路面跟著往後退
+  if(carScene&&Math.abs(car.displayPos-car.pos)>0.05){
+    car.displayPos+=(car.pos-car.displayPos)*Math.min(1,dt*0.004);
+  }else car.displayPos=car.pos;
   // 駕駛時機條：只有咪嚕那邊的記號在跑，停在綠區才開得穩
   if(carOpen&&car.phase==="drive"&&me.who==="ml"){
     car.marker+=car.markerDir*dt*0.09;
@@ -2378,13 +2450,15 @@ function carStep(now,dt){
     const mk=$("carMarker");if(mk)mk.style.left=car.marker+"%";
   }
   // 單人：咪嚕 NPC 慢慢往前開，玩家扶蛋糕、開副駕門
-  if(mode==="single"&&carOpen&&car.phase==="drive"&&now>=car.npcNextAt){
+  if(mode==="single"&&carScene&&carOpen&&car.phase==="drive"&&now>=car.npcNextAt){
     car.npcNextAt=now+999999;
     driveCar(false,Math.random()<0.75?"good":"ok",Math.random()<0.5?-1:1);
   }
 }
 function openCar(){
   if(!mode||concert.phase!=="idle")return false;
+  if(carScene){carOpen=true;$("carPanel").classList.remove("hidden");renderCar();return true;}
+  if(car.phase==="invite"){carOpen=true;$("carPanel").classList.remove("hidden");renderCar();return true;}
   if(!nearCar(me)){
     me.bubble="灰灰的車停在上方，走過去再上車 🚗";me.bubbleUntil=performance.now()+2800;
     addFloat("🚗 灰灰的車在上方（看右上小地圖）",me.x,me.y-128,2800);
@@ -2392,17 +2466,19 @@ function openCar(){
   }
   closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();
   stagePair(CAR.x,CAR.y+30,"🚗");
-  carOpen=true;car.npcNextAt=performance.now()+2600;
-  $("carPanel").classList.remove("hidden");
-  renderCar();
+  if(mode==="single"){
+    partner.bubble="好啦，這次坐副駕 🚗♥";partner.bubbleUntil=performance.now()+3200;
+    enterCarScene();
+    return true;
+  }
+  car.phase="invite";car.inviteFrom=me.who;car.inviteUntil=performance.now()+30000;car.note="";
+  carOpen=true;$("carPanel").classList.remove("hidden");renderCar();
+  me.bubble="一起坐副駕嘛 🚗";me.bubbleUntil=performance.now()+3200;
+  send({t:"car",phase:"invite"});
   return true;
 }
-function closeCar(){
-  carOpen=false;
-  const p=$("carPanel");if(p)p.classList.add("hidden");
-}
 function tryCarDoor(mine){
-  if(car.phase==="done")return false;
+  if(!carScene||car.phase==="done")return false;
   if(mine&&me.who!=="zw")return false;
   const now=performance.now(),ml=charOf("ml"),zw=charOf("zw");
   if(car.phase==="clear"){
@@ -2412,25 +2488,25 @@ function tryCarDoor(mine){
   ml.bubble="為什麼你不坐副駕要坐後面 🚗";ml.bubbleUntil=now+3400;
   zw.bubble="副駕門被樹擋住了，過不去啦 🌳";zw.bubbleUntil=now+3400;
   car.note="副駕門被樹擋住了 🌳 她慢慢往前開一點就能開了。";
-  addFloat("🚗 副駕門被樹擋住：她慢慢往前開一點就能開了",CAR.x,CAR.y-92,3600);
+  addFloat("🚗 副駕門被樹擋住：她慢慢往前開一點就能開了",480,178,3600);
   if(mine)send({t:"car",phase:"door"});
   if(carOpen)renderCar();
   return false;
 }
 function tryBackSeat(mine){
-  if(car.phase==="done")return false;
+  if(!carScene||car.phase==="done")return false;
   if(mine&&me.who!=="zw")return false;
   const now=performance.now(),ml=charOf("ml"),zw=charOf("zw");
   zw.bubble="那我坐後座…😢";zw.bubbleUntil=now+3200;
   ml.bubble="才不是，這次坐副駕！🚗";ml.bubbleUntil=now+3400;
   car.note="後座被否決 😂 才不是，這次坐副駕！";
-  addFloat("🚗 後座被否決：這次副駕是你的位置",CAR.x,CAR.y-92,3400);
+  addFloat("🚗 後座被否決：這次副駕是你的位置",480,178,3400);
   if(carOpen)renderCar();
   if(mine)send({t:"car",phase:"back"});
   return false;
 }
 function driveCar(mine,forcedQuality,forcedTilt){
-  if(car.phase!=="drive")return false;
+  if(!carScene||car.phase!=="drive")return false;
   if(mine&&me.who!=="ml")return false;
   let quality=forcedQuality;
   if(mine){
@@ -2444,7 +2520,7 @@ function driveCar(mine,forcedQuality,forcedTilt){
   car.pos=Math.min(100,car.pos+delta);
   car.cake=Math.max(0,car.cake-dmg);
   car.tilt=tilt;car.moves=Math.min(999,car.moves+1);
-  car.phase="cake";car.note="";car.npcNextAt=performance.now()+999999;
+  car.phase="cake";car.note="";car.driveAt=performance.now();car.npcNextAt=performance.now()+999999;
   const now=performance.now(),ml=charOf("ml"),zw=charOf("zw");
   if(quality==="good"){
     ml.bubble="慢慢開，副駕小天使出發 🚗";ml.bubbleUntil=now+3200;
@@ -2456,10 +2532,10 @@ function driveCar(mine,forcedQuality,forcedTilt){
     ml.bubble="啊，煞車太急了！";ml.bubbleUntil=now+3200;
     zw.bubble="蛋糕滾下去了，要扁掉了！🍰";zw.bubbleUntil=now+3400;
   }
-  addFloat(car.pos>=CAR_CLEAR?"🚗 樹挪開了！扶好蛋糕就能開副駕門":"🚗 車往前挪了一點，副駕門還被樹擋著",CAR.x,CAR.y-92,3400);
+  addFloat(car.pos>=CAR_CLEAR?"🚗 樹挪開了！扶好蛋糕就能開副駕門":"🚗 車往前挪了一點，副駕門還被樹擋著",480,178,3400);
   if(car.cake<=0){
     car.cake=55;
-    addFloat("🍰 蛋糕扁了一點點…還是咪嚕手作的，一樣好吃",CAR.x,CAR.y-92,3800);
+    addFloat("🍰 蛋糕扁了一點點…還是咪嚕手作的，一樣好吃",480,178,3800);
     ml.bubble="蛋糕可能會扁掉…😢";ml.bubbleUntil=now+3400;
     zw.bubble="扁掉也好吃，是妳做的 ♥";zw.bubbleUntil=now+3400;
   }
@@ -2468,7 +2544,7 @@ function driveCar(mine,forcedQuality,forcedTilt){
   return true;
 }
 function holdCake(side,mine){
-  if(car.phase!=="cake"||(side!==-1&&side!==1))return false;
+  if(!carScene||car.phase!=="cake"||(side!==-1&&side!==1))return false;
   if(mine&&me.who!=="zw")return false;
   const now=performance.now(),ml=charOf("ml"),zw=charOf("zw");
   if(side!==car.tilt){
@@ -2477,7 +2553,7 @@ function holdCake(side,mine){
     ml.bubble="專心扶蛋糕，我專心開車 🚗";ml.bubbleUntil=now+3200;
     if(car.cake<=0){
       car.cake=55;
-      addFloat("🍰 蛋糕扁了一點點…還是咪嚕手作的，一樣好吃",CAR.x,CAR.y-92,3800);
+      addFloat("🍰 蛋糕扁了一點點…還是咪嚕手作的，一樣好吃",480,178,3800);
     }
     if(mine)send({t:"car",phase:"cakeWrong",side});
     if(carOpen)renderCar();
@@ -2489,20 +2565,20 @@ function holdCake(side,mine){
   car.npcNextAt=now+1500;
   zw.bubble="扶好了！蛋糕沒事 🍰♥";zw.bubbleUntil=now+3200;
   ml.bubble=car.phase==="clear"?"樹挪開了，開副駕門吧 🚗":"再往前開一點點…";ml.bubbleUntil=now+3400;
-  if(car.phase==="clear")addFloat("🚗 副駕門開得了了，坐進去吧",CAR.x,CAR.y-92,3800);
+  if(car.phase==="clear")addFloat("🚗 副駕門開得了了，坐進去吧",480,178,3800);
   if(mine)send({t:"car",phase:"cakeOk",side});
   if(carOpen)renderCar();
   return true;
 }
 function sitCopassenger(mine){
-  if(car.phase!=="clear")return false;
+  if(!carScene||car.phase!=="clear")return false;
   if(mine&&me.who!=="zw")return false;
   car.phase="done";car.doneAt=performance.now();
   try{localStorage.setItem("zwml-copassenger-count",String(carCount()+1));}catch(e){}
   const now=performance.now(),ml=charOf("ml"),zw=charOf("zw");
   zw.bubble="我坐副駕了！！🚗♥";zw.bubbleUntil=now+4000;
   ml.bubble="這次有你的位置了 ♥";ml.bubbleUntil=now+4000;
-  addFloat("🚗 哲瑋坐進副駕了（共 "+carTotal()+" 次）· 蛋糕也扶好了 🍰",CAR.x,CAR.y-92,4600);
+  addFloat("🚗 哲瑋坐進副駕了（共 "+carTotal()+" 次）· 蛋糕也扶好了 🍰",480,178,4600);
   spawnHearts(me);spawnHearts(partner);
   if(mine)send({t:"car",phase:"sit"});
   sendCarCounts();
@@ -2510,10 +2586,11 @@ function sitCopassenger(mine){
   return true;
 }
 function nextCarRide(mine){
-  if(car.phase!=="done")return false;
+  if(!carScene||car.phase!=="done")return false;
   if(performance.now()-car.doneAt<800)return false; // 防手指放開的 click 誤觸
-  Object.assign(car,{phase:"drive",pos:0,cake:100,tilt:0,moves:0,tries:0,
-    marker:0,markerDir:1,note:"",npcNextAt:performance.now()+2600});
+  Object.assign(car,{phase:"drive",pos:0,displayPos:0,cake:100,tilt:0,moves:0,tries:0,
+    marker:0,markerDir:1,note:"",npcNextAt:performance.now()+2600,driveAt:0});
+  carBubbles("再坐一次副駕！🚗","好啦，樹又擋住門了 😂","🚗","🌳");
   if(mine)send({t:"car",phase:"next"});
   if(carOpen)renderCar();
   return true;
@@ -2521,16 +2598,20 @@ function nextCarRide(mine){
 function renderCar(){
   const iAmMl=me.who==="ml",iAmZw=me.who==="zw";
   let status="",html="";
-  const carFace=car.phase==="done"?"🚗♥":car.phase==="clear"?"🚗✨":"🚗🌳";
-  html+='<div class="carView"><span class="carEmoji">'+carFace+'</span>'+
-    '灰灰的車 · 咪嚕開車，哲瑋坐副駕<br>'+
-    (car.phase==="done"?"副駕門關好，蛋糕在腿上扶好 🍰":
-     car.phase==="clear"?"樹挪開了，副駕門開得了了 ✨":
-     car.phase==="cake"?"蛋糕往"+(car.tilt<0?"左":"右")+"滑了 🍰":
-     "副駕門被樹擋住 🌳 車往前挪 "+Math.floor(car.pos)+"%")+
-    '<div id="cakeBar" style="margin:8px 0 0"><div id="cakeBarFill" style="width:'+car.cake+'%"></div></div>'+
-    '<small>手作蛋糕完整度 '+car.cake+'%</small></div>';
-  if(car.phase==="drive"){
+  if(car.phase==="invite"||car.phase==="idle"){
+    if(car.phase==="invite"&&car.inviteFrom===me.who){
+      status="邀請送出了 🚗 等對方接受，兩人都願意才一起進車邊場景坐副駕。";
+      html='<button class="carWide" disabled>等對方接受邀請…</button>'+
+        '<button id="btnCarCancel" class="carWide secondary">取消邀請</button>';
+    }else if(car.phase==="invite"){
+      status="對方邀請你一起坐副駕 🚗♥\n她慢慢往前開挪開樹、他扶好蛋糕，這次真的坐進副駕。";
+      html='<button id="btnCarAccept" class="carWide">好，一起坐副駕 🚗♥</button>'+
+        '<button id="btnCarDecline" class="carWide secondary">這次先不要</button>';
+    }else{
+      status=car.note||"按 🚗 邀請對方一起坐副駕。";
+      html='<button id="btnCarLeave" class="carWide secondary">好啦</button>';
+    }
+  }else if(car.phase==="drive"){
     if(iAmMl){
       status="妳是駕駛 🚗 記號跑進綠區時按下去，慢慢往前開，"+
         "把副駕門從樹旁邊挪開。煞車太急，蛋糕會滾下去扁掉 🍰";
@@ -2565,10 +2646,12 @@ function renderCar(){
       html+='<button class="carWide" disabled>等哲瑋坐進副駕…</button>';
     }
   }else{
-    status="坐進副駕了 🚗♥ 蛋糕完整度 "+car.cake+"%，已坐副駕 "+carTotal()+" 次。\n"+
+    status="坐進副駕了 🚗♥ 車窗外風景捲動中，蛋糕完整度 "+car.cake+"%，已坐副駕 "+carTotal()+" 次。\n"+
       "那個曾經「沒有你的位置」的位置，現在是他的了。";
-    html+='<button id="btnCarNext" class="carWide">再坐一次副駕 🚗</button>';
+    html+='<button id="btnCarNext" class="carWide">再坐一次副駕 🚗</button>'+
+      '<button id="btnCarLeave" class="carWide secondary">回小天地 🚗</button>';
   }
+  if(carScene)html='<div id="cakeBar"><div id="cakeBarFill" style="width:'+car.cake+'%"></div></div>'+html;
   html='<p id="carStatus"></p>'+html+
     '<p id="carNote">她慢慢往前開挪開樹、他扶好差點滾下去的手作蛋糕，'+
     '兩半都做好，副駕門才開得了。已坐副駕 '+carTotal()+' 次 🚗</p>';
@@ -2582,9 +2665,13 @@ function renderCar(){
   bind("btnCakeRight",()=>holdCake(1,true));
   bind("btnCarSit",()=>sitCopassenger(true));
   bind("btnCarNext",()=>nextCarRide(true));
+  bind("btnCarAccept",()=>acceptCarInvite(true));
+  bind("btnCarDecline",()=>declineCarInvite(true));
+  bind("btnCarCancel",()=>declineCarInvite(true));
+  bind("btnCarLeave",()=>leaveCar(true));
 }
 function drawCar(now){
-  const x=CAR.x+car.pos*0.55,y=CAR.y;
+  const x=CAR.x,y=CAR.y; // 大世界車停原地，挪車只在專屬場景演出
   // 停車格
   ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;ctx.setLineDash([8,7]);
   ctx.strokeRect(CAR.x-108,y-52,232,104);ctx.setLineDash([]);
@@ -2632,7 +2719,7 @@ function drawCar(now){
   const label=car.phase==="done"?"🚗 副駕是他的位置了 · 已坐 "+carTotal()+" 次":
     car.phase==="clear"?"🚗 樹挪開了，副駕門開得了了":
     car.phase==="cake"?"🍰 蛋糕往"+(car.tilt<0?"左":"右")+"滑，快扶好":
-    "🚗 灰灰的車 · 副駕門被樹擋住";
+    "🚗 灰灰的車 · 按 🚗 邀請一起坐副駕";
   ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
   const w=ctx.measureText(label).width+18;
   ctx.fillStyle="rgba(20,28,51,.82)";
@@ -3891,6 +3978,138 @@ function renderCamp(){
     b.onclick=()=>campVote(me.who,+b.dataset.site,true);
   });
 }
+function drawCarScene(now){
+  // 專屬車邊／車內場景（960×640）：車慢慢往前挪、樹往後退、扶蛋糕站車旁、
+  // 門開坐進副駕後切車內視角，車窗風景捲動。面板小而靠下，角色泡泡在上方。
+  const sky=ctx.createLinearGradient(0,0,0,340);sky.addColorStop(0,"#141c33");sky.addColorStop(1,"#35508a");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,VIEW.w,360);
+  ctx.fillStyle="#fff6c9";ctx.beginPath();ctx.arc(84,66,26,0,7);ctx.fill();
+  ctx.fillStyle="#1b2440";ctx.beginPath();ctx.arc(72,58,21,0,7);ctx.fill();
+  ctx.fillStyle="#fff";
+  for(let i=0;i<70;i++){const sx=(i*167)%VIEW.w,sy=(i*53)%170;ctx.globalAlpha=.4+.6*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,3,3);}
+  ctx.globalAlpha=1;
+  const dp=car.displayPos;
+  if(car.phase==="done"){
+    // 車內：擋風玻璃外風景捲動（樹、山、路燈往後退），儀表板＋方向盤
+    ctx.fillStyle="#24365e";
+    ctx.beginPath();ctx.moveTo(0,330);ctx.lineTo(240,190);ctx.lineTo(480,330);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(420,330);ctx.lineTo(700,170);ctx.lineTo(960,330);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#2e6b4f";ctx.fillRect(0,330,VIEW.w,120);
+    const scroll=(now*0.09)%240;
+    for(let i=-1;i<6;i++){
+      const tx=i*240-scroll+120;
+      ctx.fillStyle="#5a4230";ctx.fillRect(tx-5,330,10,44);
+      ctx.fillStyle="#1f4d38";ctx.beginPath();ctx.arc(tx,306,34,0,7);ctx.fill();
+      ctx.fillStyle="#2a6449";ctx.beginPath();ctx.arc(tx-15,292,21,0,7);ctx.fill();
+      ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(tx+110,300,6,0,7);ctx.fill();
+      ctx.fillStyle="#48545f";ctx.fillRect(tx+108,300,4,74);
+    }
+    // 兩人坐前座（駕駛左、副駕右），泡泡在車內上方
+    const ml=Object.assign({},charOf("ml"),{x:360,y:452,dir:"right",moving:false});
+    const zw=Object.assign({},charOf("zw"),{x:600,y:452,dir:"left",moving:false});
+    drawChar(ml,now);drawChar(zw,now);
+    // 儀表板蓋住下半身，方向盤在咪嚕前面、蛋糕在哲瑋腿上
+    ctx.fillStyle="#2b3242";ctx.beginPath();ctx.roundRect(60,478,840,110,26);ctx.fill();
+    ctx.fillStyle="#39445a";ctx.beginPath();ctx.roundRect(60,478,840,26,13);ctx.fill();
+    ctx.strokeStyle="#141a26";ctx.lineWidth=11;
+    ctx.beginPath();ctx.arc(360,512,44,0,7);ctx.stroke();
+    ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(316,512);ctx.lineTo(404,512);ctx.stroke();
+    ctx.font="34px sans-serif";ctx.textAlign="center";
+    ctx.fillText("🍰",600,522+Math.sin(now/500)*2);
+    ctx.font="bold 15px sans-serif";ctx.fillStyle="#d8e6f5";
+    ctx.fillText("🚗 副駕是他的位置了 · 已坐 "+carTotal()+" 次",480,562);
+    ctx.font="26px sans-serif";ctx.fillStyle="#ff7aa8";
+    ctx.fillText("♥",480,392+Math.sin(now/260)*4);
+    // 擋風玻璃框（車內感）：車頂與 A 柱
+    ctx.fillStyle="#232b3a";ctx.fillRect(0,0,VIEW.w,26);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(90,0);ctx.lineTo(40,470);ctx.lineTo(0,470);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(960,0);ctx.lineTo(870,0);ctx.lineTo(920,470);ctx.lineTo(960,470);ctx.closePath();ctx.fill();
+    return;
+  }
+  // 車外側面：遠山與路邊樹隨車前進往後退
+  ctx.fillStyle="#24365e";
+  ctx.beginPath();ctx.moveTo(0,360);ctx.lineTo(220,210);ctx.lineTo(440,360);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(520,360);ctx.lineTo(770,190);ctx.lineTo(960,360);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#2e6b4f";ctx.fillRect(0,360,VIEW.w,VIEW.h-360);
+  const bgOff=(dp*4.2)%260;
+  for(let i=-1;i<6;i++){
+    const tx=i*260-bgOff+90;
+    ctx.fillStyle="#5a4230";ctx.fillRect(tx-4,392,8,30);
+    ctx.fillStyle="#26573f";ctx.beginPath();ctx.arc(tx,372,27,0,7);ctx.fill();
+  }
+  // 路面與標線捲動
+  ctx.fillStyle="#3c4654";ctx.fillRect(0,452,VIEW.w,104);
+  ctx.fillStyle="#fff3a6";
+  const dashOff=(dp*6)%90;
+  for(let x=-90;x<VIEW.w+90;x+=90)ctx.fillRect(x-dashOff,500,48,7);
+  // 灰灰的車（側面，車頭朝右）：挪車時輕微晃動、輪子轉
+  const moving=Math.abs(car.pos-dp)>0.6;
+  const cx=452,cy=452+(moving?Math.sin(now/70)*1.6:0);
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(cx,548,235,20,0,0,7);ctx.fill();
+  ctx.fillStyle="#8a94a2";
+  ctx.beginPath();ctx.roundRect(cx-228,cy-58,456,96,30);ctx.fill();
+  ctx.strokeStyle="#3c4654";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle="#98a4b2";
+  ctx.beginPath();ctx.roundRect(cx-150,cy-128,272,82,30);ctx.fill();ctx.stroke();
+  // 車窗：咪嚕在駕駛座（左前窗）專心開車
+  ctx.fillStyle="#bfe0ff";
+  ctx.beginPath();ctx.roundRect(cx-132,cy-116,104,58,14);ctx.fill();
+  ctx.beginPath();ctx.roundRect(cx-14,cy-116,112,58,14);ctx.fill();
+  const ml=Object.assign({},charOf("ml"),{x:cx-80,y:cy-52,dir:"right",moving:false});
+  drawChar(ml,now);
+  ctx.fillStyle="#8a94a2";ctx.beginPath();ctx.roundRect(cx-228,cy-52,456,90,24);ctx.fill();
+  ctx.strokeStyle="#3c4654";ctx.lineWidth=3;ctx.stroke();
+  // 副駕門（右側）：被樹擋住時關著，clear 時打開
+  const doorX=cx+18,doorY=cy-52;
+  if(car.phase==="clear"){
+    ctx.fillStyle="#7c8794";
+    ctx.beginPath();ctx.moveTo(doorX,doorY);ctx.lineTo(doorX+118,doorY+26);ctx.lineTo(doorX+118,doorY+104);ctx.lineTo(doorX,doorY+82);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#3c4654";ctx.lineWidth=3;ctx.stroke();
+    ctx.fillStyle="#ffd166";ctx.beginPath();ctx.roundRect(cx+22,cy-40,72,66,10);ctx.fill();
+    ctx.font="bold 14px sans-serif";ctx.textAlign="center";ctx.fillStyle="#5a3a08";
+    ctx.fillText("副駕",cx+58,cy-2);
+  }else{
+    ctx.strokeStyle="rgba(60,70,84,.8)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(doorX,doorY,92,86,10);ctx.stroke();
+    ctx.fillStyle="#3c4654";ctx.fillRect(doorX+66,doorY+30,18,6);
+  }
+  // 車燈與輪子（轉動輻條）
+  ctx.fillStyle="#fff3a6";ctx.beginPath();ctx.ellipse(cx+218,cy-26,14,10,0,0,7);ctx.fill();
+  ctx.fillStyle="#ff8a8a";ctx.beginPath();ctx.ellipse(cx-220,cy-26,10,9,0,0,7);ctx.fill();
+  [cx-150,cx+150].forEach(wx=>{
+    ctx.fillStyle="#22262c";ctx.beginPath();ctx.arc(wx,cy+42,40,0,7);ctx.fill();
+    ctx.fillStyle="#a8b2bf";ctx.beginPath();ctx.arc(wx,cy+42,19,0,7);ctx.fill();
+    ctx.strokeStyle="#3c4654";ctx.lineWidth=4;
+    const a=dp*0.14;
+    for(let k=0;k<3;k++){const t=a+k*Math.PI/3;
+      ctx.beginPath();ctx.moveTo(wx-Math.cos(t)*17,cy+42-Math.sin(t)*17);
+      ctx.lineTo(wx+Math.cos(t)*17,cy+42+Math.sin(t)*17);ctx.stroke();}
+  });
+  // 擋住副駕門的樹：車往前挪，它相對往後退
+  const treeX=doorX+52-dp*2.6;
+  ctx.fillStyle="#5a4230";ctx.fillRect(treeX-7,430,14,118);
+  ctx.fillStyle="#1f4d38";ctx.beginPath();ctx.arc(treeX,392,54,0,7);ctx.fill();
+  ctx.fillStyle="#2a6449";ctx.beginPath();ctx.arc(treeX-26,366,34,0,7);ctx.fill();
+  ctx.fillStyle="#357a59";ctx.beginPath();ctx.arc(treeX+24,372,28,0,7);ctx.fill();
+  // 哲瑋站在車旁扶著蛋糕（滑動時蛋糕偏移）
+  const zw=Object.assign({},charOf("zw"),{x:782,y:500,dir:"left",moving:false});
+  drawChar(zw,now);
+  const cakeOff=car.phase==="cake"?car.tilt*22:0;
+  ctx.font="36px sans-serif";ctx.textAlign="center";
+  ctx.save();ctx.translate(748+cakeOff,470);ctx.rotate(car.phase==="cake"?car.tilt*0.28:0);
+  ctx.fillText("🍰",0,0);ctx.restore();
+  if(car.phase==="cake"){
+    ctx.font="bold 22px sans-serif";ctx.fillStyle="#ffd166";
+    ctx.fillText(car.tilt<0?"◀ 往左滑！":"往右滑！▶",748+cakeOff,424);
+  }
+  ctx.font="bold 15px sans-serif";ctx.fillStyle="#d8e6f5";
+  const label=car.phase==="clear"?"✨ 樹挪開了，副駕門開得了了":
+    car.phase==="cake"?"🍰 蛋糕滑了，快扶好":
+    "🌳 副駕門被樹擋住 · 車往前挪 "+Math.floor(car.pos)+"%";
+  const w=ctx.measureText(label).width+24;
+  ctx.fillStyle="rgba(20,28,51,.85)";ctx.beginPath();ctx.roundRect(480-w/2,222,w,30,15);ctx.fill();
+  ctx.fillStyle="#d8e6f5";ctx.fillText(label,480,242);
+}
 function drawCampScene(now){
   // 專屬營地場景（960×640）：夜空、山、溪、帳篷、營火、烤肉架、投票板，兩人站中間面對面
   const sky=ctx.createLinearGradient(0,0,0,300);sky.addColorStop(0,"#141c33");sky.addColorStop(1,"#35508a");
@@ -4008,7 +4227,7 @@ function drawCamp(now){
   ctx.fillStyle="#ffe3c2";ctx.fillText(label,x,y+81);
 }
 function drawMinimap(W,H){
-  if(!mode||concert.phase!=="idle"||campScene)return;
+  if(!mode||concert.phase!=="idle"||campScene||carScene)return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
   ctx.fillStyle="rgba(20,28,51,.78)";
   ctx.beginPath();ctx.roundRect(x-4,y-4,mw+8,mh+8,10);ctx.fill();
@@ -4030,14 +4249,22 @@ function drawScene(now){
   const ox=(W-VIEW.w*scale)/2,oy=(H-VIEW.h*scale)/2;
   ctx.fillStyle="#16203c";ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
-  if(campScene){
+  if(campScene||carScene){
     ctx.translate(0,Math.min(0,Math.max(48,H*0.07)-oy)); // 直式手機場景上移，角色泡泡在面板上方
-    drawCampScene(now);
+    if(carScene)drawCarScene(now);else drawCampScene(now);
+    floats=floats.filter(f=>now<f.until);
+    floats.forEach(f=>{
+      ctx.font="bold 16px sans-serif";ctx.textAlign="center";
+      const w=ctx.measureText(f.text).width+22;
+      ctx.fillStyle="rgba(20,28,51,.88)";
+      ctx.beginPath();ctx.roundRect(f.x-w/2,f.y-18,w,27,13);ctx.fill();
+      ctx.fillStyle="#ffd9e6";ctx.fillText(f.text,f.x,f.y);
+    });
     hearts=hearts.filter(h=>now<h.until);
     hearts.forEach(h=>{
       const t=1-(h.until-now)/2200;
       ctx.font="26px sans-serif";ctx.textAlign="center";ctx.fillStyle="#ff7aa8";ctx.globalAlpha=1-t*.6;
-      ctx.fillText("♥",480+Math.sin(t*6+h.seed)*26,430-t*90);ctx.globalAlpha=1;
+      const hx=carScene&&car.phase!=="done"?748:480;ctx.fillText("♥",hx+Math.sin(t*6+h.seed)*26,420-t*90);ctx.globalAlpha=1;
     });
     ctx.restore();return;
   }
@@ -4323,7 +4550,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||carScene||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -4359,7 +4586,7 @@ function loop(now){
     bakeStep(now);
     campStep(now);
     concertStep(now,dt);
-    if(mode==="single"&&concert.phase==="idle"&&!campScene)npcStep(now,dt);
+    if(mode==="single"&&concert.phase==="idle"&&!campScene&&!carScene)npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
   }
   drawScene(now);
@@ -4390,7 +4617,7 @@ function npcStep(now,dt){
     return;
   }
   // 活動演出／面板開啟時 NPC 站好陪演，不亂走
-  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||meteor.on){partner.moving=false;return;}
+  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||carScene||meteor.on){partner.moving=false;return;}
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;partner.dir=me.x<partner.x?"left":"right";return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12||d>520){
@@ -4650,8 +4877,16 @@ function onData(d){
   }else if(d.t==="car"){
     if(d.phase==="counts"){
       partnerCarCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
-      if(carOpen)renderCar();
-    }else if(d.phase==="drive"&&partner.who==="ml"&&car.phase==="drive"&&
+      if(carOpen)renderCar();if(wallOpen)renderWall();
+    }else if(d.phase==="invite"&&car.phase==="idle"&&!carScene&&concert.phase==="idle"){
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();
+      car.phase="invite";car.inviteFrom=partner.who;car.inviteUntil=performance.now()+30000;car.note="";
+      carOpen=true;$("carPanel").classList.remove("hidden");renderCar();
+      partner.bubble="一起坐副駕嘛 🚗";partner.bubbleUntil=performance.now()+3600;
+    }else if(d.phase==="accept"&&car.phase==="invite"&&car.inviteFrom===me.who){acceptCarInvite(false);}
+    else if(d.phase==="decline"&&car.phase==="invite"){declineCarInvite(false);}
+    else if(d.phase==="leave"&&carScene){leaveCar(false);}
+    else if(d.phase==="drive"&&partner.who==="ml"&&car.phase==="drive"&&
         ["good","ok","jerk"].includes(d.quality)&&(d.tilt===-1||d.tilt===1)){
       driveCar(false,d.quality,d.tilt);
     }else if(d.phase==="cakeOk"&&partner.who==="zw"&&car.phase==="cake"&&d.side===car.tilt){
@@ -4659,13 +4894,13 @@ function onData(d){
     }else if(d.phase==="cakeWrong"&&partner.who==="zw"&&car.phase==="cake"&&
         (d.side===-1||d.side===1)&&d.side!==car.tilt){
       holdCake(d.side,false);
-    }else if(d.phase==="door"&&partner.who==="zw"){
+    }else if(d.phase==="door"&&partner.who==="zw"&&carScene){
       tryCarDoor(false);
-    }else if(d.phase==="back"&&partner.who==="zw"){
+    }else if(d.phase==="back"&&partner.who==="zw"&&carScene){
       tryBackSeat(false);
-    }else if(d.phase==="sit"&&partner.who==="zw"&&car.phase==="clear"){
+    }else if(d.phase==="sit"&&partner.who==="zw"&&carScene&&car.phase==="clear"){
       sitCopassenger(false);
-    }else if(d.phase==="next"&&car.phase==="done"){
+    }else if(d.phase==="next"&&carScene&&car.phase==="done"){
       car.doneAt=0;nextCarRide(false);
     }
   }else if(d.t==="trip"){
@@ -4834,7 +5069,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();if(campOpen)leaveCamp(true);}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)leaveCar(true);if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();if(campOpen)leaveCamp(true);}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -4852,8 +5087,8 @@ $("btnDiary").onclick=()=>diaryOpen?closeDiary():openDiary();
 $("btnDiaryClose").onclick=closeDiary;
 $("btnPost").onclick=()=>postOpen?closePostcard():openPostcard();
 $("btnPostClose").onclick=closePostcard;
-$("btnCar").onclick=()=>carOpen?closeCar():openCar();
-$("btnCarClose").onclick=closeCar;
+$("btnCar").onclick=()=>carOpen?leaveCar(true):openCar();
+$("btnCarClose").onclick=()=>leaveCar(true);
 $("btnTrip").onclick=()=>tripOpen?closeTrip():openTrip();
 $("btnTripClose").onclick=closeTrip;
 $("btnHike").onclick=()=>hikeOpen?closeHike():openHike();
@@ -4888,7 +5123,7 @@ addEventListener("keydown",e=>{
   if(e.key.toLowerCase()==="m")pressMeteor();
   if(e.key.toLowerCase()==="n")diaryOpen?closeDiary():openDiary();
   if(e.key.toLowerCase()==="p")postOpen?closePostcard():openPostcard();
-  if(e.key.toLowerCase()==="c")carOpen?closeCar():openCar();
+  if(e.key.toLowerCase()==="c")carOpen?leaveCar(true):openCar();
   if(e.key.toLowerCase()==="t")tripOpen?closeTrip():openTrip();
   if(e.key.toLowerCase()==="h")hikeOpen?closeHike():openHike();
   if(e.key.toLowerCase()==="b")bakeOpen?closeBake():openBake();
@@ -4915,7 +5150,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v21",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v22",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -4931,9 +5166,9 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   resolvePostEvent,openPostcardMail,verticalPostcard,collectPostcard,nextPostcard,
   postCount,postStamps,postTotal,POST_COLORS,POST_STAMPS,resetPostcard,
   get postOpen(){return postOpen},partnerPostCount:()=>partnerPostCount,
-  CAR,nearCar,car,openCar,closeCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
+  CAR,nearCar,car,openCar,closeCar,acceptCarInvite,declineCarInvite,leaveCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
-  get carOpen(){return carOpen},partnerCarCount:()=>partnerCarCount,
+  get carOpen(){return carOpen},get carScene(){return carScene},partnerCarCount:()=>partnerCarCount,
   setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,BAKE_STEPS,openBake,closeBake,prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
 updateFishHud();
 resize();
