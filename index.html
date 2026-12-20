@@ -163,6 +163,22 @@
   .carBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
   .carWide{width:100%;margin-bottom:10px}
   #carNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v17 嘉義懷舊行程 */
+  #btnTrip{background:#3a6ea8;box-shadow:0 4px 0 #23406b;font-size:24px}
+  #tripPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #7ab5e8;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #tripPanel h2{margin:0 34px 8px 0;font-size:19px}
+  #btnTripClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .tripBoard{background:#fff8e6;color:#4a3a2a;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.65;font-size:14px}
+  .tripBoard .stop{display:inline-block;margin:2px 3px;padding:2px 8px;border-radius:999px;background:#e8dcc0;font-size:12.5px}
+  .tripBoard .stop.done{background:#5fd6a5;color:#123a2a;font-weight:700}
+  .tripBoard .stop.now{background:#ffd166;color:#5a3a08;font-weight:800;outline:2px solid #c94f6d}
+  #tripStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  #stomachBar{height:16px;background:#2b3a6b;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden;margin-bottom:10px}
+  #stomachFill{height:100%;background:linear-gradient(90deg,#ffd166,#ff8fb5);width:0%}
+  .tripGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .tripBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  .tripWide{width:100%;margin-bottom:10px}
+  #tripNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -172,7 +188,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v16 · 嘉義行程研究</div>
+    <div class="verpill">v17 · 嘉義兩天塞滿</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -182,6 +198,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnTrip" aria-label="嘉義懷舊行程">🚂</button>
       <button class="abtn" id="btnCar" aria-label="坐副駕">🚗</button>
       <button class="abtn" id="btnPost" aria-label="寄明信片">📮</button>
       <button class="abtn" id="btnDiary" aria-label="交換日記">📓</button>
@@ -267,14 +284,21 @@
     <div id="carBody"></div>
   </div>
 
+  <!-- 嘉義懷舊行程（v17） -->
+  <div id="tripPanel" class="hidden" role="dialog" aria-label="嘉義懷舊行程">
+    <h2>🚂 嘉義懷舊行程 · 兩天塞滿</h2>
+    <button id="btnTripClose" aria-label="關閉嘉義行程">✖</button>
+    <div id="tripBody"></div>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站（v16 研究預告）；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 右下火車站立了嘉義行程牌：兩天夠不夠、要準備兩個胃——下一版一起出發</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程出發：他是嘉義通帶路、她決定節奏，兩天塞滿、要準備兩個胃，蚵仔她自己一盤</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v16 · 研究版 🚂 嘉義懷舊行程 · 兩天夠不夠？</div>
+    <div class="verpill">v17 · 🚂 嘉義懷舊行程 · 兩天塞滿、兩個胃</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -921,14 +945,17 @@ function renderWall(){
       "她有一張簽名海報，一直找不到地方貼——這面牆就是留給它的。去海報牆開演，散場時在後台門要到簽名就會貼上來。")+
     item("🧣","芒果醬毛巾（稀有）",w.towel,
       "一直沒買到的那條，終於掛上牆了 ♥",
-      "想買的毛巾店家不賣，成了未完成的願望。演唱會快樂值夠高（≥26）並要到簽名，才會掉這條。");
+      "想買的毛巾店家不賣，成了未完成的願望。演唱會快樂值夠高（≥26）並要到簽名，才會掉這條。")+
+    item("🚂","嘉義兩天行程",tripTotal(),
+      "兩天塞滿懷舊吃的，足湯整修蓋了「下次再去」章——下次還要一起去 ♥",
+      "她堅持兩天夠、他拗三天。去右下火車站按 🚂，嘉義通帶路、她決定節奏，走完兩天就蓋章收進來。");
   $("wallNote").textContent=(mode==="host"||mode==="guest")
     ?"雙人連線：牆上顯示兩人收集的較多者（你這邊海報 ×"+m.poster+"、毛巾 ×"+m.towel+"；對方海報 ×"+partnerCollection.poster+"、毛巾 ×"+partnerCollection.towel+"）♥"
     :"收集存在這台裝置；雙人連線時會跟對方同步牆上的數量 ♥";
 }
 function openWall(){
   if(concert.phase!=="idle")return;
-  closePostcard();closeCar();
+  closePostcard();closeCar();closeTrip();
   stagePair(WALL.x,WALL.y+10,"🖼️");
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
@@ -1045,7 +1072,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();
   stagePair(CAL.x,CAL.y+20,"📅");
   calOpen=true;
   $("calPanel").classList.remove("hidden");
@@ -1570,7 +1597,7 @@ function openDiary(){
     addFloat("📓 日記本在中央長椅旁（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();
   stagePair(DIARY.x,DIARY.y,"📓");
   diaryOpen=true;diary.npcNextAt=performance.now()+700;
   $("diaryPanel").classList.remove("hidden");
@@ -1947,7 +1974,7 @@ function openPostcard(){
     addFloat("📮 郵筒在左下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();
   stagePair(MAILBOX.x,MAILBOX.y,"📮");
   postOpen=true;post.npcNextAt=performance.now()+800;post.shownProgress=-1;
   $("postPanel").classList.remove("hidden");
@@ -2545,16 +2572,272 @@ function drawCar(now){
    所以下一版不是觀光打卡——是嘉義通帶路、兩天塞滿懷舊吃的雙人行程。 */
 const TRAIN={x:1540,y:1040};
 function nearTrain(c){return Math.hypot(c.x-TRAIN.x,c.y-(TRAIN.y+36))<112;}
-let wasNearTrain=false;
+let wasNearTrain=false,tripOpen=false,partnerTripCount=0;
+/* v17 實作（設計見 ROADMAP v16 研究）：不是觀光打卡——嘉義通帶路（哲瑋選站
+   講懷舊）、咪嚕決定節奏（睡晚一點／兩天夠了／蚵仔自己一盤不可刪）；
+   吃滿兩個胃要散步消化；足湯整修一起蓋「下次再去」章。 */
+const TRIP_STOPS=[
+ {icon:"🍗",name:"喜歡的火雞肉飯",day:"第一天中午",type:"eat",
+  lead:"這家是我以前常吃的，先吃這個！",act:"開吃！兩個胃準備好 🍗",done:"好吃！嘉義通沒騙人 ♥"},
+ {icon:"🎓",name:"嘉大畢業照",day:"第一天下午",type:"photo",
+  lead:"畢業衣服放機車車廂，機車停外面走進去拍！",act:"一起按快門 📸",done:"畢業照拍好了 🎓♥"},
+ {icon:"🌳",name:"日射塔公園",day:"第一天下午",type:"walk",
+  lead:"這裡以前常來，散步消化一下",act:"散步消化 🌳",done:"消化了，胃又有位置了"},
+ {icon:"🍖",name:"烤肉",day:"第一天傍晚",type:"eat",
+  lead:"晚上吃烤肉，我以前也常吃這家",act:"開烤！🍖",done:"烤肉好好吃，好棒好讚"},
+ {icon:"♨️",name:"泡腳足湯",day:"第一天晚上",type:"next",
+  lead:"來泡腳思考人生……欸，足湯在整修",act:"沒關係，下次再去 ♨️",done:"蓋章：下次再去 ♥"},
+ {icon:"🌙",name:"文化路夜市",day:"第一天半夜",type:"eat",
+  lead:"半夜的文化路，宵夜場開始",act:"夜市宵夜 🌙",done:"半夜還在吃，兩個胃都用上了"},
+ {icon:"😴",name:"睡到 11 點",day:"第二天",type:"sleep",
+  lead:"第二天了，行程還很多欸",act:"睡晚一點，11 點再起 😴",done:"睡飽了，節奏我決定 ♥"},
+ {icon:"🦪",name:"蚵仔自己一盤",day:"第二天中午",type:"oyster",
+  lead:"蚵仔來了……我可以吃一顆嗎",act:"蚵仔我自己吃一盤 🦪",done:"自己一盤，最滿足 ♥"},
+ {icon:"🍗",name:"另一家火雞肉飯",day:"第二天下午",type:"eat",
+  lead:"最後再一家雞肉飯，兩天塞滿！",act:"最後一吃 🍗",done:"兩天塞滿，懷舊行程完成 ♥"}
+];
+const trip={phase:"board",boarded:{zw:false,ml:false},idx:0,sub:"lead",
+  stomach:0,shutter:{zw:false,ml:false},note:"",npcNextAt:0,doneAt:0,twice:false};
+function tripCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-chiayi-trip-count"),10)||0));}catch(e){return 0;}}
+function tripTotal(){return Math.max(tripCount(),partnerTripCount);}
+function sendTripCounts(){send({t:"trip",phase:"counts",count:tripCount()});}
+function resetTrip(){
+  closeTrip();
+  Object.assign(trip,{phase:"board",boarded:{zw:false,ml:false},idx:0,sub:"lead",
+    stomach:0,shutter:{zw:false,ml:false},note:"",npcNextAt:0,doneAt:0,twice:false});
+  partnerTripCount=0;
+}
+function tripNpcSoon(){trip.npcNextAt=performance.now()+1700;}
 function trainStep(now){
   const near=nearTrain(me);
-  if(near&&!wasNearTrain&&concert.phase==="idle"&&!meteor.on){
+  if(near&&!wasNearTrain&&concert.phase==="idle"&&!meteor.on&&!tripOpen){
     me.bubble=me.who==="ml"?"兩天夠了啦 🚂":"嘉義要三天！！！🚂";
     me.bubbleUntil=now+3400;
-    addFloat("🚂 嘉義行程牌：雞肉飯→嘉大→日射塔→烤肉→文化路（下一版出發）",TRAIN.x,TRAIN.y-128,4200);
+    addFloat("🚂 按 🚂 嘉義懷舊行程：兩天塞滿（已去 "+tripTotal()+" 次）",TRAIN.x,TRAIN.y-128,4200);
     if(mode==="single"){partner.bubble="你是嘉義通，你帶路 ♥";partner.bubbleUntil=now+3400;}
   }
   wasNearTrain=near;
+  // 單人：咪嚕 NPC 上車／決定節奏那半（吃、睡、蚵仔、快門）
+  if(mode==="single"&&tripOpen&&now>=trip.npcNextAt){
+    if(trip.phase==="board"&&!trip.boarded.ml){trip.npcNextAt=now+999999;boardTrip("ml",false);}
+    else if(trip.phase==="trip"&&trip.sub==="act"){
+      const st=TRIP_STOPS[trip.idx];
+      if(st.type==="photo"&&!trip.shutter.ml){trip.npcNextAt=now+999999;shutterTrip("ml",false);}
+      else if(st.type!=="photo"){trip.npcNextAt=now+999999;actTrip(false);}
+    }
+  }
+}
+function openTrip(){
+  if(!mode||concert.phase!=="idle")return false;
+  if(!nearTrain(me)){
+    me.bubble="嘉義火車站在右下，走過去再上車 🚂";me.bubbleUntil=performance.now()+2800;
+    addFloat("🚂 嘉義火車站在右下（看右上小地圖）",me.x,me.y-128,2800);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();
+  stagePair(TRAIN.x,TRAIN.y+6,"🚂");
+  tripOpen=true;tripNpcSoon();
+  $("tripPanel").classList.remove("hidden");
+  renderTrip();
+  return true;
+}
+function closeTrip(){
+  tripOpen=false;
+  const p=$("tripPanel");if(p)p.classList.add("hidden");
+}
+function boardTrip(who,mine){
+  if(trip.phase!=="board"||(who!=="zw"&&who!=="ml")||trip.boarded[who])return false;
+  if(mine&&me.who!==who)return false;
+  trip.boarded[who]=true;
+  const now=performance.now(),c=charOf(who);
+  c.bubble=who==="zw"?"我上車了！坐一起喔 🚂":"我這班比較晚，比較有精神 🚂";
+  c.bubbleUntil=now+3200;c.act={emoji:"🚂",until:now+1500};
+  if(trip.boarded.zw&&trip.boarded.ml){
+    trip.phase="trip";trip.idx=0;trip.sub="lead";
+    addFloat("🚂 坐一起了！嘉義懷舊行程出發（兩天塞滿）",TRAIN.x,TRAIN.y-128,4200);
+    charOf("ml").bubble="你是嘉義通，你帶路 ♥";charOf("ml").bubbleUntil=now+3400;
+  }else{
+    trip.note=who==="zw"?"哲瑋上車了，等咪嚕那班——要坐一起喔 🚂":"咪嚕上車了，等哲瑋——他差點記錯自己那班 😂";
+    tripNpcSoon();
+  }
+  if(mine)send({t:"trip",phase:"board"});
+  if(tripOpen)renderTrip();
+  return true;
+}
+function extraDayTrip(mine){
+  if(trip.phase==="done")return false;
+  if(mine&&me.who!=="zw")return false;
+  const now=performance.now();
+  charOf("zw").bubble="嘉義要三天！！！";charOf("zw").bubbleUntil=now+3200;
+  charOf("ml").bubble="兩天夠了啦 😂";charOf("ml").bubbleUntil=now+3400;
+  trip.note="多玩一天被否決 😂 嘉義不用玩這麼多天——兩天塞滿就好。";
+  if(mine)send({t:"trip",phase:"extra"});
+  if(tripOpen)renderTrip();
+  return false;
+}
+function twiceTrip(mine){
+  if(trip.phase==="done"||trip.twice)return false;
+  if(mine&&me.who!=="zw")return false;
+  trip.twice=true;
+  const now=performance.now();
+  charOf("zw").bubble="那玩兩次兩天！";charOf("zw").bubbleUntil=now+3200;
+  charOf("ml").bubble="……好啦，兩次兩天 ♥";charOf("ml").bubbleUntil=now+3400;
+  trip.note="折衷通過：不玩三天，玩兩次兩天 🚂 走完這次，下次再去一次。";
+  if(mine)send({t:"trip",phase:"twice"});
+  if(tripOpen)renderTrip();
+  return true;
+}
+function leadTrip(mine){
+  if(trip.phase!=="trip"||trip.sub!=="lead")return false;
+  if(mine&&me.who!=="zw")return false;
+  const st=TRIP_STOPS[trip.idx],now=performance.now();
+  charOf("zw").bubble=st.lead;charOf("zw").bubbleUntil=now+3600;
+  charOf("zw").act={emoji:st.icon,until:now+1600};
+  // 兩個胃都滿了還要吃：先散步消化（蚵仔那盤除外，她自己一盤照吃）
+  if((st.type==="eat")&&trip.stomach>=3){
+    trip.sub="walk";
+    trip.note="兩個胃都滿了 😂 先散步消化一下，才能再吃。";
+    charOf("ml").bubble="要準備兩個胃的，滿了啦";charOf("ml").bubbleUntil=now+3400;
+  }else{
+    trip.sub="act";trip.note="";tripNpcSoon();
+  }
+  if(mine)send({t:"trip",phase:"lead",idx:trip.idx});
+  if(tripOpen)renderTrip();
+  return true;
+}
+function walkTrip(mine){
+  if(trip.phase!=="trip"||trip.sub!=="walk")return false;
+  trip.stomach=Math.max(0,trip.stomach-2);trip.sub="act";trip.note="";
+  const now=performance.now();
+  charOf("zw").bubble="八掌溪邊散步消化 🌳";charOf("zw").bubbleUntil=now+3200;
+  charOf("ml").bubble="消化了，可以再吃了 ♥";charOf("ml").bubbleUntil=now+3200;
+  tripNpcSoon();
+  if(mine)send({t:"trip",phase:"walk",idx:trip.idx});
+  if(tripOpen)renderTrip();
+  return true;
+}
+function stealOyster(mine){
+  const st=TRIP_STOPS[trip.idx];
+  if(trip.phase!=="trip"||!st||st.type!=="oyster"||trip.sub!=="act")return false;
+  if(mine&&me.who!=="zw")return false;
+  const now=performance.now();
+  charOf("zw").bubble="偷吃一顆就好嘛 🦪";charOf("zw").bubbleUntil=now+3000;
+  charOf("ml").bubble="不行！蚵仔我自己一盤！！";charOf("ml").bubbleUntil=now+3400;
+  trip.note="偷吃被擋 😂 蚵仔她自己吃一盤，這條不可刪。";
+  if(mine)send({t:"trip",phase:"steal"});
+  if(tripOpen)renderTrip();
+  return false;
+}
+function shutterTrip(who,mine){
+  const st=TRIP_STOPS[trip.idx];
+  if(trip.phase!=="trip"||trip.sub!=="act"||!st||st.type!=="photo")return false;
+  if((who!=="zw"&&who!=="ml")||trip.shutter[who])return false;
+  if(mine&&me.who!==who)return false;
+  trip.shutter[who]=true;
+  const now=performance.now(),c=charOf(who);
+  c.bubble="📸 按快門！";c.bubbleUntil=now+2600;c.act={emoji:"📸",until:now+1500};
+  if(mine)send({t:"trip",phase:"shutter"});
+  if(trip.shutter.zw&&trip.shutter.ml)finishTripStop();
+  else{trip.note="等另一個人也按快門，兩人一起拍 📸";tripNpcSoon();if(tripOpen)renderTrip();}
+  return true;
+}
+function actTrip(mine){
+  const st=TRIP_STOPS[trip.idx];
+  if(trip.phase!=="trip"||trip.sub!=="act"||!st||st.type==="photo")return false;
+  if(mine&&me.who!=="ml")return false;
+  finishTripStop();
+  if(mine)send({t:"trip",phase:"act",idx:trip.idx});
+  return true;
+}
+function finishTripStop(){
+  const st=TRIP_STOPS[trip.idx],now=performance.now();
+  if(st.type==="eat"||st.type==="oyster")trip.stomach=Math.min(4,trip.stomach+1);
+  if(st.type==="walk")trip.stomach=Math.max(0,trip.stomach-2);
+  charOf("ml").bubble=st.done;charOf("ml").bubbleUntil=now+3600;
+  charOf("ml").act={emoji:st.icon,until:now+1700};
+  charOf("zw").act={emoji:"♥",until:now+1700};
+  spawnHearts(me);spawnHearts(partner);
+  trip.idx++;trip.sub="lead";trip.shutter={zw:false,ml:false};trip.note="";
+  if(trip.idx>=TRIP_STOPS.length){
+    trip.phase="done";trip.doneAt=now;
+    try{localStorage.setItem("zwml-chiayi-trip-count",String(tripCount()+1));}catch(e){}
+    charOf("zw").bubble="兩天塞滿了！下次再來 🚂♥";charOf("zw").bubbleUntil=now+4200;
+    charOf("ml").bubble="兩天夠了，下次再去 ♥";charOf("ml").bubbleUntil=now+4200;
+    addFloat("🚂 嘉義懷舊行程完成（共 "+tripTotal()+" 次）· 足湯下次再去 ♨️",TRAIN.x,TRAIN.y-128,5200);
+    sendTripCounts();
+  }else{
+    addFloat(st.icon+" "+st.name+" ✓ 下一站："+TRIP_STOPS[trip.idx].icon+" "+TRIP_STOPS[trip.idx].name,TRAIN.x,TRAIN.y-128,3600);
+  }
+  if(tripOpen)renderTrip();
+}
+function nextTrip(mine){
+  if(trip.phase!=="done")return false;
+  if(performance.now()-trip.doneAt<800)return false;
+  Object.assign(trip,{phase:"board",boarded:{zw:false,ml:false},idx:0,sub:"lead",
+    stomach:0,shutter:{zw:false,ml:false},note:"",twice:false});
+  tripNpcSoon();
+  if(mine)send({t:"trip",phase:"next"});
+  if(tripOpen)renderTrip();
+  return true;
+}
+function renderTrip(){
+  const iAmMl=me.who==="ml",iAmZw=me.who==="zw";
+  const stops=TRIP_STOPS.map((st,i)=>{
+    const cls=trip.phase==="done"||i<trip.idx?"done":(trip.phase==="trip"&&i===trip.idx?"now":"");
+    return '<span class="stop '+cls+'">'+st.icon+" "+st.name+"</span>";
+  }).join("");
+  let status="",html='<div class="tripBoard">📌 行程公告（兩天塞滿）<br>'+stops+
+    '<br><small>已去嘉義 '+tripTotal()+' 次 · 足湯下次再去 ♨️</small></div>';
+  html+='<div id="stomachBar"><div id="stomachFill" style="width:'+Math.min(100,trip.stomach/3*100)+'%"></div></div>';
+  if(trip.phase==="board"){
+    status=(trip.note?trip.note+"\n":"")+"不同站上車，要坐一起 🚂\n"+
+      "哲瑋 "+(trip.boarded.zw?"已上車 ✓":"還沒上車（差點記錯班次）")+" · 咪嚕 "+(trip.boarded.ml?"已上車 ✓":"還沒上車（她那班比較晚，比較有精神）");
+    if(!trip.boarded[me.who])html+='<button id="btnTripBoard" class="tripWide">上車，坐一起 🚂</button>';
+    else html+='<button class="tripWide" disabled>等對方上車，坐一起…</button>';
+    if(iAmZw)html+='<div class="tripGrid"><button class="tripBtn" id="btnTripExtra">多玩一天！三天！</button>'+
+      '<button class="tripBtn" id="btnTripTwice">那玩兩次兩天</button></div>';
+  }else if(trip.phase==="trip"){
+    const st=TRIP_STOPS[trip.idx];
+    status=st.day+" · "+st.icon+" "+st.name+"（第 "+(trip.idx+1)+"／"+TRIP_STOPS.length+" 站）\n"+
+      "兩個胃："+trip.stomach+"／3"+(trip.stomach>=3?"（滿了，要散步消化）":"")+
+      (trip.note?"\n"+trip.note:"");
+    if(trip.sub==="lead"){
+      if(iAmZw)html+='<button id="btnTripLead" class="tripWide">嘉義通帶路：'+st.icon+" "+st.name+"</button>";
+      else html+='<button class="tripWide" disabled>等嘉義通帶路…</button>';
+    }else if(trip.sub==="walk"){
+      html+='<button id="btnTripWalk" class="tripWide">散步消化 🌳（兩個胃滿了）</button>';
+    }else if(st.type==="photo"){
+      if(!trip.shutter[me.who])html+='<button id="btnTripShutter" class="tripWide">一起按快門 📸</button>';
+      else html+='<button class="tripWide" disabled>等對方也按快門…</button>';
+    }else{
+      if(iAmMl)html+='<button id="btnTripAct" class="tripWide">'+st.act+"</button>";
+      else{
+        html+='<button class="tripWide" disabled>咪嚕決定節奏中…</button>';
+        if(st.type==="oyster")html+='<button id="btnTripSteal" class="tripWide secondary">偷吃一顆蚵仔 🦪</button>';
+      }
+    }
+    if(iAmZw&&!trip.twice)html+='<div class="tripGrid"><button class="tripBtn" id="btnTripExtra">多玩一天！</button>'+
+      '<button class="tripBtn" id="btnTripTwice">玩兩次兩天</button></div>';
+  }else{
+    status="兩天塞滿，懷舊行程走完了 🚂♥ 已去嘉義 "+tripTotal()+" 次。\n"+
+      "他帶她走以前生活過的地方，她決定節奏——足湯整修沒泡到，蓋了「下次再去」章 ♨️";
+    html+='<button id="btnTripNext" class="tripWide">再去一次嘉義（第二次兩天）🚂</button>';
+  }
+  html='<p id="tripStatus"></p>'+html+
+    '<p id="tripNote">哲瑋是嘉義通負責帶路、咪嚕決定節奏：兩天夠了、睡晚一點、'+
+    '蚵仔自己一盤。吃滿兩個胃要散步消化，足湯下次再去。</p>';
+  $("tripBody").innerHTML=html;
+  $("tripStatus").textContent=status;
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnTripBoard",()=>boardTrip(me.who,true));
+  bind("btnTripExtra",()=>extraDayTrip(true));
+  bind("btnTripTwice",()=>twiceTrip(true));
+  bind("btnTripLead",()=>leadTrip(true));
+  bind("btnTripWalk",()=>walkTrip(true));
+  bind("btnTripAct",()=>actTrip(true));
+  bind("btnTripShutter",()=>shutterTrip(me.who,true));
+  bind("btnTripSteal",()=>stealOyster(true));
+  bind("btnTripNext",()=>nextTrip(true));
 }
 function drawTrain(now){
   const x=TRAIN.x,y=TRAIN.y;
@@ -2590,6 +2873,14 @@ function drawTrain(now){
   ctx.font="15px sans-serif";ctx.fillStyle="rgba(255,255,255,.85)";
   for(let i=0;i<3;i++){const t=((now/900)+i/3)%1;ctx.globalAlpha=.8-t*.6;ctx.fillText("○",x-128+Math.sin(t*5+i)*6,y-34-t*36);}
   ctx.globalAlpha=1;
+  const tlabel=trip.phase==="done"?"🚂 嘉義兩天走完 · 已去 "+tripTotal()+" 次 · 足湯下次再去":
+    trip.phase==="trip"?"🚂 嘉義行程中："+TRIP_STOPS[trip.idx].icon+" "+TRIP_STOPS[trip.idx].name:
+    "🚂 嘉義火車站 · 按 🚂 兩天塞滿出發";
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const tw=ctx.measureText(tlabel).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(x-tw/2,y+92,tw,22,11);ctx.fill();
+  ctx.fillStyle="#d8e6f5";ctx.fillText(tlabel,x,y+107);
 }
 function drawMinimap(W,H){
   if(!mode||concert.phase!=="idle")return;
@@ -2890,7 +3181,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -2954,7 +3245,7 @@ function npcStep(now,dt){
     return;
   }
   // 活動演出／面板開啟時 NPC 站好陪演，不亂走
-  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||meteor.on){partner.moving=false;return;}
+  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||meteor.on){partner.moving=false;return;}
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;partner.dir=me.x<partner.x?"left":"right";return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12||d>520){
@@ -3060,16 +3351,16 @@ function setupConn(c,isHost){
     }
     me.y=partner.y=WORLD.h/2;
     snapCam();
-    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();
+    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -3232,6 +3523,29 @@ function onData(d){
     }else if(d.phase==="next"&&car.phase==="done"){
       car.doneAt=0;nextCarRide(false);
     }
+  }else if(d.t==="trip"){
+    if(d.phase==="counts"){
+      partnerTripCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(tripOpen)renderTrip();if(wallOpen)renderWall();
+    }else if(d.phase==="board"&&trip.phase==="board"){
+      boardTrip(partner.who,false);
+    }else if(d.phase==="extra"&&partner.who==="zw"){
+      extraDayTrip(false);
+    }else if(d.phase==="twice"&&partner.who==="zw"){
+      twiceTrip(false);
+    }else if(d.phase==="lead"&&partner.who==="zw"&&d.idx===trip.idx){
+      leadTrip(false);
+    }else if(d.phase==="walk"&&d.idx===trip.idx){
+      walkTrip(false);
+    }else if(d.phase==="act"&&partner.who==="ml"&&d.idx===trip.idx){
+      actTrip(false);
+    }else if(d.phase==="shutter"){
+      shutterTrip(partner.who,false);
+    }else if(d.phase==="steal"&&partner.who==="zw"){
+      stealOyster(false);
+    }else if(d.phase==="next"&&trip.phase==="done"){
+      trip.doneAt=0;nextTrip(false);
+    }
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -3240,7 +3554,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();
+    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();
     sendPos(true);
   }
 }
@@ -3294,7 +3608,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -3306,7 +3620,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();snapCam();
@@ -3328,7 +3642,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -3348,6 +3662,8 @@ $("btnPost").onclick=()=>postOpen?closePostcard():openPostcard();
 $("btnPostClose").onclick=closePostcard;
 $("btnCar").onclick=()=>carOpen?closeCar():openCar();
 $("btnCarClose").onclick=closeCar;
+$("btnTrip").onclick=()=>tripOpen?closeTrip():openTrip();
+$("btnTripClose").onclick=closeTrip;
 (function(){
   const b=$("btnBeat");
   const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
@@ -3375,6 +3691,7 @@ addEventListener("keydown",e=>{
   if(e.key.toLowerCase()==="n")diaryOpen?closeDiary():openDiary();
   if(e.key.toLowerCase()==="p")postOpen?closePostcard():openPostcard();
   if(e.key.toLowerCase()==="c")carOpen?closeCar():openCar();
+  if(e.key.toLowerCase()==="t")tripOpen?closeTrip():openTrip();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -3397,7 +3714,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v16",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v17",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -3416,7 +3733,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
 updateFishHud();
 resize();
 </script>
