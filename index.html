@@ -68,6 +68,7 @@
   #wardrobeNote{font-size:12px;opacity:.75;margin:10px 0 0;line-height:1.5}
   /* v5 演唱會 */
   #btnConcert{background:#e8a51c;box-shadow:0 4px 0 #b57d10;font-size:24px}
+  #officialLink{position:absolute;bottom:calc(158px + env(safe-area-inset-bottom));right:12px;z-index:27;background:#e8a51c;color:#241a3a;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #b57d10}
   #concertHud{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;background:rgba(20,28,51,.94);border:2px solid #f6c453;border-radius:18px;padding:10px 18px;font-size:15px;font-weight:700;text-align:center;max-width:92vw;line-height:1.55;pointer-events:none;white-space:pre-line}
   #btnBeat{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:27;min-width:0;width:118px;height:118px;border-radius:50%;padding:0;font-size:19px;background:#f6c453;color:#5a3a08;box-shadow:0 6px 0 #b57d10;touch-action:none;user-select:none;-webkit-touch-callout:none}
   #btnBeat:active{transform:translateX(-50%) translateY(3px);box-shadow:0 3px 0 #b57d10}
@@ -171,7 +172,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v14 · 大世界散步</div>
+    <div class="verpill">v15 · 演唱會現場</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -204,6 +205,7 @@
   <div id="concertHud" class="hidden"></div>
   <div id="meteorHud" class="hidden"></div>
   <button id="btnBeat" class="hidden">買票！</button>
+  <a id="officialLink" class="hidden" href="https://www.youtube.com/embed/0ZovJQwB8l0?feature=oembed" target="_blank" rel="noopener">▶ 去 YouTube 聽真歌</a>
   <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
 
   <!-- 衣櫃（v2 換衣服） -->
@@ -268,11 +270,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v14 · 大世界散步 🗺️ · 地圖變大了，牽著手慢慢逛</div>
+    <div class="verpill">v15 · 芒果醬演唱會現場 🥭🎶 · 這次兩人都有毛巾可以揮</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -542,7 +544,7 @@ function posterStep(now){
 const BEATS=16,BEAT_GAP=1100,WALL_DELAY=450,HIT_WIN=300;
 const concert={phase:"idle",ticket:0,myHold:false,partnerHold:false,beatsStart:0,
   myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",
-  signStart:0,signDone:false,drop:"",blockedShown:false};
+  signStart:0,signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1};
 let audioCtx=null;
 function beep(freq,dur,type,gain){
   try{
@@ -573,8 +575,9 @@ function syncConcertUi(){
   if(mode)$("controls").classList.toggle("hidden",on);
   $("btnBeat").classList.toggle("hidden",!on);
   if(on)$("concertHud").textContent=concertHudText();
-  $("btnBeat").textContent=concert.phase==="ticket"?"買票！🎟️":concert.phase==="sign"?"要簽名！✍️":concert.phase==="done"?"♥":"🎶 按拍";
+  $("btnBeat").textContent=concert.phase==="ticket"?"買票！🎟️":concert.phase==="sign"?"要簽名！✍️":concert.phase==="done"?"♥":"🧣 揮毛巾按拍";
   $("btnBeat").classList.toggle("pulse",concert.phase==="sign");
+  $("officialLink").classList.toggle("hidden",concert.phase!=="done");
 }
 function startConcert(fromRemote){
   if(!mode||wardrobeOpen||concert.phase!=="idle")return false;
@@ -584,7 +587,7 @@ function startConcert(fromRemote){
     return false;
   }
   Object.assign(concert,{phase:"ticket",ticket:0,myHold:false,partnerHold:mode==="single",
-    myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",signDone:false,drop:"",blockedShown:false});
+    myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1});
   me.fish=null;floats=[];
   charOf("ml").bubble="快起床！要買票了！⏰";charOf("ml").bubbleUntil=performance.now()+2800;
   charOf("zw").bubble="鬧鐘設好了，一起去！";charOf("zw").bubbleUntil=performance.now()+2800;
@@ -596,6 +599,8 @@ function beatTime(i,who){return concert.beatsStart+i*BEAT_GAP+(who==="zw"?WALL_D
 function pressBeat(){
   const now=performance.now();
   if(concert.phase==="beats"){
+    concert.myWaveUntil=now+900;concert.waveCount++;
+    send({t:"concert",phase:"wave"});
     // 找自己最近的一拍
     let best=-1,bestDt=1e9;
     for(let i=0;i<BEATS;i++){const dt=Math.abs(now-beatTime(i,me.who));if(dt<bestDt){bestDt=dt;best=i;}}
@@ -643,6 +648,19 @@ function resetConcert(){
   concert.phase="idle";concert.myHold=false;concert.partnerHold=false;
   syncConcertUi();
 }
+/* v15 原創合成伴奏＋人聲感哼唱（不冒充真歌聲、無歌詞）：
+   每拍一組原創和弦進行＋低音＋哼唱旋律，穿牆到後台時自動變悶的判定音不變。 */
+const BACKING=[[262,330,392],[220,262,330],[175,220,262],[196,247,294]]; // 原創 C-Am-F-G
+const HUM=[523,587,659,587,523,440,523,587,659,784,659,587,523,587,440,523];
+function playBacking(i){
+  concert.backingPlayed=i;
+  const chord=BACKING[Math.floor(i/4)%4];
+  chord.forEach(f=>beep(f,.85,"triangle",.035));       // 伴奏和弦
+  beep(chord[0]/2,.7,"sine",.09);                       // 低音
+  beep(90,.16,"sine",.14);                              // 鼓
+  beep(HUM[i%16],.55,"sine",.045);                      // 哼唱感主旋律（原創）
+  beep(HUM[i%16]*2,.3,"sine",.012);                     // 泛音，讓哼唱更像人聲
+}
 function concertStep(now,dt){
   if(concert.phase==="idle")return;
   if(concert.phase==="ticket"){
@@ -658,12 +676,14 @@ function concertStep(now,dt){
     syncConcertUi();return;
   }
   if(concert.phase==="beats"){
+    for(let i=0;i<BEATS;i++)
+      if(concert.backingPlayed<i&&now>=beatTime(i,"ml"))playBacking(i);
     // 單人：咪嚕 NPC 大多按得中（她的場內拍）
     if(mode==="single"){
       for(let i=0;i<BEATS;i++){
         if(concert.partnerHits[i]===undefined&&now>=beatTime(i,"ml")){
           concert.partnerHits[i]=((i*37)%10)<8; // 確定性：16 拍中 13 拍命中
-          if(concert.partnerHits[i])beep(660+(i%4)*110,.14,"sine",.06);
+          if(concert.partnerHits[i]){beep(660+(i%4)*110,.14,"sine",.06);concert.partnerWaveUntil=now+900;concert.partnerWaveCount++;}
         }
       }
     }
@@ -697,54 +717,128 @@ function concertStep(now,dt){
     concert.signDone=true;finishConcert(false);
   }
 }
+function drawTowel(x,y,now,phase,color,big){
+  // 揮毛巾：布條繞手腕甩動，尾端跟著波浪擺（她一直買不到的那條，這次揮起來）
+  const w=big?52:38,h=big?17:13,a=Math.sin(now/140+phase)*(big?.85:.6);
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);
+  ctx.fillStyle=color;
+  ctx.beginPath();ctx.roundRect(0,-h/2,w,h,5);ctx.fill();
+  ctx.save();ctx.translate(w,0);ctx.rotate(Math.sin(now/140+phase-1.1)*.7);
+  ctx.beginPath();ctx.roundRect(0,-h/2,w*.55,h,5);ctx.fill();ctx.restore();
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.fillRect(4,-h/2+3,w-8,3);ctx.fillRect(4,h/2-6,w-8,3);
+  ctx.font=(big?16:12)+"px sans-serif";ctx.textAlign="center";ctx.fillText("🥭",w/2,5);
+  ctx.restore();
+}
 function drawConcert(now){
-  // 場內（左）：舞台+觀眾+咪嚕；牆（中）；後台（右）：器材箱+鼓手剪影+哲瑋
-  ctx.fillStyle="#241a3a";ctx.fillRect(0,0,VIEW.w,VIEW.h);
-  ctx.fillStyle="#3a2a5a";ctx.fillRect(0,430,VIEW.w,210);
-  // 舞台
-  ctx.fillStyle="#f6c453";ctx.fillRect(40,120,300,16);
-  ctx.fillStyle="#7a4a12";ctx.fillRect(40,136,300,10);
-  ctx.font="36px sans-serif";ctx.textAlign="center";ctx.fillText("🥭",190,102);
-  ctx.font="bold 20px sans-serif";ctx.fillStyle="#ffd9e6";ctx.fillText("演唱會 🎶",190,60);
-  // 樂團剪影（原創像素小人剪影）
-  [110,190,270].forEach((x,i)=>{
-    const bob=Math.abs(Math.sin(now/220+i*2))*6;
-    ctx.fillStyle="#1a1228";
-    ctx.beginPath();ctx.arc(x,196-bob,17,0,7);ctx.fill();
-    ctx.fillRect(x-15,210-bob,30,44);
-    ctx.font="18px sans-serif";ctx.fillStyle="#ffd166";ctx.fillText(i===1?"🎤":"🎸",x+24,222-bob);
-  });
-  // 觀眾（被擋住事件時舉手）
-  const blocked=concert.phase==="beats"&&now>=beatTime(7,"ml")-600&&now<beatTime(9,"ml");
-  for(let i=0;i<7;i++){
-    const x=70+i*48,y=520+((i*29)%36),bob=Math.abs(Math.sin(now/260+i))*5;
-    ctx.fillStyle="#2b1f45";ctx.beginPath();ctx.arc(x,y-bob,15,0,7);ctx.fill();ctx.fillRect(x-14,y+12-bob,28,40);
-    if(blocked){ctx.fillRect(x+12,y-34-bob,7,30);ctx.font="16px sans-serif";ctx.fillText("🙌",x+16,y-36-bob);}
+  /* v15 演唱會現場化。依據（查證摘要，原文不進公開 repo）：
+     2025-04-05 咪嚕說台灣祭等買到毛巾才想去、芒果醬不賣毛巾；
+     2025-06-29 哲瑋笑她連芒果的毛巾都還沒買，她說他不賣。
+     所以現場的重點不是泛用舞台秀——是那條一直買不到的毛巾，
+     這次兩人手上都有，隔著牆也在同一首歌裡一起揮。
+     Q版樂團／燈光／人海皆原創像素演出；真歌不放 repo，散場外連。 */
+  const beatPulse=concert.phase==="beats"?Math.max(0,1-((now-concert.beatsStart)%BEAT_GAP)/BEAT_GAP):0;
+  ctx.fillStyle="#1d1433";ctx.fillRect(0,0,VIEW.w,VIEW.h);
+  ctx.fillStyle="#33224f";ctx.fillRect(0,430,VIEW.w,210);
+  // ===== 舞台大螢幕（等化器＋芒果像素）=====
+  const grd=ctx.createLinearGradient(30,36,430,250);
+  grd.addColorStop(0,"#5a2a7a");grd.addColorStop(.55,"#a03a6a");grd.addColorStop(1,"#e8873a");
+  ctx.fillStyle=grd;ctx.fillRect(30,36,400,214);
+  ctx.strokeStyle="#ffd166";ctx.lineWidth=4;ctx.strokeRect(30,36,400,214);
+  for(let i=0;i<18;i++){ // 等化器柱，隨拍跳
+    const h=26+Math.abs(Math.sin(now/180+i*1.7))*(46+beatPulse*46);
+    ctx.fillStyle=i%3?"rgba(255,209,102,.55)":"rgba(255,143,179,.6)";
+    ctx.fillRect(44+i*21,238-h,13,h);
   }
-  // 牆
+  ctx.font="64px sans-serif";ctx.textAlign="center";
+  ctx.fillText("🥭",230,128+Math.sin(now/300)*5);
+  ctx.font="bold 27px sans-serif";ctx.fillStyle="#fff";
+  ctx.fillText("芒果醬 LIVE 🎶",230,172);
+  ctx.font="bold 14px sans-serif";ctx.fillStyle="#ffe9c9";
+  ctx.fillText("原創伴奏 · 一起揮毛巾 🧣",230,198);
+  // ===== 燈光掃射（舞台兩側＋上方，掃過觀眾與後台門）=====
+  [[52,44,-.5],[408,44,.5],[230,40,0]].forEach((L,i)=>{
+    const ang=L[2]+Math.sin(now/620+i*2.1)*.55;
+    ctx.save();ctx.translate(L[0],L[1]);ctx.rotate(ang);
+    const lg=ctx.createLinearGradient(0,0,0,470);
+    lg.addColorStop(0,"rgba(255,230,150,.34)");lg.addColorStop(1,"rgba(255,230,150,0)");
+    ctx.fillStyle=lg;ctx.beginPath();
+    ctx.moveTo(0,0);ctx.lineTo(-62,470);ctx.lineTo(62,470);ctx.closePath();ctx.fill();
+    ctx.restore();
+    ctx.fillStyle="#fff3c4";ctx.beginPath();ctx.arc(L[0],L[1],7,0,7);ctx.fill();
+  });
+  // 舞台地板
+  ctx.fillStyle="#f6c453";ctx.fillRect(30,250,400,14);
+  ctx.fillStyle="#7a4a12";ctx.fillRect(30,264,400,10);
+  // ===== Q版樂團演奏動畫（原創小人：主唱／吉他／貝斯／鼓手）=====
+  const band=[
+    {x:96,ico:"🎸",col:"#3d7ac8",kind:"guitar"},
+    {x:180,ico:"🎤",col:"#e85a7a",kind:"vocal"},
+    {x:262,ico:"🎸",col:"#3aa86a",kind:"bass"},
+    {x:352,ico:"🥁",col:"#8a5ac8",kind:"drums"}];
+  band.forEach((m,i)=>{
+    const bob=Math.abs(Math.sin(now/210+i*1.9))*(5+beatPulse*5);
+    const y=238-bob;
+    if(m.kind==="drums"){ // 鼓組＋雙手交替敲
+      ctx.fillStyle="#c83a5a";ctx.beginPath();ctx.arc(m.x,y-6,20,0,7);ctx.fill();
+      ctx.fillStyle="#ffd166";ctx.beginPath();ctx.ellipse(m.x-30,y-34,17,5,0,0,7);ctx.fill();
+      ctx.beginPath();ctx.ellipse(m.x+30,y-38,15,5,0,0,7);ctx.fill();
+      const hit=Math.sin(now/110)>0;
+      ctx.strokeStyle="#ffe9c9";ctx.lineWidth=4;ctx.beginPath();
+      ctx.moveTo(m.x-8,y-44);ctx.lineTo(m.x-28,y-(hit?40:26));
+      ctx.moveTo(m.x+8,y-44);ctx.lineTo(m.x+28,y-(hit?26:42));ctx.stroke();
+    }
+    ctx.fillStyle="#ffe0c9";ctx.beginPath();ctx.arc(m.x,y-46,16,0,7);ctx.fill(); // 臉
+    ctx.fillStyle="#2b1f45";ctx.beginPath();ctx.arc(m.x,y-54,16,Math.PI,0);ctx.fill(); // 頭髮
+    ctx.fillStyle=m.col;ctx.fillRect(m.x-14,y-30,28,32); // 身體
+    if(m.kind==="vocal"){ // 主唱握麥搖擺，另一手揮毛巾帶氣氛
+      ctx.strokeStyle="#ffe0c9";ctx.lineWidth=5;ctx.beginPath();
+      ctx.moveTo(m.x+10,y-22);ctx.lineTo(m.x+22,y-40);ctx.stroke();
+      drawTowel(m.x-20,y-34,now,i,"#ffd93c",false);
+    }else if(m.kind!=="drums"){ // 吉他／貝斯掃弦手
+      ctx.save();ctx.translate(m.x+6,y-12);ctx.rotate(-.55+Math.sin(now/140+i)*.16);
+      ctx.fillStyle="#8a5a2a";ctx.fillRect(-6,-4,44,9);
+      ctx.beginPath();ctx.arc(-8,0,13,0,7);ctx.fill();ctx.restore();
+    }
+    ctx.font="19px sans-serif";ctx.fillText(m.ico,m.x+27,y-34);
+  });
+  // ===== 觀眾人海揮毛巾（場內三排，越後排越小）=====
+  const blocked=concert.phase==="beats"&&now>=beatTime(7,"ml")-600&&now<beatTime(9,"ml");
+  const towelCols=["#ffd93c","#ff8fb3","#7ac8f0","#9ae6a0","#ffb35c"];
+  for(let row=0;row<3;row++)for(let i=0;i<8;i++){
+    const x=48+i*54+(row%2)*24,y=486+row*52,sc=1-row*.14;
+    const bob=Math.abs(Math.sin(now/240+i*1.3+row))*(4+beatPulse*5);
+    ctx.fillStyle=row?"#241a3e":"#2f2150";
+    ctx.beginPath();ctx.arc(x,y-bob,14*sc,0,7);ctx.fill();
+    ctx.fillRect(x-13*sc,y+10*sc-bob,26*sc,34*sc);
+    if((i+row)%2===0)drawTowel(x+14*sc,y-16*sc-bob,now,i+row*2,towelCols[(i+row)%5],false);
+    else{ctx.strokeStyle="#2f2150";ctx.lineWidth=6*sc;ctx.beginPath();
+      ctx.moveTo(x-10*sc,y+4-bob);ctx.lineTo(x-20*sc,y-22*sc-bob-Math.sin(now/200+i)*5);ctx.stroke();}
+    if(blocked&&row===0){ctx.font="17px sans-serif";ctx.fillText("🙌",x,y-30-bob);}
+  }
+  // ===== 牆 =====
   ctx.fillStyle="#8a7a9a";ctx.fillRect(462,90,36,470);
   ctx.fillStyle="#6a5a7a";
   for(let y=100;y<550;y+=36)ctx.fillRect(462,y,36,4);
   ctx.font="bold 15px sans-serif";ctx.fillStyle="#fff";ctx.save();
   ctx.translate(480,330);ctx.rotate(-Math.PI/2);ctx.fillText("— 一 面 牆 —",0,5);ctx.restore();
-  // 後台：器材箱、門、鼓手剪影
+  // 後台：器材箱、門（燈光從門縫漏進來）
   ctx.fillStyle="#4a3a2a";ctx.fillRect(560,470,90,70);ctx.fillRect(680,500,110,60);ctx.fillRect(820,460,80,90);
   ctx.fillStyle="#c9b078";ctx.font="bold 14px sans-serif";ctx.fillText("器材",605,510);ctx.fillText("後台",735,535);
   ctx.fillStyle="#5a4a6a";ctx.fillRect(856,180,64,170);
+  ctx.fillStyle="rgba(255,209,102,.8)";ctx.fillRect(856,180,4,170);
   ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(906,268,5,0,7);ctx.fill();
   ctx.font="13px sans-serif";ctx.fillStyle="#fff";ctx.fillText("後台門",888,168);
-  // 結尾剪影從後台門走出
   if(concert.phase==="sign"){
     const t=Math.max(0,Math.min(1,(now-concert.signStart)/2200));
     const x=888-t*150;
     ctx.fillStyle="#1a1228";ctx.beginPath();ctx.arc(x,300,16,0,7);ctx.fill();ctx.fillRect(x-14,314,28,46);
     ctx.font="18px sans-serif";ctx.fillText("✍️",x-26,318);
   }
-  // 判定圈：咪嚕（場內）與哲瑋（後台）
+  // 判定圈
   const rings=[{x:330,who:"ml",label:"咪嚕 ♪"},{x:640,who:"zw",label:"哲瑋 🥁"}];
   rings.forEach(r=>{
     ctx.strokeStyle=r.who==="ml"?"#ff8fb3":"#ffd166";ctx.lineWidth=4;
-    ctx.beginPath();ctx.arc(r.x,296,30,0,7);ctx.stroke();
+    ctx.beginPath();ctx.arc(r.x,296,30+beatPulse*5,0,7);ctx.stroke();
     ctx.font="bold 15px sans-serif";ctx.fillStyle="#fff";ctx.fillText(r.label,r.x,348);
   });
   // 音符：舞台→咪嚕（亮）→穿牆變悶（灰）→哲瑋
@@ -761,11 +855,24 @@ function drawConcert(now){
       ctx.globalAlpha=1;
     }
   }
-  // 兩人站在各自位置（用目前服裝）
+  // ===== 兩人台下一起揮毛巾（按拍／對方按拍／NPC 都會揮，連段越大揮越起勁）=====
   const ml=charOf("ml"),zw=charOf("zw");
   const ghost=(c,x,y)=>({who:c.who,name:c.name,x,y,dir:"down",moving:false,bubble:c.bubble,bubbleUntil:c.bubbleUntil,outfit:c.outfit});
-  drawChar(ghost(ml,330,452),now);
-  drawChar(ghost(zw,640,452),now);
+  const waveOf=who=>{
+    const until=(me.who===who?concert.myWaveUntil:concert.partnerWaveUntil);
+    return concert.phase==="beats"&&(now<until||concert.combo>=4);
+  };
+  const jump=who=>waveOf(who)?Math.abs(Math.sin(now/150))*9:Math.abs(Math.sin(now/300))*3;
+  drawChar(ghost(ml,330,452-jump("ml")),now);
+  drawChar(ghost(zw,640,452-jump("zw")),now);
+  if(concert.phase==="beats"||concert.phase==="done"){
+    drawTowel(362,398-jump("ml"),now,0,"#ff8fb3",waveOf("ml"));
+    drawTowel(672,398-jump("zw"),now,2.2,"#ffd93c",waveOf("zw"));
+    if(waveOf("ml")&&waveOf("zw")){
+      ctx.font="bold 16px sans-serif";ctx.fillStyle="#ffd9e6";
+      ctx.fillText("🧣 兩條毛巾一起揮 ♥",480,392);
+    }
+  }
   if(concert.phase==="ticket"){
     ctx.font="bold 26px sans-serif";ctx.fillStyle="#ffd166";
     ctx.fillText("🎟️ 搶票倒數…按住不要放！",480,60);
@@ -2951,11 +3058,14 @@ function onData(d){
   }else if(d.t==="concert"){
     if(d.phase==="start")startConcert(true);
     else if(d.phase==="hold")concert.partnerHold=!!d.holding;
+    else if(d.phase==="wave"&&concert.phase==="beats"){
+      concert.partnerWaveUntil=performance.now()+900;concert.partnerWaveCount++;
+    }
     else if(d.phase==="sign"&&concert.phase==="sign"&&!concert.signDone){
       concert.signDone=true;finishConcert(!!d.ok);
     }
   }else if(d.t==="beat"){
-    if(Number.isInteger(d.i)&&d.i>=0&&d.i<BEATS)concert.partnerHits[d.i]=true;
+    if(Number.isInteger(d.i)&&d.i>=0&&d.i<BEATS){concert.partnerHits[d.i]=true;concert.partnerWaveUntil=performance.now()+900;}
   }else if(d.t==="calendar"){
     if(d.phase==="pages"){
       partnerCalPages=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
@@ -3228,7 +3338,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v14",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v15",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
