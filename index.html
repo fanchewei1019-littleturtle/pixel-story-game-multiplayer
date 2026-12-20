@@ -234,6 +234,20 @@
   .campBtn small{display:block;font-size:11px;opacity:.85;font-weight:400}
   .campWide{width:100%;margin-bottom:8px;padding:12px 10px;font-size:15px}
   #campNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v24 釣魚邀請面板＋湖邊場景操作列（小、靠下/靠邊，不蓋角色與泡泡） */
+  #fishPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:46dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5a93c9;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #fishPanel.scene{left:10px;transform:none;width:min(300px,62vw)}
+  #fishPanel h2{margin:0 0 6px;font-size:17px}
+  #fishStatus{font-size:14px;line-height:1.6;margin:0 0 8px;white-space:pre-line}
+  .fishGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fishBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  .fishBtn.main{background:#2a6ea8;box-shadow:0 3px 0 #1d4e78}
+  #btnFish.fishSceneBtn{width:88px;height:88px;font-size:42px}
+  #controls.fishScene{justify-content:flex-end} /* 方向鍵隱藏後 🎣 留在右下好按 */
+  #controls.fishScene #actions{grid-template-columns:1fr}
+  #fishPanel.scene h2{font-size:15px;margin-bottom:4px}
+  #fishPanel.scene #fishStatus{font-size:13px;line-height:1.5}
+  .fishWide{width:100%;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
   /* 體驗修正二：所有活動面板一併縮小靠下、半透明，角色與泡泡看得到 */
   #wardrobe,#wallPanel,#calPanel,#diaryPanel,#postPanel,#tripPanel,#hikePanel,#bakePanel{max-height:52dvh;background:rgba(20,28,51,.94)}
 </style>
@@ -245,7 +259,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v23 · 演唱會邀請＋真歌</div>
+    <div class="verpill">v24 · 🎣 釣魚邀請＋湖邊場景</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -297,6 +311,11 @@
     </div>
   </div>
   <button id="btnConcertLeave" class="hidden">離開演唱會</button>
+  <!-- v24 釣魚邀請面板（小、靠下）；場景內縮成靠左操作列，只留離開 -->
+  <div id="fishPanel" class="hidden" role="dialog" aria-label="邀請一起釣魚">
+    <h2>🎣 一起釣魚 · 先三隻</h2>
+    <div id="fishBody"></div>
+  </div>
   <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
 
   <!-- 衣櫃（v2 換衣服） -->
@@ -389,11 +408,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——先三隻，小小隻到底算嗎？她說算，三隻都算 ♥</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v23 · 🥭 演唱會邀請＋換場景 · 官方真歌背景播放</div>
+    <div class="verpill">v24 · 🎣 釣魚邀請＋湖邊場景 · 先三隻算不算</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -505,12 +524,19 @@ const FISH=[
   {name:"大白鯊？！",min:180,max:260,w:3},
 ];
 let floats=[]; // {text,x,y,until}
-let npcJoinFish=false,npcFishCooldownUntil=0,fishCelebratingUntil=0,fishRound=1;
+let npcJoinFish=false,npcFishCooldownUntil=0,fishCelebratingUntil=0,fishRound=1,fishWinToken=0;
+/* v24 釣魚邀請＋湖邊專屬場景：依據（查證摘要，原文不進公開 repo）兩人爭論
+   「那次釣到的三隻小魚到底算不算」，她也曾想訂可以釣魚的民宿陪他過生日——
+   釣魚是兩人一起做的事，所以先邀請、兩人都願意才一起進湖邊場景並肩釣。 */
+let fishScene=false,wasNearLake=false;
+const fishAct={phase:"idle",inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,pendingReturn:null,note:""};
+const FISH_SPOTS={zw:{x:400,y:448},ml:{x:560,y:448}}; // 湖邊場景兩人並肩站位（木棧道上）
 function nearLake(c){const dx=(c.x-LAKE.x)/(LAKE.rx+46),dy=(c.y-LAKE.y)/(LAKE.ry+44);return dx*dx+dy*dy<=1;}
 function addFloat(text,x,y,ms){floats.push({text,x,y,until:performance.now()+(ms||3200)});}
 function updateFishHud(){
   const zw=charOf("zw"),ml=charOf("ml");
   $("fishHud").textContent="🎣 哲瑋 "+zw.fishCount+" · 咪嚕 "+ml.fishCount+"（先三隻）";
+  if(fishScene)renderFishPanel();
 }
 function pickFish(){
   const total=FISH.reduce((a,f)=>a+f.w,0);let r=Math.random()*total;
@@ -520,6 +546,15 @@ function pickFish(){
 function startCast(c){
   if(c.fish||performance.now()<fishCelebratingUntil)return false;
   const now=performance.now();
+  if(fishScene){
+    const spot=FISH_SPOTS[c.who];
+    c.fish={state:"wait",biteAt:now+1400+Math.random()*2600,biteUntil:0,
+      bobX:spot.x+(c.who==="zw"?-78:78)+(Math.random()-0.5)*54,
+      bobY:556+(Math.random()-0.5)*38,
+      npcReact:200+Math.random()*900};
+    c.dir="down"; // 並肩面對湖面（畫面下方水面）
+    return true;
+  }
   c.fish={state:"wait",biteAt:now+1400+Math.random()*2600,biteUntil:0,
     bobX:LAKE.x+(c.x-LAKE.x)*0.55+(Math.random()-0.5)*80,
     bobY:LAKE.y+(c.y-LAKE.y)*0.35+(Math.random()-0.5)*26,
@@ -536,13 +571,14 @@ function showCatch(c,idx,size){
   const f=FISH[idx],now=performance.now();
   c.fish=null;
   c.bubble="釣到"+f.name+"！"+size+"cm";c.bubbleUntil=now+3400;
-  addFloat(verdictOf(idx,size),c.x,c.y-128);
+  if(fishScene)addFloat(verdictOf(idx,size),FISH_SPOTS[c.who].x,FISH_SPOTS[c.who].y-152);
+  else addFloat(verdictOf(idx,size),c.x,c.y-128);
   spawnHearts(c);
   updateFishHud();
   if(c.fishCount>=3)winFishing(c);
 }
 function winFishing(c){
-  const now=performance.now();
+  const now=performance.now(),token=++fishWinToken;
   fishCelebratingUntil=now+4200;
   const banner=$("fishBanner");
   banner.textContent="🎣 "+c.name+" 先釣到三隻！這次算數 ♥（第 "+fishRound+" 局）";
@@ -550,6 +586,7 @@ function winFishing(c){
   const other=c===me?partner:me;
   setTimeout(()=>{other.bubble="算啦算啦，都算 ♥";other.bubbleUntil=performance.now()+3000;},900);
   setTimeout(()=>{
+    if(token!==fishWinToken)return; // 已離開場景重置過，不再清新一局
     banner.classList.add("hidden");
     me.fishCount=0;partner.fishCount=0;me.fish=null;partner.fish=null;
     fishRound++;updateFishHud();
@@ -582,19 +619,36 @@ function reel(c){
   else missFish(c,"太早拉了，魚跑了…",true);
 }
 function tryFish(){
-  if(!mode||wardrobeOpen)return;
-  if(me.fish){reel(me);return;}
-  if(performance.now()<fishCelebratingUntil)return;
-  if(!nearLake(me)){
-    me.bubble="走到小湖邊再拋竿 🎣";me.bubbleUntil=performance.now()+2600;
-    addFloat("🎣 小湖在地圖下方，站在湖邊按 🎣（看右上小地圖）",me.x,me.y-128,2800);
+  if(!mode)return;
+  if(fishScene){
+    if(me.fish){reel(me);return;}
+    if(performance.now()<fishCelebratingUntil)return;
+    if(startCast(me)){
+      me.bubble="拋竿！等魚咬餌…";me.bubbleUntil=performance.now()+2000;
+      send({t:"fishcast"});
+    }
     return;
   }
-  if(startCast(me)){
-    me.bubble="拋竿！等魚咬餌…";me.bubbleUntil=performance.now()+2000;
-    npcJoinFish=true;
-    send({t:"fishcast"});
+  // 大世界：湖邊按 🎣 是邀請一起釣，不是直接拋竿
+  if(fishAct.phase==="invite"){renderFishPanel();return;}
+  if(concert.phase!=="idle"||campScene||carScene)return;
+  if(!nearLake(me)){
+    me.bubble="走到小湖邊按 🎣 邀請一起釣魚 🎣";me.bubbleUntil=performance.now()+2800;
+    addFloat("🎣 小湖在地圖下方，站在湖邊按 🎣 邀請對方一起釣（看右上小地圖）",me.x,me.y-128,3000);
+    return;
   }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  fishAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
+  stagePair(LAKE.x,LAKE.y-LAKE.ry-76,"🎣");
+  if(mode==="single"){
+    partner.bubble="好啦，一起釣！這次三隻都算 ♥";partner.bubbleUntil=performance.now()+3200;
+    enterFishScene();
+    return;
+  }
+  fishAct.phase="invite";fishAct.inviteFrom=me.who;fishAct.inviteUntil=performance.now()+30000;fishAct.note="";
+  me.bubble="一起釣魚嘛 🎣 先三隻！";me.bubbleUntil=performance.now()+3200;
+  renderFishPanel();
+  send({t:"fish",phase:"invite"});
 }
 function updateFish(now){
   [me,partner].forEach(c=>{
@@ -611,10 +665,127 @@ function updateFish(now){
   $("btnFish").textContent=biting?"❗":"🎣";
 }
 function resetFishing(){
+  exitFishScene();
   me.fish=null;partner.fish=null;me.fishCount=0;partner.fishCount=0;
-  npcJoinFish=false;fishCelebratingUntil=0;fishRound=1;floats=[];
+  npcJoinFish=false;fishCelebratingUntil=0;fishRound=1;floats=[];fishWinToken++;
   $("fishBanner").classList.add("hidden");
   updateFishHud();
+}
+
+/* ============ v24 釣魚邀請＋湖邊場景 ============ */
+function renderFishPanel(){
+  const panel=$("fishPanel"),body=$("fishBody");
+  if(fishAct.phase==="invite"){
+    panel.classList.remove("hidden","scene");
+    if(fishAct.inviteFrom===me.who){
+      body.innerHTML='<p id="fishStatus">邀請已送出，等'+partner.name+'接受…\n兩人都同意才一起進湖邊場景並肩釣，拒絕不硬拉 🎣</p>'+
+        '<div class="fishGrid"><button class="fishBtn" id="btnFishCancel">取消邀請</button></div>';
+      $("btnFishCancel").onclick=()=>declineFishInvite(true);
+    }else{
+      body.innerHTML='<p id="fishStatus">'+partner.name+'邀請你一起釣魚 🎣\n接受就一起進湖邊場景並肩釣：先三隻，小小隻到底算嗎？</p>'+
+        '<div class="fishGrid"><button class="fishBtn main" id="btnFishAccept">接受，一起釣 ♥</button>'+
+        '<button class="fishBtn" id="btnFishDecline">先不要</button></div>';
+      $("btnFishAccept").onclick=()=>acceptFishInvite(true);
+      $("btnFishDecline").onclick=()=>declineFishInvite(true);
+    }
+  }else if(fishScene){
+    panel.classList.remove("hidden");panel.classList.add("scene");
+    const zw=charOf("zw"),ml=charOf("ml");
+    body.innerHTML='<p id="fishStatus">第 '+fishRound+' 局 · 哲瑋 '+zw.fishCount+' · 咪嚕 '+ml.fishCount+'（先三隻）\n按右下 🎣 拋竿，咬餌❗再按拉竿</p>'+
+      '<button class="fishWide" id="btnFishLeave">離開湖邊</button>';
+    $("btnFishLeave").onclick=()=>leaveFish(true);
+  }else{
+    panel.classList.add("hidden");panel.classList.remove("scene");
+  }
+}
+function syncFishControls(){
+  // 場景內隱藏方向鍵與其他動作鈕，只留放大的 🎣 好按
+  $("dpad").classList.toggle("hidden",fishScene);
+  document.querySelectorAll("#actions .abtn").forEach(b=>{
+    if(b.id!=="btnFish")b.classList.toggle("hidden",fishScene);
+  });
+  $("btnFish").classList.toggle("fishSceneBtn",fishScene);
+  $("controls").classList.toggle("fishScene",fishScene);
+  if(mode)$("controls").classList.remove("hidden");
+}
+function enterFishScene(){
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();
+  fishAct.returnMe=fishAct.pendingReturn||{x:me.x,y:me.y};
+  fishAct.pendingReturn=null;
+  fishAct.returnPartner={x:partner.x,y:partner.y};
+  fishScene=true;fishAct.phase="scene";fishAct.inviteFrom="";fishAct.inviteUntil=0;fishAct.note="";
+  me.fish=null;partner.fish=null;floats=[];
+  npcJoinFish=mode==="single";
+  npcFishCooldownUntil=performance.now()+1800;
+  charOf("zw").bubble="這次三隻都算嗎？🎣";charOf("zw").bubbleUntil=performance.now()+3000;
+  charOf("ml").bubble="算！三隻都算 ♥";charOf("ml").bubbleUntil=performance.now()+3000;
+  spawnHearts(me);spawnHearts(partner);
+  syncFishControls();renderFishPanel();updateFishHud();
+  return true;
+}
+function exitFishScene(){
+  if(fishScene){
+    if(fishAct.returnMe){me.x=fishAct.returnMe.x;me.y=fishAct.returnMe.y;}
+    if(mode==="single"&&fishAct.returnPartner){partner.x=fishAct.returnPartner.x;partner.y=fishAct.returnPartner.y;}
+    snapCam();sendPos(true);
+  }
+  fishScene=false;fishAct.phase="idle";fishAct.inviteFrom="";fishAct.inviteUntil=0;
+  fishAct.pendingReturn=null;fishAct.returnMe=null;fishAct.returnPartner=null;
+  me.fish=null;partner.fish=null;npcJoinFish=false;
+  fishCelebratingUntil=0;fishWinToken++;
+  const b=$("fishBanner");if(b)b.classList.add("hidden");
+  const p=$("fishPanel");if(p){p.classList.add("hidden");p.classList.remove("scene");}
+  if(mode)syncFishControls();
+}
+function acceptFishInvite(mine){
+  if(fishAct.phase!=="invite")return false;
+  if(mine)send({t:"fish",phase:"accept"});
+  return enterFishScene();
+}
+function declineFishInvite(mine){
+  if(fishAct.phase!=="invite")return false;
+  if(mine)send({t:"fish",phase:"decline"});
+  const wasInviter=fishAct.inviteFrom===me.who;
+  fishAct.phase="idle";fishAct.inviteFrom="";fishAct.inviteUntil=0;fishAct.pendingReturn=null;
+  renderFishPanel();
+  addFloat(wasInviter?"🎣 對方先不要，不硬拉，改天再一起釣":"🎣 好，改天再一起釣",me.x,me.y-128,3000);
+  return true;
+}
+function leaveFish(mine){
+  if(fishAct.phase==="invite")return declineFishInvite(mine);
+  if(!fishScene)return false;
+  if(mine)send({t:"fish",phase:"leave"});
+  exitFishScene();
+  addFloat("🎣 回到大世界原位置",me.x,me.y-128,2600);
+  return true;
+}
+function closeFish(){
+  if(fishAct.phase==="invite"&&fishAct.inviteFrom===me.who)send({t:"fish",phase:"decline"});
+  else if(fishScene)send({t:"fish",phase:"leave"});
+  exitFishScene();
+}
+function fishStep(now){
+  if(fishAct.phase==="invite"&&now>fishAct.inviteUntil){
+    const wasInviter=fishAct.inviteFrom===me.who;
+    fishAct.phase="idle";fishAct.inviteFrom="";fishAct.inviteUntil=0;fishAct.pendingReturn=null;
+    renderFishPanel();
+    if(wasInviter)addFloat("🎣 邀請逾時，不硬拉人",me.x,me.y-128,2800);
+  }
+  const near=nearLake(me);
+  if(near&&!wasNearLake&&!fishScene&&fishAct.phase==="idle"&&concert.phase==="idle"&&!campScene&&!carScene&&!meteor.on){
+    me.bubble=me.who==="ml"?"算！三隻都算 ♥":"那三隻小魚到底算不算？🎣";
+    me.bubbleUntil=now+3200;
+    addFloat("🎣 按 🎣 邀請一起釣魚：先三隻，小小隻算嗎？",LAKE.x,LAKE.y-LAKE.ry-44,3400);
+  }
+  wasNearLake=near;
+  // 單人：咪嚕 NPC 在湖邊場景陪釣（自己拋竿、咬餌自己拉）
+  if(mode==="single"&&fishScene){
+    if(partner.fish){
+      if(partner.fish.state==="bite"&&now>=partner.fish.biteAt+partner.fish.npcReact)reel(partner);
+    }else if(now>=npcFishCooldownUntil&&now>=fishCelebratingUntil&&startCast(partner)){
+      partner.bubble="我也來釣 🎣";partner.bubbleUntil=now+2000;
+    }
+  }
 }
 
 /* ============ 畫面切換 ============ */
@@ -622,6 +793,7 @@ function show(id){["scrTitle","scrMulti","scrWait"].forEach(s=>$(s).classList.to
 function enterGame(statusText){
   show(null);
   $("hud").classList.remove("hidden");$("controls").classList.remove("hidden");
+  syncFishControls();
   $("hudStatus").textContent=statusText;
   resize();
 }
@@ -801,7 +973,7 @@ function exitConcertScene(){
   if(mode)$("controls").classList.remove("hidden");
 }
 function openConcert(){
-  if(!mode||wardrobeOpen||campScene||carScene)return false;
+  if(!mode||wardrobeOpen||campScene||carScene||fishScene)return false;
   if(concertScene)return true;
   if(concert.phase==="invite"){renderConcertPanel();return true;}
   if(concert.phase!=="idle")return false;
@@ -810,7 +982,7 @@ function openConcert(){
     addFloat("🥭 海報牆在左上（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();
   concert.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(POSTER.x,POSTER.y+10,"🥭");
   if(mode==="single"){
@@ -1216,7 +1388,7 @@ function renderWall(){
 }
 function openWall(){
   if(concert.phase!=="idle")return;
-  closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();
   stagePair(WALL.x,WALL.y+10,"🖼️");
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
@@ -1333,7 +1505,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();
   stagePair(CAL.x,CAL.y+20,"📅");
   calOpen=true;
   $("calPanel").classList.remove("hidden");
@@ -1603,7 +1775,7 @@ function blanketStep(now){
   wasNearBlanket=near;
 }
 function startMeteor(fromRemote){
-  if(!mode||concert.phase!=="idle"||meteor.on)return false;
+  if(!mode||concert.phase!=="idle"||meteor.on||fishScene||fishAct.phase==="invite")return false;
   if(!fromRemote&&!nearBlanket(me)){
     me.bubble="毯子在右邊，躺過去再看 ☄️";me.bubbleUntil=performance.now()+2800;
     addFloat("☄️ 草地毯子在右邊（看右上小地圖）",me.x,me.y-128,2800);
@@ -1646,7 +1818,7 @@ function meteorClaimEnd(c){
   return Math.max(c.until,first===Infinity?0:first+1700);
 }
 function pressMeteor(){
-  if(!mode||concert.phase!=="idle")return false;
+  if(!mode||concert.phase!=="idle"||fishScene||fishAct.phase==="invite")return false;
   if(!meteor.on)return startMeteor(false);
   const now=performance.now(),c=meteor.cur;
   if(!c||c.resolved||now>meteorClaimEnd(c)){
@@ -1858,7 +2030,7 @@ function openDiary(){
     addFloat("📓 日記本在中央長椅旁（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();
   stagePair(DIARY.x,DIARY.y,"📓");
   diaryOpen=true;diary.npcNextAt=performance.now()+700;
   $("diaryPanel").classList.remove("hidden");
@@ -2235,7 +2407,7 @@ function openPostcard(){
     addFloat("📮 郵筒在左下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();
   stagePair(MAILBOX.x,MAILBOX.y,"📮");
   postOpen=true;post.npcNextAt=performance.now()+800;post.shownProgress=-1;
   $("postPanel").classList.remove("hidden");
@@ -2637,7 +2809,7 @@ function carStep(now,dt){
   }
 }
 function openCar(){
-  if(!mode||concert.phase!=="idle")return false;
+  if(!mode||concert.phase!=="idle"||fishScene)return false;
   if(carScene){carOpen=true;$("carPanel").classList.remove("hidden");renderCar();return true;}
   if(car.phase==="invite"){carOpen=true;$("carPanel").classList.remove("hidden");renderCar();return true;}
   if(!nearCar(me)){
@@ -2645,7 +2817,7 @@ function openCar(){
     addFloat("🚗 灰灰的車在上方（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeFish();
   stagePair(CAR.x,CAR.y+30,"🚗");
   if(mode==="single"){
     partner.bubble="好啦，這次坐副駕 🚗♥";partner.bubbleUntil=performance.now()+3200;
@@ -2979,7 +3151,7 @@ function openTrip(){
     addFloat("🚂 嘉義火車站在右下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();
   stagePair(TRAIN.x,TRAIN.y+6,"🚂");
   tripOpen=true;tripNpcSoon();
   $("tripPanel").classList.remove("hidden");
@@ -3291,7 +3463,7 @@ function openHike(){
     addFloat("⛰️ 金面山登山口在左上內側（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeFish();
   stagePair(MOUNT.x,MOUNT.y+10,"⛰️");
   hikeOpen=true;hikeNpcSoon();
   $("hikePanel").classList.remove("hidden");
@@ -3608,7 +3780,7 @@ function openBake(){
     addFloat("🎂 做蛋糕桌在左下內側（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();
   stagePair(BAKE.x,BAKE.y+10,"🎂");
   bakeOpen=true;bakeNpcSoon();
   $("bakePanel").classList.remove("hidden");
@@ -3956,7 +4128,7 @@ function enterCampScene(){
   renderCamp();
 }
 function openCamp(){
-  if(!mode||concert.phase!=="idle")return false;
+  if(!mode||concert.phase!=="idle"||fishScene)return false;
   if(campScene){campOpen=true;$("campPanel").classList.remove("hidden");renderCamp();return true;}
   if(camp.phase==="invite"){campOpen=true;$("campPanel").classList.remove("hidden");renderCamp();return true;}
   if(!nearCamp(me)){
@@ -3964,7 +4136,7 @@ function openCamp(){
     addFloat("⛺ 投票露營帳篷在右下內側（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();
   stagePair(CAMP.x,CAMP.y+10,"⛺");
   if(mode==="single"){
     partner.bubble="好啦，一起去露營 ⛺♥";partner.bubbleUntil=performance.now()+3200;
@@ -4407,8 +4579,103 @@ function drawCamp(now){
   ctx.beginPath();ctx.roundRect(x-w/2,y+66,w,22,11);ctx.fill();
   ctx.fillStyle="#ffe3c2";ctx.fillText(label,x,y+81);
 }
+function drawFishScene(now){
+  // 湖邊專屬場景（960×640）：黃昏天空、遠山、大湖面、木棧道、蘆葦，
+  // 兩人並肩站在棧道上面對水面，魚線浮標漣漪在場景座標，計分牌在左上。
+  const sky=ctx.createLinearGradient(0,0,0,290);
+  sky.addColorStop(0,"#2b3a6b");sky.addColorStop(.62,"#a85a7a");sky.addColorStop(1,"#f2a65a");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,VIEW.w,292);
+  ctx.fillStyle="#fff";
+  for(let i=0;i<50;i++){const sx=(i*167)%VIEW.w,sy=(i*41)%120;ctx.globalAlpha=.25+.5*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,3,3);}
+  ctx.globalAlpha=1;
+  // 落日（半沉湖面）
+  ctx.fillStyle="rgba(255,217,138,.35)";ctx.beginPath();ctx.arc(345,292,60,Math.PI,0);ctx.fill();
+  ctx.fillStyle="#ffd98a";ctx.beginPath();ctx.arc(345,292,42,Math.PI,0);ctx.fill();
+  // 遠山
+  ctx.fillStyle="#3a3a5e";
+  ctx.beginPath();ctx.moveTo(0,292);ctx.lineTo(170,168);ctx.lineTo(340,292);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(300,292);ctx.lineTo(520,150);ctx.lineTo(720,292);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#2e2e4e";
+  ctx.beginPath();ctx.moveTo(620,292);ctx.lineTo(820,176);ctx.lineTo(960,292);ctx.closePath();ctx.fill();
+  // 湖面
+  const water=ctx.createLinearGradient(0,292,0,VIEW.h);
+  water.addColorStop(0,"#3a6ea8");water.addColorStop(1,"#1d4066");
+  ctx.fillStyle=water;ctx.fillRect(0,292,VIEW.w,VIEW.h-292);
+  // 落日倒影（中央碎光）
+  ctx.fillStyle="rgba(255,205,120,.75)";
+  for(let i=0;i<14;i++){
+    const ry=306+i*23,rw=26+((i*37)%54)+Math.sin(now/420+i*1.7)*10;
+    ctx.globalAlpha=.32+.3*Math.abs(Math.sin(now/600+i));
+    ctx.fillRect(345-rw/2+Math.sin(now/700+i*2.3)*12,ry,rw,4);
+  }
+  ctx.globalAlpha=1;
+  // 水面漣漪
+  ctx.strokeStyle="rgba(191,224,255,.4)";ctx.lineWidth=2;
+  for(let i=0;i<12;i++){
+    const rx=70+((i*173)%830),ry=330+((i*97)%280);
+    const rr=14+((now/60+i*13)%22);
+    ctx.globalAlpha=Math.max(0,.5-rr/60);
+    ctx.beginPath();ctx.ellipse(rx,ry,rr,rr*.32,0,0,7);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  ctx.font="24px sans-serif";ctx.textAlign="center";
+  ctx.fillText("🦆",806+Math.sin(now/900)*16,372);
+  ctx.fillText("🐢",128,606);
+  // 蘆葦（左右岸邊）
+  const reed=(x,h,ph)=>{
+    ctx.strokeStyle="#2e6b4f";ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(x,640);ctx.quadraticCurveTo(x+Math.sin(now/800+ph)*7,640-h*.6,x+Math.sin(now/800+ph)*13,640-h);ctx.stroke();
+    ctx.fillStyle="#8a5a3a";ctx.beginPath();ctx.ellipse(x+Math.sin(now/800+ph)*13,640-h-8,5,15,Math.sin(now/800+ph)*.2,0,7);ctx.fill();
+  };
+  for(let i=0;i<7;i++){reed(26+i*22,150+((i*53)%90),i);reed(934-i*22,140+((i*61)%100),i+3);}
+  // 木棧道（兩人並肩站的地方）
+  ctx.fillStyle="#6a4a30";ctx.fillRect(196,470,568,16);
+  ctx.fillStyle="#8a6544";ctx.fillRect(186,448,588,26);
+  ctx.strokeStyle="#6a4a30";ctx.lineWidth=2;
+  for(let x=222;x<774;x+=44){ctx.beginPath();ctx.moveTo(x,448);ctx.lineTo(x,474);ctx.stroke();}
+  ctx.fillStyle="#5a4230";
+  [232,448,664,728].forEach(x=>ctx.fillRect(x,486,14,86));
+  ctx.fillStyle="rgba(0,0,0,.22)";ctx.beginPath();ctx.ellipse(480,584,300,20,0,0,7);ctx.fill();
+  // 計分牌（左上木牌：第幾局、兩人隻數）
+  const zw=charOf("zw"),ml=charOf("ml");
+  ctx.fillStyle="#5a4230";ctx.fillRect(112,118,9,64);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(26,26,196,96);
+  ctx.strokeStyle="#b06a1b";ctx.lineWidth=3;ctx.strokeRect(26,26,196,96);
+  ctx.fillStyle="#7a4a12";ctx.font="bold 17px sans-serif";
+  ctx.fillText("🎣 先釣到三隻",124,54);
+  ctx.font="bold 15px sans-serif";ctx.fillStyle="#5a4a3a";
+  ctx.fillText("哲瑋 "+zw.fishCount+" · 咪嚕 "+ml.fishCount,124,80);
+  ctx.font="13px sans-serif";
+  ctx.fillText("第 "+fishRound+" 局 · 小小隻算嗎？",124,104);
+  // 魚線、浮標、咬餌水花（場景座標）
+  [zw,ml].forEach(c=>{
+    if(!c.fish)return;
+    const f=c.fish,spot=FISH_SPOTS[c.who];
+    ctx.strokeStyle="#8a5a3a";ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.moveTo(spot.x+10,spot.y-4);ctx.lineTo(spot.x+34,spot.y-38);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(spot.x+34,spot.y-38);
+    ctx.quadraticCurveTo((spot.x+34+f.bobX)/2,Math.min(spot.y-38,f.bobY)-40,f.bobX,f.bobY);ctx.stroke();
+    const dip=f.state==="bite"?3:Math.sin(now/300+spot.x)*1.5;
+    ctx.fillStyle="#ff5f5f";ctx.beginPath();ctx.arc(f.bobX,f.bobY+dip,6,Math.PI,0);ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.bobX,f.bobY+dip,6,0,Math.PI);ctx.fill();
+    ctx.strokeStyle="rgba(191,224,255,.85)";ctx.lineWidth=2;
+    const rr=f.state==="bite"?12+((now/90)%16):9+Math.sin(now/500+spot.x)*2;
+    ctx.beginPath();ctx.ellipse(f.bobX,f.bobY+4,rr,rr*.36,0,0,7);ctx.stroke();
+    if(f.state==="bite"){
+      ctx.font="bold 34px sans-serif";ctx.fillStyle="#ffd166";
+      ctx.fillText("！",f.bobX,f.bobY-24);
+    }
+  });
+  // 兩人並肩面對水面（泡泡在面板上層的場景裡）
+  const gZw=Object.assign({},zw,{x:FISH_SPOTS.zw.x,y:FISH_SPOTS.zw.y,dir:"down",moving:false});
+  const gMl=Object.assign({},ml,{x:FISH_SPOTS.ml.x,y:FISH_SPOTS.ml.y,dir:"down",moving:false});
+  drawChar(gZw,now);drawChar(gMl,now);
+  ctx.font=(17+Math.sin(now/240)*2.5)+"px sans-serif";ctx.fillStyle="#ff7aa8";
+  ctx.fillText("♥",480,FISH_SPOTS.zw.y-96);
+}
 function drawMinimap(W,H){
-  if(!mode||concert.phase!=="idle"||campScene||carScene)return;
+  if(!mode||concert.phase!=="idle"||campScene||carScene||fishScene)return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
   ctx.fillStyle="rgba(20,28,51,.78)";
   ctx.beginPath();ctx.roundRect(x-4,y-4,mw+8,mh+8,10);ctx.fill();
@@ -4430,9 +4697,9 @@ function drawScene(now){
   const ox=(W-VIEW.w*scale)/2,oy=(H-VIEW.h*scale)/2;
   ctx.fillStyle="#16203c";ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
-  if(campScene||carScene){
+  if(campScene||carScene||fishScene){
     ctx.translate(0,Math.min(0,Math.max(48,H*0.07)-oy)); // 直式手機場景上移，角色泡泡在面板上方
-    if(carScene)drawCarScene(now);else drawCampScene(now);
+    if(carScene)drawCarScene(now);else if(fishScene)drawFishScene(now);else drawCampScene(now);
     floats=floats.filter(f=>now<f.until);
     floats.forEach(f=>{
       ctx.font="bold 16px sans-serif";ctx.textAlign="center";
@@ -4496,7 +4763,7 @@ function drawScene(now){
   // 區域路牌
   const signs=[[POSTER.x,POSTER.y-118,"🥭 演唱會區"],[CAR.x,CAR.y-104,"🚗 灰灰的車"],[WALL.x,WALL.y-118,"🖼️ 收集牆"],
     [CAL.x,CAL.y-96,"📅 日曆架"],[960,560,"📓 中央長椅"],[BLANKET.x,BLANKET.y-96,"☄️ 流星毯子"],
-    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[BAKE.x,BAKE.y-104,"🎂 做蛋糕桌"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"],[MOUNT.x,MOUNT.y-132,"⛰️ 金面山"],[CAMP.x,CAMP.y-118,"⛺ 投票露營"]];
+    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[BAKE.x,BAKE.y-104,"🎂 做蛋糕桌"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖釣魚"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"],[MOUNT.x,MOUNT.y-132,"⛰️ 金面山"],[CAMP.x,CAMP.y-118,"⛺ 投票露營"]];
   ctx.font="bold 15px sans-serif";ctx.textAlign="center";
   signs.forEach(sg=>{if(sg[0]<vx-120||sg[0]>vx2+120||sg[1]<vy-60||sg[1]>vy2+60)return;
     const w=ctx.measureText(sg[2]).width+22;
@@ -4508,6 +4775,12 @@ function drawScene(now){
   ctx.font="22px sans-serif";ctx.textAlign="center";
   ctx.fillText("🦆",LAKE.x+150+Math.sin(now/900)*14,LAKE.y+16);
   ctx.fillText("🐢",LAKE.x-LAKE.rx+36,LAKE.y+LAKE.ry-8);
+  const lakeLabel="🎣 按 🎣 邀請一起釣魚 · 先三隻";
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const lw=ctx.measureText(lakeLabel).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(LAKE.x-lw/2,LAKE.y+LAKE.ry+12,lw,22,11);ctx.fill();
+  ctx.fillStyle="#c9e4ff";ctx.fillText(lakeLabel,LAKE.x,LAKE.y+LAKE.ry+27);
   // 花
   flowers.forEach(f=>{if(f[0]<vx-10||f[0]>vx2+10||f[1]<vy-10||f[1]>vy2+10)return;ctx.fillStyle=f[2];ctx.fillRect(f[0],f[1],5,5);});
   // 樹
@@ -4731,7 +5004,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||carScene||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||carScene||fishScene||fishAct.phase==="invite"||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -4766,8 +5039,9 @@ function loop(now){
     mountStep(now);
     bakeStep(now);
     campStep(now);
+    fishStep(now);
     concertStep(now,dt);
-    if(mode==="single"&&concert.phase==="idle"&&!campScene&&!carScene)npcStep(now,dt);
+    if(mode==="single"&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene)npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
   }
   drawScene(now);
@@ -4776,29 +5050,9 @@ function loop(now){
 requestAnimationFrame(loop);
 
 function npcStep(now,dt){
-  // 單人模式：咪嚕 NPC 慢慢逛；哲瑋開始釣魚後她會走來湖邊陪釣，比誰先三隻
-  if(partner.fish){
-    partner.moving=false;
-    if(partner.fish.state==="bite"&&now>=partner.fish.biteAt+partner.fish.npcReact)reel(partner);
-    return;
-  }
-  if(npcJoinFish&&now>=fishCelebratingUntil){
-    const spot={x:LAKE.x+190,y:LAKE.y-LAKE.ry-26};
-    const dd=Math.hypot(spot.x-partner.x,spot.y-partner.y);
-    if(dd>16){
-      const dx=spot.x-partner.x,dy=spot.y-partner.y,l=dd||1,s=0.13*dt;
-      partner.x+=dx/l*s;partner.y+=dy/l*s;partner.moving=true;
-      partner.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?"left":"right"):(dy<0?"up":"down");
-      return;
-    }
-    partner.moving=false;partner.dir="down";
-    if(now>=npcFishCooldownUntil&&startCast(partner)){
-      partner.bubble="我也來釣 🎣";partner.bubbleUntil=now+2000;
-    }
-    return;
-  }
+  // 單人模式：咪嚕 NPC 慢慢逛；釣魚改邀請＋湖邊場景後，她在場景內陪釣（fishStep）
   // 活動演出／面板開啟時 NPC 站好陪演，不亂走
-  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||carScene||meteor.on){partner.moving=false;return;}
+  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||carScene||fishAct.phase==="invite"||meteor.on){partner.moving=false;return;}
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;partner.dir=me.x<partner.x?"left":"right";return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12||d>520){
@@ -4865,6 +5119,7 @@ function drawPreview(){
 }
 let previewTimer=null;
 function openWardrobe(who){
+  if(mode)closeFish();
   wardrobeWho=canDress(who||me.who)?(who||me.who):me.who;
   wardrobeOpen=true;
   $("wardrobe").classList.remove("hidden");
@@ -4913,7 +5168,7 @@ function setupConn(c,isHost){
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();
+    connected=false;resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -4948,18 +5203,32 @@ function onData(d){
     partner.outfit=validOutfit(partner.who,d.outfit);
     partner.bubble="換上「"+OUTFITS[partner.who][partner.outfit].name+"」✨";
     partner.bubbleUntil=performance.now()+2600;
+  }else if(d.t==="fish"){
+    if(d.phase==="invite"&&fishAct.phase==="idle"&&!fishScene&&concert.phase==="idle"&&!campScene&&!carScene){
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();
+      fishAct.phase="invite";fishAct.inviteFrom=partner.who;fishAct.inviteUntil=performance.now()+30000;fishAct.note="";
+      renderFishPanel();
+      partner.bubble="一起釣魚嘛 🎣 先三隻！";partner.bubbleUntil=performance.now()+3200;
+    }
+    else if(d.phase==="accept"&&fishAct.phase==="invite"&&fishAct.inviteFrom===me.who)acceptFishInvite(false);
+    else if(d.phase==="decline"&&fishAct.phase==="invite")declineFishInvite(false);
+    else if(d.phase==="leave"&&fishScene)leaveFish(false);
+    // 其他 phase／狀態不符一律忽略，不硬拉
   }else if(d.t==="fishcast"){
-    startCast(partner);
-    partner.bubble="拋竿！🎣";partner.bubbleUntil=performance.now()+2000;
+    // 只在湖邊場景內接受；舊版大世界直接拋竿不硬拉進場景，忽略
+    if(fishScene&&!partner.fish&&startCast(partner)){
+      partner.bubble="拋竿！🎣";partner.bubbleUntil=performance.now()+2000;
+    }
   }else if(d.t==="fishcatch"){
-    const idx=Number.isInteger(d.fish)&&d.fish>=0&&d.fish<FISH.length?d.fish:0;
-    const size=Math.max(1,Math.min(300,Math.round(+d.size)||10));
-    partner.fishCount=Number.isInteger(d.count)?Math.max(0,Math.min(3,d.count)):Math.min(3,partner.fishCount+1);
-    showCatch(partner,idx,size);
+    if(fishScene&&Number.isInteger(d.fish)&&d.fish>=0&&d.fish<FISH.length){
+      const size=Math.max(1,Math.min(300,Math.round(+d.size)||10));
+      partner.fishCount=Number.isInteger(d.count)?Math.max(0,Math.min(3,d.count)):Math.min(3,partner.fishCount+1);
+      showCatch(partner,d.fish,size);
+    }
   }else if(d.t==="fishmiss"){
-    if(partner.fish)missFish(partner,"跑掉了…",false);
+    if(fishScene&&partner.fish)missFish(partner,"跑掉了…",false);
   }else if(d.t==="concert"){
-    if(d.phase==="invite"&&concert.phase==="idle"&&!concertScene&&!campScene&&!carScene){
+    if(d.phase==="invite"&&concert.phase==="idle"&&!concertScene&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"){
       concert.phase="invite";concert.inviteFrom=partner.who;concert.inviteUntil=performance.now()+30000;concert.note="";
       renderConcertPanel();
       partner.bubble="一起聽演唱會嘛 🥭🎶";partner.bubbleUntil=performance.now()+3200;
@@ -5068,7 +5337,7 @@ function onData(d){
     if(d.phase==="counts"){
       partnerCarCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(carOpen)renderCar();if(wallOpen)renderWall();
-    }else if(d.phase==="invite"&&car.phase==="idle"&&!carScene&&concert.phase==="idle"){
+    }else if(d.phase==="invite"&&car.phase==="idle"&&!carScene&&concert.phase==="idle"&&!fishScene&&fishAct.phase==="idle"){
       closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();
       car.phase="invite";car.inviteFrom=partner.who;car.inviteUntil=performance.now()+30000;car.note="";
       carOpen=true;$("carPanel").classList.remove("hidden");renderCar();
@@ -5149,7 +5418,7 @@ function onData(d){
     if(d.phase==="counts"){
       partnerCampCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(campOpen)renderCamp();if(wallOpen)renderWall();
-    }else if(d.phase==="invite"&&camp.phase==="idle"&&!campScene&&concert.phase==="idle"){
+    }else if(d.phase==="invite"&&camp.phase==="idle"&&!campScene&&concert.phase==="idle"&&!fishScene&&fishAct.phase==="idle"){
       closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();
       camp.phase="invite";camp.inviteFrom=partner.who;camp.inviteUntil=performance.now()+30000;camp.note="";
       campOpen=true;$("campPanel").classList.remove("hidden");renderCamp();
@@ -5259,7 +5528,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)leaveCar(true);if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();if(campOpen)leaveCamp(true);if(concertScene||concert.phase==="invite")leaveConcert(true);}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)leaveCar(true);if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();if(campOpen)leaveCamp(true);if(concertScene||concert.phase==="invite")leaveConcert(true);if(fishScene||fishAct.phase==="invite")leaveFish(true);}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -5343,7 +5612,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v23",POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v24",POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
