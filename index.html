@@ -209,6 +209,20 @@
   #bakeFill{height:100%;background:linear-gradient(90deg,#ff8fb3,#ffd166);width:0%}
   .bakeWide{width:100%;margin-bottom:10px}
   #bakeNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v21 投票露營：邀請＋換場景，面板小而靠下，不蓋角色與泡泡 */
+  #btnCamp{background:#2e7d5b;box-shadow:0 4px 0 #1d523c;font-size:24px}
+  #campPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:46dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #7fd6a8;border-radius:18px;padding:12px 14px 12px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #campPanel h2{margin:0 34px 6px 0;font-size:17px}
+  #btnCampClose{position:absolute;top:8px;right:8px;min-width:0;width:36px;height:36px;border-radius:50%;padding:0;font-size:16px;background:#3d4f8a;box-shadow:none}
+  #campStatus{font-size:14px;line-height:1.6;margin:0 0 8px;white-space:pre-line}
+  .campGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .campBtn{min-width:0;padding:10px 6px;font-size:14px;background:#3d4f8a;box-shadow:0 3px 0 #28355f;line-height:1.4}
+  .campBtn.sel{outline:3px solid #ffd166;background:#2e7d5b;box-shadow:0 3px 0 #1d523c}
+  .campBtn small{display:block;font-size:11px;opacity:.85;font-weight:400}
+  .campWide{width:100%;margin-bottom:8px;padding:12px 10px;font-size:15px}
+  #campNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* 體驗修正二：所有活動面板一併縮小靠下、半透明，角色與泡泡看得到 */
+  #wardrobe,#wallPanel,#calPanel,#diaryPanel,#postPanel,#carPanel,#tripPanel,#hikePanel,#bakePanel{max-height:52dvh;background:rgba(20,28,51,.94)}
 </style>
 </head>
 <body>
@@ -218,7 +232,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v20 · 投票露營（研究版）</div>
+    <div class="verpill">v21 · 投票露營</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -228,6 +242,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnCamp" aria-label="投票露營">⛺</button>
       <button class="abtn" id="btnBake" aria-label="一起做蛋糕">🎂</button>
       <button class="abtn" id="btnHike" aria-label="金面山">⛰️</button>
       <button class="abtn" id="btnTrip" aria-label="嘉義懷舊行程">🚂</button>
@@ -337,14 +352,21 @@
     <div id="bakeBody"></div>
   </div>
 
+  <!-- 投票露營（v21 邀請＋換場景） -->
+  <div id="campPanel" class="hidden" role="dialog" aria-label="投票露營">
+    <h2>⛺ 投票露營 · 半數同意算同意</h2>
+    <button id="btnCampClose" aria-label="離開露營">✖</button>
+    <div id="campBody"></div>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷（籌備中） · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營（研究版籌備中）：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v20 · ⛺ 投票露營 · 半數同意算同意</div>
+    <div class="verpill">v21 · ⛺ 投票露營 · 半數同意算同意</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -1000,14 +1022,17 @@ function renderWall(){
       "她本來只想帶他到登山口，他說你也要爬。去左上內側登山口按 ⛰️，先吃泰雅軒，再一步一步等對方爬上去。")+
     item("🎂","一起做的蛋糕",bakeTotal(),
       "像買的一樣好看，但這顆是兩人一起做的——她抹面、他扶碗，收拾也一起收 ♥",
-      "她去跟朋友做蛋糕，他吃醋說我也想要做。去左下內側做蛋糕桌按 🎂，這次不只吃，要一起做。");
+      "她去跟朋友做蛋糕，他吃醋說我也想要做。去左下內側做蛋糕桌按 🎂，這次不只吃，要一起做。")+
+    item("⛺","投票露營",campTotal(),
+      "投票吵出營地、把無聊的露營玩成好玩的——她帶魚給他釣、一起烤肉、營火聊天，這次沒人趕作業 ♥",
+      "朋友找四個露營地投票沒揪他，他喊民主、我也要投票。去右下內側帳篷按 ⛺ 邀請對方，兩人同意進營地投票。");
   $("wallNote").textContent=(mode==="host"||mode==="guest")
     ?"雙人連線：牆上顯示兩人收集的較多者（你這邊海報 ×"+m.poster+"、毛巾 ×"+m.towel+"；對方海報 ×"+partnerCollection.poster+"、毛巾 ×"+partnerCollection.towel+"）♥"
     :"收集存在這台裝置；雙人連線時會跟對方同步牆上的數量 ♥";
 }
 function openWall(){
   if(concert.phase!=="idle")return;
-  closePostcard();closeCar();closeTrip();closeHike();closeBake();
+  closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
   stagePair(WALL.x,WALL.y+10,"🖼️");
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
@@ -1124,7 +1149,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
   stagePair(CAL.x,CAL.y+20,"📅");
   calOpen=true;
   $("calPanel").classList.remove("hidden");
@@ -1649,7 +1674,7 @@ function openDiary(){
     addFloat("📓 日記本在中央長椅旁（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
   stagePair(DIARY.x,DIARY.y,"📓");
   diaryOpen=true;diary.npcNextAt=performance.now()+700;
   $("diaryPanel").classList.remove("hidden");
@@ -2026,7 +2051,7 @@ function openPostcard(){
     addFloat("📮 郵筒在左下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();
   stagePair(MAILBOX.x,MAILBOX.y,"📮");
   postOpen=true;post.npcNextAt=performance.now()+800;post.shownProgress=-1;
   $("postPanel").classList.remove("hidden");
@@ -2365,7 +2390,7 @@ function openCar(){
     addFloat("🚗 灰灰的車在上方（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();
   stagePair(CAR.x,CAR.y+30,"🚗");
   carOpen=true;car.npcNextAt=performance.now()+2600;
   $("carPanel").classList.remove("hidden");
@@ -2686,7 +2711,7 @@ function openTrip(){
     addFloat("🚂 嘉義火車站在右下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();
   stagePair(TRAIN.x,TRAIN.y+6,"🚂");
   tripOpen=true;tripNpcSoon();
   $("tripPanel").classList.remove("hidden");
@@ -3315,7 +3340,7 @@ function openBake(){
     addFloat("🎂 做蛋糕桌在左下內側（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();
   stagePair(BAKE.x,BAKE.y+10,"🎂");
   bakeOpen=true;bakeNpcSoon();
   $("bakePanel").classList.remove("hidden");
@@ -3611,16 +3636,342 @@ function drawBake(now){
    v21 實作；本版先立帳篷與投票板預告。 */
 const CAMP={x:1320,y:920};
 function nearCamp(c){return Math.hypot(c.x-CAMP.x,c.y-(CAMP.y+40))<118;}
-let wasNearCamp=false;
+let wasNearCamp=false,campOpen=false,campScene=false,partnerCampCount=0;
+const CAMP_SITES=[
+ {icon:"🏠",name:"太近的營地",tag:"像住家裡旁邊，沒露營感覺"},
+ {icon:"🏞️",name:"溪邊的營地",tag:"旁邊有溪，可以釣魚"},
+ {icon:"⛰️",name:"高山的營地",tag:"高一點，比較有感覺"},
+ {icon:"🛋️",name:"懶人的營地",tag:"別人準備好，輕鬆去"}
+];
+const camp={phase:"idle",votes:{zw:-1,ml:-1},round:1,site:-1,fish:false,bbq:false,fire:false,
+  note:"",npcNextAt:0,doneAt:0,inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null};
+function campCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-camp-count"),10)||0));}catch(e){return 0;}}
+function campTotal(){return Math.max(campCount(),partnerCampCount);}
+function sendCampCounts(){send({t:"camp",phase:"counts",count:campCount()});}
+function campBubbles(zwText,mlText,zwEmoji,mlEmoji){
+  const now=performance.now();
+  if(zwText){charOf("zw").bubble=zwText;charOf("zw").bubbleUntil=now+3600;}
+  if(mlText){charOf("ml").bubble=mlText;charOf("ml").bubbleUntil=now+3800;}
+  if(zwEmoji)charOf("zw").act={emoji:zwEmoji,until:now+1800};
+  if(mlEmoji)charOf("ml").act={emoji:mlEmoji,until:now+1800};
+}
+function campNpcSoon(){camp.npcNextAt=performance.now()+1500;}
+function resetCampState(){
+  Object.assign(camp,{phase:"idle",votes:{zw:-1,ml:-1},round:1,site:-1,fish:false,bbq:false,fire:false,
+    note:"",npcNextAt:0,doneAt:0,inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,bbqJudged:false});
+}
+function exitCampScene(){
+  if(campScene){
+    if(camp.returnMe){me.x=camp.returnMe.x;me.y=camp.returnMe.y;}
+    if(mode==="single"&&camp.returnPartner){partner.x=camp.returnPartner.x;partner.y=camp.returnPartner.y;}
+    snapCam();sendPos(true);
+  }
+  campScene=false;campOpen=false;
+  const p=$("campPanel");if(p)p.classList.add("hidden");
+  if(mode)$("controls").classList.remove("hidden");
+}
+function closeCamp(){
+  if(camp.phase==="invite"&&camp.inviteFrom===me.who)send({t:"camp",phase:"decline"});
+  exitCampScene();resetCampState();
+}
+function resetCamp(){exitCampScene();resetCampState();partnerCampCount=0;}
+function enterCampScene(){
+  camp.returnMe={x:me.x,y:me.y};
+  camp.returnPartner={x:partner.x,y:partner.y};
+  campScene=true;campOpen=true;camp.phase="vote";
+  $("controls").classList.add("hidden"); // 場景內只留小面板，角色與泡泡不被按鈕擋住
+  camp.votes={zw:-1,ml:-1};camp.round=1;camp.site=-1;
+  camp.fish=camp.bbq=camp.fire=false;camp.bbqJudged=false;camp.note="";campNpcSoon();
+  floats=[];
+  $("campPanel").classList.remove("hidden");
+  campBubbles("民主！！！我也要投票露營 🗳️","好啦，四個營地給你投 😂","🗳️","⛺");
+  renderCamp();
+}
+function openCamp(){
+  if(!mode||concert.phase!=="idle")return false;
+  if(campScene){campOpen=true;$("campPanel").classList.remove("hidden");renderCamp();return true;}
+  if(camp.phase==="invite"){campOpen=true;$("campPanel").classList.remove("hidden");renderCamp();return true;}
+  if(!nearCamp(me)){
+    me.bubble="帳篷在右下內側，走過去再投票 ⛺";me.bubbleUntil=performance.now()+2800;
+    addFloat("⛺ 投票露營帳篷在右下內側（看右上小地圖）",me.x,me.y-128,2800);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  stagePair(CAMP.x,CAMP.y+10,"⛺");
+  if(mode==="single"){
+    partner.bubble="好啦，一起去露營 ⛺♥";partner.bubbleUntil=performance.now()+3200;
+    enterCampScene();
+    return true;
+  }
+  camp.phase="invite";camp.inviteFrom=me.who;camp.inviteUntil=performance.now()+30000;camp.note="";
+  campOpen=true;$("campPanel").classList.remove("hidden");renderCamp();
+  me.bubble="一起去投票露營嘛 ⛺";me.bubbleUntil=performance.now()+3200;
+  send({t:"camp",phase:"invite"});
+  return true;
+}
+function acceptCampInvite(mine){
+  if(camp.phase!=="invite")return false;
+  if(mine)send({t:"camp",phase:"accept"});
+  enterCampScene();
+  return true;
+}
+function declineCampInvite(mine){
+  if(camp.phase!=="invite")return false;
+  if(mine)send({t:"camp",phase:"decline"});
+  const wasInviter=camp.inviteFrom===me.who;
+  resetCampState();
+  camp.note=wasInviter?"對方這次先不要…不硬拉，改天再投票露營 ⛺":"好，先不去，改天再一起投票露營 ⛺";
+  campBubbles(wasInviter?"好啦，改天再民主 😢":"那我回家搭帳篷 😂",
+              wasInviter?"你回家搭帳篷 😂":"改天啦，這次先不要 ⛺","⛺","♥");
+  if(campOpen)renderCamp();
+  return true;
+}
+function campVote(who,idx,mine){
+  if(!campScene||camp.phase!=="vote")return false;
+  if(!Number.isInteger(idx)||idx<0||idx>=CAMP_SITES.length)return false;
+  if(mine&&who!==me.who)return false;
+  if(camp.votes[who]===idx)return false;
+  camp.votes[who]=idx;camp.note="";
+  const site=CAMP_SITES[idx];
+  if(who==="zw")campBubbles("我投"+site.name+"！民主 🗳️",null,"🗳️",null);
+  else campBubbles(null,"我投"+site.name+" ⛺",null,"🗳️");
+  if(mine)send({t:"camp",phase:"vote",site:idx,round:camp.round});
+  if(camp.votes.zw>=0&&camp.votes.ml>=0){
+    if(camp.votes.zw===camp.votes.ml){
+      camp.site=camp.votes.zw;camp.phase="fun";campNpcSoon();
+      campBubbles("民主勝利！！！🗳️♥","好，就去"+site.name+" ⛺♥","♥","♥");
+      spawnHearts(charOf("zw"));spawnHearts(charOf("ml"));
+    }else{
+      camp.phase="dispute";
+      campBubbles("半數同意算同意！！！我是壽星你不能拒絕我 🎂","你根本獨裁 😂 我反對ㄟ","🗳️","😡");
+    }
+  }
+  if(campOpen)renderCamp();
+  return true;
+}
+function campRevote(mine){
+  if(!campScene||camp.phase!=="dispute")return false;
+  camp.phase="vote";camp.round++;camp.votes={zw:-1,ml:-1};camp.note="";campNpcSoon();
+  campBubbles("好啦，再投一次，民主 🗳️","這次不准獨裁 😂","🗳️","🗳️");
+  if(mine)send({t:"camp",phase:"revote",round:camp.round});
+  if(campOpen)renderCamp();
+  return true;
+}
+function campLetHerDecide(mine){
+  if(!campScene||camp.phase!=="dispute")return false;
+  if(mine&&me.who!=="zw")return false;
+  camp.site=camp.votes.ml;camp.phase="fun";camp.note="";campNpcSoon();
+  campBubbles("你決定的比較好，我只是想認真討論最好的 ♥","好，那就去"+CAMP_SITES[camp.site].name+" ⛺♥","♥","♥");
+  spawnHearts(charOf("zw"));spawnHearts(charOf("ml"));
+  if(mine)send({t:"camp",phase:"letHer"});
+  if(campOpen)renderCamp();
+  return true;
+}
+function campHomework(mine){
+  if(!campScene||camp.phase!=="fun")return false;
+  campBubbles("這次不趕作業！！！陪我露營 😡","好啦好啦，不帶電腦了 😂","⛺","♥");
+  camp.note="趕作業被否決 😂 懶人露營那次她忘記帶電腦趕作業——這次兩個人都在場、都不趕作業。";
+  if(mine)send({t:"camp",phase:"homework"});
+  if(campOpen)renderCamp();
+  return true;
+}
+function campFun(kind,who,mine){
+  if(!campScene||camp.phase!=="fun")return false;
+  if(mine&&who!==me.who)return false;
+  if(kind==="fish"&&!camp.fish){
+    if(who!=="zw")return false;
+    camp.fish=true;camp.note="";
+    campBubbles("釣到了！！！這裡明明有魚 🎣","魚是我帶來的啦，專門給你釣的 😂♥","🎣","🐟");
+  }else if(kind==="bbq"&&!camp.bbq){
+    if(who!=="zw")return false;
+    camp.bbq=true;camp.note="";
+    campBubbles("無聊的露營就是烤肉——但我們的烤肉不無聊 🍖",null,"🍖",null);
+  }else if(kind==="bbqJudge"&&camp.bbq&&!camp.bbqJudged){
+    if(who!=="ml")return false;
+    camp.bbqJudged=true;camp.note="";
+    campBubbles(null,"烤得剛剛好，好吃 🍖♥",null,"♥");
+  }else if(kind==="fire"&&!camp.fire){
+    camp.fire=true;camp.note="";
+    campBubbles("去露營就是要一直聊天玩遊戲嘛 🔥♥","好啦，營火旁陪你聊 🔥♥","♥","♥");
+    spawnHearts(charOf("zw"));spawnHearts(charOf("ml"));
+  }else return false;
+  if(mine)send({t:"camp",phase:kind});
+  if(camp.fish&&camp.bbq&&camp.bbqJudged&&camp.fire){
+    camp.phase="done";camp.doneAt=performance.now();camp.note="";
+    try{localStorage.setItem("zwml-camp-count",String(campCount()+1));}catch(e){}
+    sendCampCounts();
+    campBubbles("露營一點都不無聊！！！下次還要投票 ⛺♥","好啦，下次投票也揪你 😂♥","⛺","♥");
+    spawnHearts(charOf("zw"));spawnHearts(charOf("ml"));
+  }
+  if(campOpen)renderCamp();
+  return true;
+}
+function campNext(mine){
+  if(!campScene||camp.phase!=="done")return false;
+  if(mine&&performance.now()-camp.doneAt<800)return false;
+  camp.phase="vote";camp.round=1;camp.votes={zw:-1,ml:-1};camp.site=-1;
+  camp.fish=camp.bbq=camp.fire=false;camp.bbqJudged=false;camp.note="";campNpcSoon();
+  campBubbles("再投一次！民主 🗳️","你真的很愛投票 😂","🗳️","⛺");
+  if(mine)send({t:"camp",phase:"next"});
+  if(campOpen)renderCamp();
+  return true;
+}
+function leaveCamp(mine){
+  if(mine)send({t:"camp",phase:"leave"});
+  const wasScene=campScene;
+  exitCampScene();resetCampState();
+  if(wasScene)addFloat("⛺ 回到小天地原位置",me.x,me.y-128,2600);
+  return true;
+}
+function renderCamp(){
+  const iAmZw=me.who==="zw";
+  let status="",html="";
+  if(camp.phase==="invite"){
+    if(camp.inviteFrom===me.who){
+      status="已邀請對方一起投票露營 ⛺\n等對方接受，兩人都願意才一起進營地——不硬拉人。";
+      html='<button class="campWide" disabled>等對方接受邀請…</button>'+
+        '<button id="btnCampCancel" class="campWide secondary">取消邀請</button>';
+    }else{
+      status="對方邀請你一起投票露營 ⛺\n接受就一起跳進營地場景投票選營地。";
+      html='<button id="btnCampAccept" class="campWide">好，一起去露營 ⛺♥</button>'+
+        '<button id="btnCampDecline" class="campWide secondary">這次先不要</button>';
+    }
+  }else if(camp.phase==="vote"){
+    const myVote=camp.votes[me.who],ptVote=camp.votes[partner.who];
+    status="她找了四個營地，兩人各投一票 🗳️（第 "+camp.round+" 輪）\n"+
+      "他的條件：要烤肉、要釣魚、不要太近、要高一點。"+
+      (myVote>=0?"\n你投了「"+CAMP_SITES[myVote].name+"」，等對方投票…":"")+
+      (ptVote>=0&&myVote<0?"\n對方投好了，換你投！":"")+(camp.note?"\n"+camp.note:"");
+    html='<div class="campGrid">'+CAMP_SITES.map((st,i)=>
+      '<button class="campBtn campVoteBtn'+(myVote===i?" sel":"")+'" data-site="'+i+'">'+st.icon+" "+st.name+"<small>"+st.tag+"</small></button>").join("")+"</div>";
+  }else if(camp.phase==="dispute"){
+    status="投不同邊了：他投「"+CAMP_SITES[camp.votes.zw].name+"」、她投「"+CAMP_SITES[camp.votes.ml].name+"」\n"+
+      "他喊半數同意算同意、壽星不能被拒絕；她喊你根本獨裁、我反對。";
+    html='<button id="btnCampRevote" class="campWide">再投一次，民主 🗳️</button>';
+    if(iAmZw)html+='<button id="btnCampLetHer" class="campWide secondary">你決定的比較好 ♥</button>';
+    else html+='<button class="campWide" disabled>等他決定：再投，或讓你決定…</button>';
+  }else if(camp.phase==="fun"){
+    const done=[camp.fish,camp.bbq&&camp.bbqJudged,camp.fire].filter(Boolean).length;
+    status="定案：「"+CAMP_SITES[camp.site].name+"」⛺ 把無聊的露營玩成好玩的（"+done+"／3）\n"+
+      "她帶魚給他釣、一起烤肉、營火聊天——這次不趕作業。"+(camp.note?"\n"+camp.note:"");
+    if(iAmZw&&!camp.fish)html+='<button id="btnCampFish" class="campWide">溪邊拋竿 🎣（她說那裡沒魚）</button>';
+    if(iAmZw&&!camp.bbq)html+='<button id="btnCampBbq" class="campWide">烤肉 🍖（換上烤肉圍裙更入戲）</button>';
+    if(!iAmZw&&camp.bbq&&!camp.bbqJudged)html+='<button id="btnCampBbqJudge" class="campWide">判定烤肉 🍖</button>';
+    if(!camp.fire)html+='<button id="btnCampFire" class="campWide">營火旁聊天玩遊戲 🔥</button>';
+    html+='<button id="btnCampHomework" class="campWide secondary">趕作業 💻</button>';
+    if(html.indexOf("campWide")<0||done<3&&iAmZw&&camp.fish&&camp.bbq&&camp.fire)
+      html+='<button class="campWide" disabled>等對方那一半…</button>';
+  }else if(camp.phase==="done"){
+    status="露營不無聊 ⛺♥ 已一起露營 "+campTotal()+" 次。\n"+
+      "投票吵出「"+CAMP_SITES[camp.site].name+"」，她帶的魚釣到了、烤肉好吃、營火聊到不想睡。這次沒人趕作業。";
+    html='<button id="btnCampNext" class="campWide">再投一次營地 🗳️</button>'+
+      '<button id="btnCampLeave" class="campWide secondary">回小天地 ⛺</button>';
+  }else{
+    status=camp.note||"按 ⛺ 邀請對方一起投票露營。";
+    html='<button id="btnCampLeave" class="campWide secondary">好啦</button>';
+  }
+  html='<p id="campStatus"></p>'+html+
+    '<p id="campNote">朋友投票沒揪他，他喊民主、我也要投票；她找營地、他挑條件，半數同意的鬧劇最後把無聊的露營玩成好玩的。</p>';
+  $("campBody").innerHTML=html;
+  $("campStatus").textContent=status;
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnCampAccept",()=>acceptCampInvite(true));
+  bind("btnCampDecline",()=>declineCampInvite(true));
+  bind("btnCampCancel",()=>declineCampInvite(true));
+  bind("btnCampRevote",()=>campRevote(true));
+  bind("btnCampLetHer",()=>campLetHerDecide(true));
+  bind("btnCampFish",()=>campFun("fish",me.who,true));
+  bind("btnCampBbq",()=>campFun("bbq",me.who,true));
+  bind("btnCampBbqJudge",()=>campFun("bbqJudge",me.who,true));
+  bind("btnCampFire",()=>campFun("fire",me.who,true));
+  bind("btnCampHomework",()=>campHomework(true));
+  bind("btnCampNext",()=>campNext(true));
+  bind("btnCampLeave",()=>leaveCamp(true));
+  document.querySelectorAll(".campVoteBtn").forEach(b=>{
+    b.onclick=()=>campVote(me.who,+b.dataset.site,true);
+  });
+}
+function drawCampScene(now){
+  // 專屬營地場景（960×640）：夜空、山、溪、帳篷、營火、烤肉架、投票板，兩人站中間面對面
+  const sky=ctx.createLinearGradient(0,0,0,300);sky.addColorStop(0,"#141c33");sky.addColorStop(1,"#35508a");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,VIEW.w,320);
+  ctx.fillStyle="#fff6c9";ctx.beginPath();ctx.arc(830,70,30,0,7);ctx.fill();
+  ctx.fillStyle="#1b2440";ctx.beginPath();ctx.arc(816,62,25,0,7);ctx.fill();
+  ctx.fillStyle="#fff";
+  for(let i=0;i<80;i++){const sx=(i*167)%VIEW.w,sy=(i*53)%190;ctx.globalAlpha=.4+.6*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,3,3);}
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#24365e";
+  ctx.beginPath();ctx.moveTo(0,320);ctx.lineTo(180,150);ctx.lineTo(360,320);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(560,320);ctx.lineTo(770,130);ctx.lineTo(960,320);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#2e6b4f";ctx.fillRect(0,320,VIEW.w,VIEW.h-320);
+  ctx.fillStyle="#357a59";ctx.fillRect(0,320,VIEW.w,14);
+  // 溪（左下，她帶魚來的地方）
+  ctx.fillStyle="#3a6ea8";ctx.beginPath();ctx.ellipse(150,540,190,52,0,0,7);ctx.fill();
+  ctx.fillStyle="#5a93c9";ctx.beginPath();ctx.ellipse(120,528,90,18,0,0,7);ctx.fill();
+  ctx.font="26px sans-serif";ctx.textAlign="center";
+  ctx.fillText(camp.fish?"🎣🐟":"🐟",150+Math.sin(now/700)*16,548);
+  // 帳篷（右）
+  const tx=760,ty=470;
+  ctx.fillStyle="#e88a4a";
+  ctx.beginPath();ctx.moveTo(tx-130,ty+70);ctx.lineTo(tx,ty-110);ctx.lineTo(tx+130,ty+70);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#d1702f";
+  ctx.beginPath();ctx.moveTo(tx,ty-110);ctx.lineTo(tx+130,ty+70);ctx.lineTo(tx,ty+70);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#7a3f16";
+  ctx.beginPath();ctx.moveTo(tx-42,ty+70);ctx.lineTo(tx,ty-30);ctx.lineTo(tx+42,ty+70);ctx.closePath();ctx.fill();
+  ctx.font="24px sans-serif";ctx.fillText("🗳️",tx+34,ty-118+Math.sin(now/300)*3);
+  // 投票板（左上）
+  ctx.fillStyle="#5a4230";ctx.fillRect(86,300,8,90);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(28,214,132,92);
+  ctx.strokeStyle="#b06a1b";ctx.lineWidth=3;ctx.strokeRect(28,214,132,92);
+  ctx.font="bold 15px sans-serif";ctx.fillStyle="#7a4a12";ctx.fillText("投票露營",94,240);
+  ctx.font="12px sans-serif";ctx.fillStyle="#5a4a3a";
+  CAMP_SITES.forEach((st,i)=>{
+    const marks=(camp.votes.zw===i?" 哲":"")+(camp.votes.ml===i?" 咪":"");
+    ctx.fillText(st.icon+" "+st.name.replace("的營地","")+(marks?" ✓"+marks:""),94,262+i*13);
+  });
+  // 營火＋烤肉架（中央偏下，兩人兩側）
+  ctx.font="44px sans-serif";ctx.fillText("🔥",480,520+Math.sin(now/180)*3);
+  ctx.fillStyle="#5a4230";ctx.fillRect(442,524,76,9);
+  ctx.font="34px sans-serif";ctx.fillText(camp.bbq?"🍖":"🥩",600,512+Math.sin(now/240)*2);
+  ctx.fillStyle="#48545f";ctx.fillRect(566,516,68,8);ctx.fillRect(574,524,6,26);ctx.fillRect(620,524,6,26);
+  if(camp.site>=0){
+    ctx.font="bold 17px sans-serif";ctx.fillStyle="#fff3d6";
+    ctx.fillText("⛺ "+CAMP_SITES[camp.site].name,480,352);
+  }
+  // 兩人面對面站營火旁（泡泡在面板上層的場景裡）
+  const zw=Object.assign({},charOf("zw"),{x:392,y:478,dir:"right",moving:false});
+  const ml=Object.assign({},charOf("ml"),{x:568,y:478,dir:"left",moving:false});
+  drawChar(zw,now);drawChar(ml,now);
+  if(camp.phase==="done"){
+    ctx.font="30px sans-serif";ctx.fillStyle="#ff7aa8";
+    ctx.fillText("♥",480,392+Math.sin(now/260)*4);
+  }
+}
 function campStep(now){
   const near=nearCamp(me);
-  if(near&&!wasNearCamp&&concert.phase==="idle"&&!meteor.on){
+  if(near&&!wasNearCamp&&concert.phase==="idle"&&!meteor.on&&!campScene&&camp.phase==="idle"){
     me.bubble=me.who==="ml"?"你回家搭帳篷 😂":"為什麼都沒有跟我投票去露營！！！！😡";
     me.bubbleUntil=now+3600;
-    addFloat("⛺ 投票露營籌備中：民主！半數同意算同意（v21 一起搭帳篷）",CAMP.x,CAMP.y-152,4400);
+    addFloat("⛺ 按 ⛺ 投票露營：民主！半數同意算同意（已露營 "+campTotal()+" 次）",CAMP.x,CAMP.y-152,4400);
     if(mode==="single"){partner.bubble="你根本獨裁 😂 我反對ㄟ";partner.bubbleUntil=now+3600;}
   }
   wasNearCamp=near;
+  if(camp.phase==="invite"&&now>camp.inviteUntil){
+    const wasInviter=camp.inviteFrom===me.who;
+    resetCampState();
+    camp.note="邀請逾時了，改天再一起投票露營 ⛺";
+    if(campOpen)renderCamp();
+    if(wasInviter)addFloat("⛺ 邀請逾時，不硬拉人",me.x,me.y-128,2800);
+  }
+  // 單人：咪嚕 NPC 投她那票、判定烤肉（她找選項、她決定）
+  if(mode==="single"&&campScene&&now>=camp.npcNextAt){
+    if(camp.phase==="vote"&&camp.votes.ml<0){
+      camp.npcNextAt=now+999999;
+      campVote("ml",camp.round===1?3:1,false);
+    }else if(camp.phase==="fun"&&camp.bbq&&!camp.bbqJudged){
+      camp.npcNextAt=now+999999;campFun("bbqJudge","ml",false);
+    }
+  }
 }
 function drawCamp(now){
   const x=CAMP.x,y=CAMP.y;
@@ -3649,7 +4000,7 @@ function drawCamp(now){
   ctx.font="11px sans-serif";ctx.fillStyle="#5a4a3a";
   ctx.fillText("⛺ 關西 ✓",x-115,y-40);
   ctx.fillText("半數同意！",x-115,y-27);
-  const label="⛺ 投票露營 · 籌備中（v21 一起搭帳篷）";
+  const label=campTotal()>0?"⛺ 投票露營 · 已一起露營 "+campTotal()+" 次":"⛺ 投票露營 · 按 ⛺ 邀請一起投票";
   ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
   const w=ctx.measureText(label).width+18;
   ctx.fillStyle="rgba(20,28,51,.82)";
@@ -3657,7 +4008,7 @@ function drawCamp(now){
   ctx.fillStyle="#ffe3c2";ctx.fillText(label,x,y+81);
 }
 function drawMinimap(W,H){
-  if(!mode||concert.phase!=="idle")return;
+  if(!mode||concert.phase!=="idle"||campScene)return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
   ctx.fillStyle="rgba(20,28,51,.78)";
   ctx.beginPath();ctx.roundRect(x-4,y-4,mw+8,mh+8,10);ctx.fill();
@@ -3679,6 +4030,17 @@ function drawScene(now){
   const ox=(W-VIEW.w*scale)/2,oy=(H-VIEW.h*scale)/2;
   ctx.fillStyle="#16203c";ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
+  if(campScene){
+    ctx.translate(0,Math.min(0,Math.max(48,H*0.07)-oy)); // 直式手機場景上移，角色泡泡在面板上方
+    drawCampScene(now);
+    hearts=hearts.filter(h=>now<h.until);
+    hearts.forEach(h=>{
+      const t=1-(h.until-now)/2200;
+      ctx.font="26px sans-serif";ctx.textAlign="center";ctx.fillStyle="#ff7aa8";ctx.globalAlpha=1-t*.6;
+      ctx.fillText("♥",480+Math.sin(t*6+h.seed)*26,430-t*90);ctx.globalAlpha=1;
+    });
+    ctx.restore();return;
+  }
   if(concert.phase!=="idle"){
     drawConcert(now);
     hearts=hearts.filter(h=>now<h.until);
@@ -3961,7 +4323,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -3997,7 +4359,7 @@ function loop(now){
     bakeStep(now);
     campStep(now);
     concertStep(now,dt);
-    if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
+    if(mode==="single"&&concert.phase==="idle"&&!campScene)npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
   }
   drawScene(now);
@@ -4028,7 +4390,7 @@ function npcStep(now,dt){
     return;
   }
   // 活動演出／面板開啟時 NPC 站好陪演，不亂走
-  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||meteor.on){partner.moving=false;return;}
+  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||campOpen||campScene||meteor.on){partner.moving=false;return;}
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;partner.dir=me.x<partner.x?"left":"right";return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12||d>520){
@@ -4134,16 +4496,16 @@ function setupConn(c,isHost){
     }
     me.y=partner.y=WORLD.h/2;
     snapCam();
-    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();sendCampCounts();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
+    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -4358,6 +4720,24 @@ function onData(d){
     else if(d.phase==="cleanMl"&&partner.who==="ml"){cleanBake("ml",false);}
     else if(d.phase==="cleanZw"&&partner.who==="zw"){cleanBake("zw",false);}
     else if(d.phase==="next"&&bake.phase==="done"){bake.doneAt=0;nextBake(false);}
+  }else if(d.t==="camp"){
+    if(d.phase==="counts"){
+      partnerCampCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(campOpen)renderCamp();if(wallOpen)renderWall();
+    }else if(d.phase==="invite"&&camp.phase==="idle"&&!campScene&&concert.phase==="idle"){
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();
+      camp.phase="invite";camp.inviteFrom=partner.who;camp.inviteUntil=performance.now()+30000;camp.note="";
+      campOpen=true;$("campPanel").classList.remove("hidden");renderCamp();
+      partner.bubble="一起去投票露營嘛 ⛺";partner.bubbleUntil=performance.now()+3600;
+    }else if(d.phase==="accept"&&camp.phase==="invite"&&camp.inviteFrom===me.who){acceptCampInvite(false);}
+    else if(d.phase==="decline"&&camp.phase==="invite"){declineCampInvite(false);}
+    else if(d.phase==="vote"&&campScene&&d.round===camp.round){campVote(partner.who,d.site,false);}
+    else if(d.phase==="revote"&&campScene&&camp.phase==="dispute"&&d.round===camp.round+1){campRevote(false);}
+    else if(d.phase==="letHer"&&partner.who==="zw"){campLetHerDecide(false);}
+    else if(d.phase==="homework"&&campScene){campHomework(false);}
+    else if(["fish","bbq","bbqJudge","fire"].includes(d.phase)&&campScene){campFun(d.phase,partner.who,false);}
+    else if(d.phase==="next"&&campScene&&camp.phase==="done"){camp.doneAt=0;campNext(false);}
+    else if(d.phase==="leave"&&campScene){leaveCamp(false);}
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -4366,7 +4746,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();
+    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();sendCampCounts();
     sendPos(true);
   }
 }
@@ -4420,7 +4800,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -4432,7 +4812,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();snapCam();
@@ -4454,7 +4834,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();if(campOpen)leaveCamp(true);}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -4480,6 +4860,8 @@ $("btnHike").onclick=()=>hikeOpen?closeHike():openHike();
 $("btnHikeClose").onclick=closeHike;
 $("btnBake").onclick=()=>bakeOpen?closeBake():openBake();
 $("btnBakeClose").onclick=closeBake;
+$("btnCamp").onclick=()=>campOpen?leaveCamp(true):openCamp();
+$("btnCampClose").onclick=()=>leaveCamp(true);
 (function(){
   const b=$("btnBeat");
   const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
@@ -4510,6 +4892,7 @@ addEventListener("keydown",e=>{
   if(e.key.toLowerCase()==="t")tripOpen?closeTrip():openTrip();
   if(e.key.toLowerCase()==="h")hikeOpen?closeHike():openHike();
   if(e.key.toLowerCase()==="b")bakeOpen?closeBake():openBake();
+  if(e.key.toLowerCase()==="v")campOpen?leaveCamp(true):openCamp();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -4532,7 +4915,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v20",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v21",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -4551,7 +4934,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,BAKE_STEPS,openBake,closeBake,prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,BAKE_STEPS,openBake,closeBake,prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
 updateFishHud();
 resize();
 </script>
