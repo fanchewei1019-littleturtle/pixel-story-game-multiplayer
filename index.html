@@ -76,7 +76,8 @@
   #concertHud{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;background:rgba(20,28,51,.94);border:2px solid #f6c453;border-radius:18px;padding:10px 18px;font-size:15px;font-weight:700;text-align:center;max-width:92vw;line-height:1.55;pointer-events:none;white-space:pre-line}
   #btnBeat{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:27;min-width:0;width:118px;height:118px;border-radius:50%;padding:0;font-size:19px;background:#f6c453;color:#5a3a08;box-shadow:0 6px 0 #b57d10;touch-action:none;user-select:none;-webkit-touch-callout:none}
   #btnBeat:active{transform:translateX(-50%) translateY(3px);box-shadow:0 3px 0 #b57d10}
-  #btnBeat.pulse{animation:fishPulse .3s infinite alternate}
+  #btnBeat.pulse{animation:beatPulse .3s infinite alternate}
+  @keyframes beatPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.14)}}
   /* v23 演唱會邀請面板＋YouTube 背景播放列（小、靠邊，不蓋角色與泡泡） */
   #concertPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #f6c453;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.5)}
   #concertPanel h2{margin:0 0 6px;font-size:17px}
@@ -488,7 +489,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v46 · 💐 花花陪你兩年</div>
+    <div class="verpill">v47 · ✍️ 簽名修好了</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -718,7 +719,7 @@
       maxlength="12" placeholder="密碼" aria-label="密碼">
     <button id="btnUnlock">🔓 開門</button>
     <div class="msg" id="lockMsg"></div>
-    <div class="verpill">v46 · 💐 花花陪你兩年</div>
+    <div class="verpill">v47 · ✍️ 簽名修好了</div>
   </div>
 
   <!-- v33 兩人相簿（解密後才有照片，點圖看大圖） -->
@@ -750,7 +751,7 @@
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
     <button id="btnTitleAlbum" class="secondary">📸 兩人相簿</button>
-    <div class="verpill">v46 · 💐 花花陪你兩年</div>
+    <div class="verpill">v47 · ✍️ 簽名修好了</div>
     <button id="btnTitleHelp" class="secondary" aria-expanded="false">玩法說明▸</button>
     <div id="titleHelp" class="hidden">連線小天地<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>地圖又變大了（2880×1920）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪；走到灰灰的車旁按 🚙 上車，用方向鍵開車繞地圖（咪嚕坐副駕），右下大按鈕停車下車<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山 · 灰灰的車東邊🎁第一次見面小桌 · 左邊🍗基隆小攤 · 右下🏮夜市街口 · 右邊💐4號倉庫；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎁 先換一下禮物就好：灰灰的車東邊第一次見面小桌按 🎁 邀請對方，兩人都同意一起進雨天第一次見面場景——他從 2023 年 12 月就一直喊要交換禮物、她說不要頭痛；約了又延三幕（機場不同航廈換不成、她總評沒空、餅乾快過期逼出期限），每幕兩人都按再約一次；她說先換一下禮物就好，2024-10-07 下著雨第一次見面，她猜卡片（以為是日本風景），兩人同時按住交換——他的餅乾今天還沒過期、茉莉精油、小天狼星卡片，她親手做的蛋糕，拿一下就走但多站了一會兒，結束回原位置<br>🍗 遠離喧囂：左邊基隆小攤按 🍗 邀請對方，兩人都同意一起進開車場景——2025-02-09 喬日子他喊小孩子才做選擇、堅持一起去不要會合，她開車載他、他排暖暖→十分→平溪；沿路 4 站兩人各記得一半（龍鳳腿排隊／恐龍公園與包包裡的礦票／石頭火鍋／五顆星冰與散步），兩半都拼上才前進，結尾她載他回家、約下次去沒有人的地方，結束回原位置<br>🏮 給你看夜市：右下夜市街口按 🏮 邀請對方，兩人都同意一起進夜市街場景——2023-10-31 她傳「給你看夜市」、他猜中中壢喊我也要逛；沿街 4 攤慢慢走（金沙臭豆腐／烤玉米挑不硬的／東山鴨頭今天沒開／鳥蛋），她選攤、他慢慢走陪她看，催太快散步值不加，逛夜市是散步不是吃東西，結束回原位置<br>💐 花花陪你兩年：右邊 4 號倉庫按 💐 邀請對方，兩人都同意一起進畢業展場景——2025-06-07 她顧櫃檯約他下午兩三點，他 11 點就出門喊太早也要去、先去附近等；下午雨超大她叫他躲雨，他說已經出了來不及，淋雨走進倉庫看展等她下班；她顧櫃檯、他看展，兩邊都好才下班；花放桌上陪她兩年、碩士畢業還可以用（放包包會被追問拿出來了沒），結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——右下大按鈕拋竿、咬餌❗再按拉竿，先三隻，小小隻到底算嗎？她說算，三隻都算 ♥<br>☄️ 流星：躺毯子後流星會在頭頂明顯劃過，右下大按鈕喊「有流星！」，兩人都喊到才算一起看到</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
@@ -1211,7 +1212,7 @@ function posterStep(now){
 const BEATS=16,BEAT_GAP=1100,WALL_DELAY=450,HIT_WIN=300;
 const concert={phase:"idle",ticket:0,myHold:false,partnerHold:false,beatsStart:0,
   myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",
-  signStart:0,signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1,
+  signStart:0,signDone:false,signPass:0,signHint:"",signHintUntil:0,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1,
   inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,pendingReturn:null,note:"",doneTimer:null};
 let concertScene=false;
 /* v23 真歌：YouTube 官方嵌入背景播放（音檔不進 public repo）。
@@ -1288,7 +1289,13 @@ function concertHudText(){
     return "🥭🎶 隔著牆一起聽 快樂值 "+concert.happy+" ♥ 連段 "+concert.combo+
       "\n"+(me.who==="ml"?"妳在場內：音符到圈圈就按 🎶":"你在後台：悶悶的鼓點到圈圈再按 🎶")+
       (concert.lastJudge?"\n"+concert.lastJudge:"");
-  if(concert.phase==="sign")return "🚪 樂團要從後台走出來了…\n剪影走到門口時按「要簽名！」";
+  if(concert.phase==="sign"){
+    const dt=performance.now()-concert.signStart;
+    if(concert.signHint&&performance.now()<concert.signHintUntil)return concert.signHint;
+    if(dt<700)return "🚪 樂團要從後台走出來了…\n等剪影走進金色簽名圈，先不要按";
+    if(dt<=2600)return "✍️ 就是現在！剪影在簽名圈裡\n按「要簽名！」";
+    return "🚪 剪影快走過去了…\n喊他一聲，他會再回來一次";
+  }
   if(concert.phase==="done")return concert.lastJudge;
   return "";
 }
@@ -1299,7 +1306,8 @@ function syncConcertUi(){
   $("btnBeat").classList.toggle("hidden",!on);
   if(on)$("concertHud").textContent=concertHudText();
   $("btnBeat").textContent=concert.phase==="ticket"?"買票！🎟️":concert.phase==="sign"?"要簽名！✍️":concert.phase==="done"?"♥":"🧣 揮毛巾按拍";
-  $("btnBeat").classList.toggle("pulse",concert.phase==="sign");
+  const signDt=performance.now()-concert.signStart;
+  $("btnBeat").classList.toggle("pulse",concert.phase==="sign"&&signDt>=700&&signDt<=2600);
   if(concert.phase==="invite")renderConcertPanel();
 }
 function renderConcertPanel(){
@@ -1324,7 +1332,7 @@ function enterConcertScene(){
   concert.returnPartner={x:partner.x,y:partner.y};
   concertScene=true;
   Object.assign(concert,{phase:"ticket",ticket:0,myHold:false,partnerHold:mode==="single",
-    myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1,inviteFrom:"",inviteUntil:0,note:""});
+    myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",signDone:false,signPass:0,signHint:"",signHintUntil:0,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1,inviteFrom:"",inviteUntil:0,note:""});
   me.fish=null;floats=[];
   $("concertPanel").classList.add("hidden");
   charOf("ml").bubble="快起床！要買票了！⏰";charOf("ml").bubbleUntil=performance.now()+2800;
@@ -1421,11 +1429,23 @@ function pressBeat(){
       beep(180,.08,"square",.05);
     }
   }else if(concert.phase==="sign"&&!concert.signDone){
-    concert.signDone=true;
-    const dt=now-concert.signStart; // 剪影 900~2100ms 走到門口
-    const ok=dt>=800&&dt<=2300;
-    finishConcert(ok);
-    send({t:"concert",phase:"sign",ok:ok});
+    const dt=now-concert.signStart;
+    if(dt<700){ // 太早按不算失敗：提醒等剪影進簽名圈，可再按（v47 修用戶回報按了沒簽到）
+      concert.signHint="✋ 太早啦，還沒走進簽名圈\n等按鈕開始跳動再按一次，不會失敗 ♥";
+      concert.signHintUntil=now+1600;
+      charOf("zw").bubble="等一下…快出來了！";charOf("zw").bubbleUntil=now+1400;
+      beep(520,.1,"sine",.07);
+    }else if(dt>2600){ // 太晚也不直接失敗，喊回來再走一次
+      concert.signHint="📣 喊他一聲！\n剪影回頭再走一次，這次圈裡按";
+      concert.signHintUntil=now+1800;
+      concert.signStart=now+500;concert.signPass++;
+      charOf("ml").bubble="回來回來！幫我們簽名！";charOf("ml").bubbleUntil=now+1800;
+      beep(740,.12,"sine",.08);
+    }else{
+      concert.signDone=true;
+      finishConcert(true);
+      send({t:"concert",phase:"sign",ok:true});
+    }
   }
   syncConcertUi();
 }
@@ -1529,14 +1549,23 @@ function concertStep(now,dt){
       }
     }
     if(concert.judged>=BEATS){
-      concert.phase="sign";concert.signStart=now+600;concert.signDone=false;
+      concert.phase="sign";concert.signStart=now+600;concert.signDone=false;concert.signPass=1;concert.signHint="";
       charOf("ml").bubble="看到他們出來，幫我要簽名喔！";charOf("ml").bubbleUntil=now+3000;
     }
     syncConcertUi();return;
   }
   if(concert.phase==="sign"&&!concert.signDone&&now>concert.signStart+3400){
-    concert.signDone=true;finishConcert(false);
+    if(concert.signPass<2){ // 沒按到先給第二次機會，不直接散場失敗
+      concert.signPass=2;concert.signStart=now+500;
+      concert.signHint="📣 他回頭了！第二次機會\n剪影進金色簽名圈時按「要簽名！」";
+      concert.signHintUntil=now+2000;
+      charOf("ml").bubble="他回頭了！快按簽名！";charOf("ml").bubbleUntil=now+2000;
+    }else{
+      concert.signDone=true;finishConcert(false);
+      send({t:"concert",phase:"sign",ok:false});
+    }
   }
+  if(concert.phase==="sign")syncConcertUi();
 }
 function drawTowel(x,y,now,phase,color,big){
   // 揮毛巾：布條繞手腕甩動，尾端跟著波浪擺（她一直買不到的那條，這次揮起來）
@@ -1649,11 +1678,29 @@ function drawConcert(now){
   ctx.fillStyle="rgba(255,209,102,.8)";ctx.fillRect(856,180,4,170);
   ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(906,268,5,0,7);ctx.fill();
   ctx.font="13px sans-serif";ctx.fillStyle="#fff";ctx.fillText("後台門",888,168);
+  if(concert.phase==="sign"||concert.phase==="done"){
+    const inWin=concert.phase==="sign"&&(now-concert.signStart)>=700&&(now-concert.signStart)<=2600;
+    ctx.strokeStyle=inWin?"#ffd166":"rgba(255,209,102,.45)";ctx.lineWidth=inWin?5:3;
+    ctx.beginPath();ctx.ellipse(775,362,58,14,0,0,7);ctx.stroke();
+    ctx.font="bold 14px sans-serif";ctx.fillStyle=inWin?"#ffd166":"#ffe9c9";
+    ctx.fillText(inWin?"✍️ 簽名圈：現在按！":"簽名圈",775,392);
+  }
   if(concert.phase==="sign"){
-    const t=Math.max(0,Math.min(1,(now-concert.signStart)/2200));
-    const x=888-t*150;
+    const t=Math.max(0,Math.min(1,(now-concert.signStart)/3000));
+    const x=888-t*190;
     ctx.fillStyle="#1a1228";ctx.beginPath();ctx.arc(x,300,16,0,7);ctx.fill();ctx.fillRect(x-14,314,28,46);
     ctx.font="18px sans-serif";ctx.fillText("✍️",x-26,318);
+  }
+  if(concert.phase==="done"&&concert.drop){
+    ctx.fillStyle="#fff7e6";ctx.fillRect(700,196,150,190);
+    ctx.strokeStyle="#f6c453";ctx.lineWidth=5;ctx.strokeRect(700,196,150,190);
+    ctx.font="44px sans-serif";ctx.fillText("🥭",775,252);
+    ctx.font="bold 16px sans-serif";ctx.fillStyle="#5a3a08";
+    ctx.fillText(concert.drop==="towel"?"稀有毛巾 🧣":"簽名海報",775,282);
+    ctx.strokeStyle="#2b3a6b";ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(722,322);ctx.bezierCurveTo(745,296,762,344,785,318);
+    ctx.bezierCurveTo(800,302,812,332,830,314);ctx.stroke();
+    ctx.font="15px sans-serif";ctx.fillStyle="#8a5a12";ctx.fillText("✍️ 簽好了 ♥",775,362);
   }
   // 判定圈
   const rings=[{x:330,who:"ml",label:"咪嚕 ♪"},{x:640,who:"zw",label:"哲瑋 🥁"}];
@@ -10372,7 +10419,12 @@ $("btnCampClose").onclick=()=>leaveCamp(true);
     if(concert.phase==="ticket"){concert.myHold=true;send({t:"concert",phase:"hold",holding:true});syncConcertUi();}
     else pressBeat();};
   const up=()=>{if(concert.myHold){concert.myHold=false;send({t:"concert",phase:"hold",holding:false});syncConcertUi();}};
-  b.addEventListener("pointerdown",down);
+  let lastPointer=0;
+  b.addEventListener("pointerdown",e=>{lastPointer=performance.now();down(e);});
+  b.addEventListener("click",e=>{ // pointerdown 被吞時的備援；700ms 內不重複觸發
+    if(performance.now()-lastPointer<700)return;
+    if(concert.phase!=="ticket")pressBeat();
+  });
   ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,up));
   b.addEventListener("contextmenu",e=>e.preventDefault());
 })();
@@ -10603,7 +10655,7 @@ function queuePhotoCard(id,delay){
 }
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v46",KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v47",KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},calAct,acceptCalInvite,declineCalInvite,leaveCal,get calScene(){return calScene},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
