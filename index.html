@@ -218,7 +218,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v19 · 一起做蛋糕</div>
+    <div class="verpill">v20 · 投票露營（研究版）</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -340,11 +340,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷（籌備中） · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營（研究版籌備中）：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v19 · 🎂 一起做蛋糕 · 我也想要做</div>
+    <div class="verpill">v20 · ⛺ 投票露營 · 半數同意算同意</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -590,7 +590,7 @@ function resize(){
 }
 addEventListener("resize",resize);
 
-const trees=[[120,120],[520,90],[1420,100],[1800,150],[140,560],[1780,520],[820,110],[90,980],[1830,980],[620,760],[1320,820],[420,1180],[1620,1180],[960,180]];
+const trees=[[120,120],[520,90],[1420,100],[1800,150],[140,560],[1780,520],[820,110],[90,980],[1830,980],[620,760],[1160,790],[420,1180],[1620,1180],[960,180]];
 const flowers=[];for(let i=0;i<160;i++)flowers.push([40+((i*137)%1840),220+((i*89)%1000),["#ffb3c9","#fff3a6","#c9b3ff"][i%3]]);
 
 /* ============ v5 演唱會「隔著牆一起聽」 ============ */
@@ -3593,6 +3593,69 @@ function drawBake(now){
   ctx.beginPath();ctx.roundRect(x-bw/2,y+78,bw,22,11);ctx.fill();
   ctx.fillStyle="#ffd9e6";ctx.fillText(blabel,x,y+93);
 }
+
+/* v20 研究版「投票露營：半數同意算同意」。依據（查證摘要，原文不進公開 repo）：
+   2024-02-15 她去懶人露營卻忘記帶電腦、作業明天要上傳，別人準備
+   她趕作業，他說你都不陪我去露營害我都沒去露營。
+   2025-03-21 朋友找了四個露營地投票、投出關西，他吃醋為什麼都
+   沒有跟我投票、我也要投票露營、民主，她說你回家搭帳篷。
+   2025-10-10~11 生日露營挑營地：她找一堆連結，他要烤肉跟釣魚、
+   不要太近沒露營感覺、要高一點，他說不要買生日禮物、把挑禮物
+   時間拿來挑露營區；她說露營就是很無聊，他說無聊的露營就是
+   烤肉然後就沒了、要好玩的；投票他說半數同意算同意、我是壽星
+   你不能拒絕我，她說你根本獨裁、我反對。10-16 他面試完說還好
+   跟對方說明天要去露營才放他回來——生日露營真的成行。
+   所以玩法不是泛用搭帳篷：是先投票吵出營地（她找選項、他挑
+   條件、半數同意的民主鬧劇），再一起把「無聊的露營」玩成
+   好玩的（烤肉＋溪邊釣魚＋不要趕作業）。設計詳見 ROADMAP.md，
+   v21 實作；本版先立帳篷與投票板預告。 */
+const CAMP={x:1320,y:920};
+function nearCamp(c){return Math.hypot(c.x-CAMP.x,c.y-(CAMP.y+40))<118;}
+let wasNearCamp=false;
+function campStep(now){
+  const near=nearCamp(me);
+  if(near&&!wasNearCamp&&concert.phase==="idle"&&!meteor.on){
+    me.bubble=me.who==="ml"?"你回家搭帳篷 😂":"為什麼都沒有跟我投票去露營！！！！😡";
+    me.bubbleUntil=now+3600;
+    addFloat("⛺ 投票露營籌備中：民主！半數同意算同意（v21 一起搭帳篷）",CAMP.x,CAMP.y-152,4400);
+    if(mode==="single"){partner.bubble="你根本獨裁 😂 我反對ㄟ";partner.bubbleUntil=now+3600;}
+  }
+  wasNearCamp=near;
+}
+function drawCamp(now){
+  const x=CAMP.x,y=CAMP.y;
+  if(x<cam.x-260||x>cam.x+VIEW.w+260||y<cam.y-220||y>cam.y+VIEW.h+220)return;
+  // 營火（跳動火光）
+  ctx.font="30px sans-serif";ctx.textAlign="center";
+  ctx.fillText("🔥",x+92,y+44+Math.sin(now/180)*2);
+  ctx.fillStyle="#5a4230";ctx.fillRect(x+66,y+48,52,7);
+  // 帳篷
+  ctx.fillStyle="#e88a4a";
+  ctx.beginPath();ctx.moveTo(x-88,y+52);ctx.lineTo(x,y-62);ctx.lineTo(x+88,y+52);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#d1702f";
+  ctx.beginPath();ctx.moveTo(x,y-62);ctx.lineTo(x+88,y+52);ctx.lineTo(x,y+52);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#7a3f16";
+  ctx.beginPath();ctx.moveTo(x-30,y+52);ctx.lineTo(x,y-18);ctx.lineTo(x+30,y+52);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(x,y-66,5,0,7);ctx.fill();
+  ctx.strokeStyle="#8a5a3a";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(x,y-62);ctx.lineTo(x,y-78);ctx.stroke();
+  ctx.font="17px sans-serif";ctx.fillText("🗳️",x+22,y-72+Math.sin(now/300)*3);
+  // 投票板
+  ctx.fillStyle="#5a4230";ctx.fillRect(x-118,y-30,7,66);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(x-158,y-76,86,52);
+  ctx.strokeStyle="#b06a1b";ctx.lineWidth=3;ctx.strokeRect(x-158,y-76,86,52);
+  ctx.font="bold 12px sans-serif";ctx.fillStyle="#7a4a12";
+  ctx.fillText("投票露營",x-115,y-56);
+  ctx.font="11px sans-serif";ctx.fillStyle="#5a4a3a";
+  ctx.fillText("⛺ 關西 ✓",x-115,y-40);
+  ctx.fillText("半數同意！",x-115,y-27);
+  const label="⛺ 投票露營 · 籌備中（v21 一起搭帳篷）";
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const w=ctx.measureText(label).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(x-w/2,y+66,w,22,11);ctx.fill();
+  ctx.fillStyle="#ffe3c2";ctx.fillText(label,x,y+81);
+}
 function drawMinimap(W,H){
   if(!mode||concert.phase!=="idle")return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
@@ -3601,7 +3664,7 @@ function drawMinimap(W,H){
   ctx.fillStyle="#2e6b4f";ctx.fillRect(x,y,mw,mh);
   ctx.fillStyle="#3a6ea8";ctx.beginPath();
   ctx.ellipse(x+LAKE.x/WORLD.w*mw,y+LAKE.y/WORLD.h*mh,LAKE.rx/WORLD.w*mw,LAKE.ry/WORLD.h*mh,0,0,7);ctx.fill();
-  const spots=[[POSTER,"🥭"],[MOUNT,"⛰️"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"],[BAKE,"🎂"],[TRAIN,"🚂"]];
+  const spots=[[POSTER,"🥭"],[MOUNT,"⛰️"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"],[BAKE,"🎂"],[CAMP,"⛺"],[TRAIN,"🚂"]];
   ctx.font=Math.max(10,mw*0.075)+"px sans-serif";ctx.textAlign="center";
   spots.forEach(sp=>ctx.fillText(sp[1],x+sp[0].x/WORLD.w*mw,y+sp[0].y/WORLD.h*mh+4));
   ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.2;
@@ -3658,11 +3721,12 @@ function drawScene(now){
   ctx.fillRect(1240,1045,320,28); // v16 往嘉義火車站
   ctx.fillRect(610,343,30,130); // v18 往金面山登山口
   ctx.fillRect(585,645,30,300); // v19 往做蛋糕桌
+  ctx.fillRect(1305,645,30,275); // v20 往投票露營帳篷
   ctx.fillStyle="#9a8a6a";ctx.beginPath();ctx.ellipse(960,645,150,64,0,0,7);ctx.fill(); // 中央廣場
   // 區域路牌
   const signs=[[POSTER.x,POSTER.y-118,"🥭 演唱會區"],[CAR.x,CAR.y-104,"🚗 灰灰的車"],[WALL.x,WALL.y-118,"🖼️ 收集牆"],
     [CAL.x,CAL.y-96,"📅 日曆架"],[960,560,"📓 中央長椅"],[BLANKET.x,BLANKET.y-96,"☄️ 流星毯子"],
-    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[BAKE.x,BAKE.y-104,"🎂 做蛋糕桌"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"],[MOUNT.x,MOUNT.y-132,"⛰️ 金面山"]];
+    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[BAKE.x,BAKE.y-104,"🎂 做蛋糕桌"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"],[MOUNT.x,MOUNT.y-132,"⛰️ 金面山"],[CAMP.x,CAMP.y-118,"⛺ 投票露營"]];
   ctx.font="bold 15px sans-serif";ctx.textAlign="center";
   signs.forEach(sg=>{if(sg[0]<vx-120||sg[0]>vx2+120||sg[1]<vy-60||sg[1]>vy2+60)return;
     const w=ctx.measureText(sg[2]).width+22;
@@ -3707,6 +3771,7 @@ function drawScene(now){
   drawTrain(now);
   drawMount(now);
   drawBake(now);
+  drawCamp(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -3930,6 +3995,7 @@ function loop(now){
     trainStep(now);
     mountStep(now);
     bakeStep(now);
+    campStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -4466,7 +4532,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v19",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v20",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -4485,7 +4551,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,BAKE_STEPS,openBake,closeBake,prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,BAKE_STEPS,openBake,closeBake,prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
 updateFishHud();
 resize();
 </script>
