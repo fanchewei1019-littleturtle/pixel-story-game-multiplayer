@@ -319,6 +319,41 @@
   #summitPick{display:block;background:#2a7a5b;color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:13px 10px;cursor:pointer;box-shadow:0 4px 0 #1a4d39;margin-bottom:10px}
   .summitNote{font-size:12px;opacity:.75;margin:0 0 10px;line-height:1.55}
   #btnSummitDone{width:100%}
+
+  /* v32 緊急修正（用戶 2026-12-20 16:50 手機進不去＋16:59 面板捲軸）：
+     標題說明收起、入口按鈕固定可見、.screen 可捲不裁切、面板隱藏捲軸再縮小 */
+  .screen{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;gap:12px;
+    padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom))}
+  .screen>*{flex:0 0 auto}
+  .screen::-webkit-scrollbar,.scenePanel::-webkit-scrollbar,#titleHelp::-webkit-scrollbar,
+  #wardrobe::-webkit-scrollbar,#wallPanel::-webkit-scrollbar,#calPanel::-webkit-scrollbar,
+  #diaryPanel::-webkit-scrollbar,#summitPhoto::-webkit-scrollbar{display:none;width:0;height:0}
+  #scrTitle h1{font-size:34px;margin-top:2dvh}
+  .titleSub{opacity:.9;font-size:15px;line-height:1.6;margin:0;max-width:340px}
+  #btnTitleHelp{min-width:0;padding:10px 22px;font-size:14px}
+  #titleHelp{width:min(540px,94vw);max-height:36dvh;overflow-y:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;text-align:left;font-size:13px;line-height:1.7;
+    background:rgba(20,28,51,.72);border:1px solid rgba(255,255,255,.22);
+    border-radius:16px;padding:12px 14px;color:#e6ecff}
+  .scenePanel{max-height:27dvh!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .scenePanel{padding:8px 10px!important}
+  .scenePanel.folded{max-height:none!important}
+  .scenePanel button{padding-top:6px;padding-bottom:6px;font-size:13.5px;line-height:1.3}
+  .scenePanel p{font-size:12.5px;line-height:1.4}
+  .scenePanel h2{min-height:32px!important;font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scenePanel .panelTool{height:32px;top:7px}
+  /* 進度條屬說明資訊，預設收起讓操作按鈕一屏放完不用捲 */
+  .scenePanel:not(.showInfo) #happyBar,.scenePanel:not(.showInfo) #stomachBar,
+  .scenePanel:not(.showInfo) #bakeBar,.scenePanel:not(.showInfo) #postBar,
+  .scenePanel:not(.showInfo) #cleanBar,.scenePanel:not(.showInfo) #cakeBar{display:none!important}
+  #wardrobe,#wallPanel,#calPanel,#diaryPanel,#summitPhoto{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  /* 面板操作按鈕並排，一屏放完不用捲（說明/進度板仍整行） */
+  .scenePanel>div{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+  .scenePanel>div>*{flex:1 1 44%;min-width:0;margin-bottom:0!important}
+  .scenePanel>div>p,.scenePanel>div>div{flex:1 1 100%}
+  @media (max-width:400px){#hud{gap:5px;left:6px;right:6px}#hud .pill{font-size:11px;padding:5px 8px;white-space:nowrap}
+    #btnLeave{font-size:12px;padding:5px 10px;white-space:nowrap;flex:0 0 auto}}
 </style>
 </head>
 <body>
@@ -328,7 +363,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v31 · ⛰️ 金面山拍照框</div>
+    <div class="verpill">v32 · 📱 手機入口修正</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -508,11 +543,13 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——先三隻，小小隻到底算嗎？她說算，三隻都算 ♥</p>
+    <p class="titleSub">連線小天地 ♥<br>走到活動點旁，按右下 ☰ 展開選單，兩人一起玩</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v31 · ⛰️ 金面山拍照框 · 面板可收合</div>
+    <div class="verpill">v32 · 📱 手機入口修正 · 面板無捲軸</div>
+    <button id="btnTitleHelp" class="secondary" aria-expanded="false">玩法說明▸</button>
+    <div id="titleHelp" class="hidden">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——先三隻，小小隻到底算嗎？她說算，三隻都算 ♥</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -545,12 +582,25 @@
 const $=id=>document.getElementById(id);
 const canvas=$("game"),ctx=canvas.getContext("2d");
 const WORLD={w:1920,h:1280};   // v14 大世界：活動點分區散開，鏡頭跟隨
-const VIEW={w:960,h:640};     // 一個畫面看到的範圍（演唱會場景也用這個尺寸）
+const VIEW={w:960,h:640};     // 專屬場景尺寸（演唱會/活動場景固定 960x640）
+/* v32 直式手機大世界依長寬比調整可視範圍填滿畫面，減少上下黑邊；
+   橫式維持 960x640，專屬場景仍用 VIEW 不受影響 */
+let worldView={w:960,h:640};
+function fitWorldView(){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return worldView;
+  const a=r.width/r.height;
+  if(a>=1.5)worldView={w:960,h:640};
+  else if(a>=1)worldView={w:Math.round(640*a),h:640};
+  else{const h=Math.min(1120,Math.max(760,Math.round(500/a)));
+    worldView={w:Math.round(h*a),h};}
+  clampCam();return worldView;
+}
 const LAKE={x:1080,y:1090,rx:300,ry:86};
 const cam={x:WORLD.w/2-VIEW.w/2,y:WORLD.h/2-VIEW.h/2};
-function clampCam(){cam.x=Math.max(0,Math.min(WORLD.w-VIEW.w,cam.x));cam.y=Math.max(0,Math.min(WORLD.h-VIEW.h,cam.y));}
-function snapCam(){cam.x=me.x-VIEW.w/2;cam.y=me.y-VIEW.h/2;clampCam();}
-function stepCam(){cam.x+=(me.x-VIEW.w/2-cam.x)*0.12;cam.y+=(me.y-VIEW.h/2-cam.y)*0.12;clampCam();}
+function clampCam(){cam.x=Math.max(0,Math.min(WORLD.w-worldView.w,cam.x));cam.y=Math.max(0,Math.min(WORLD.h-worldView.h,cam.y));}
+function snapCam(){cam.x=me.x-worldView.w/2;cam.y=me.y-worldView.h/2;clampCam();}
+function stepCam(){cam.x+=(me.x-worldView.w/2-cam.x)*0.12;cam.y+=(me.y-worldView.h/2-cam.y)*0.12;clampCam();}
 /* v14 活動雙人演出：開活動時兩人站到活動點兩側面對面（單人 NPC 陪演；
    雙人只站好自己、不拉動對方，對方在附近時轉向面對），並跳一下＋表情 */
 function stagePair(x,y,emoji){
@@ -910,8 +960,10 @@ function setMsg(el,text,isErr){el.textContent=text;el.classList.toggle("err",!!i
 function resize(){
   const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.max(1,r.width*dpr);canvas.height=Math.max(1,r.height*dpr);
+  fitWorldView();
 }
 addEventListener("resize",resize);
+addEventListener("orientationchange",()=>setTimeout(resize,60));
 
 const trees=[[120,120],[520,90],[1420,100],[1800,150],[140,560],[1780,520],[820,110],[90,980],[1830,980],[620,760],[1160,790],[420,1180],[1620,1180],[960,180]];
 const flowers=[];for(let i=0;i<160;i++)flowers.push([40+((i*137)%1840),220+((i*89)%1000),["#ffb3c9","#fff3a6","#c9b3ff"][i%3]]);
@@ -6183,19 +6235,21 @@ function drawMinimap(W,H){
   ctx.font=Math.max(10,mw*0.075)+"px sans-serif";ctx.textAlign="center";
   spots.forEach(sp=>ctx.fillText(sp[1],x+sp[0].x/WORLD.w*mw,y+sp[0].y/WORLD.h*mh+4));
   ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.2;
-  ctx.strokeRect(x+cam.x/WORLD.w*mw,y+cam.y/WORLD.h*mh,VIEW.w/WORLD.w*mw,VIEW.h/WORLD.h*mh);
+  ctx.strokeRect(x+cam.x/WORLD.w*mw,y+cam.y/WORLD.h*mh,worldView.w/WORLD.w*mw,worldView.h/WORLD.h*mh);
   const dot=(c,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+c.x/WORLD.w*mw,y+c.y/WORLD.h*mh,4.5,0,7);ctx.fill();
     ctx.strokeStyle="#fff";ctx.lineWidth=1.4;ctx.stroke();};
   dot(partner,"#ff8fb3");dot(me,"#ffd166");
 }
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
-  const scale=Math.min(W/VIEW.w,H/VIEW.h);
-  const ox=(W-VIEW.w*scale)/2,oy=(H-VIEW.h*scale)/2;
-  ctx.fillStyle="#16203c";ctx.fillRect(0,0,W,H);
+  const inScene=campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||concertScene;
+  const scale=inScene?Math.min(W/VIEW.w,H/VIEW.h):Math.max(W/worldView.w,H/worldView.h);
+  const ox=inScene?(W-VIEW.w*scale)/2:(W-worldView.w*scale)/2;
+  /* 直式場景置中在面板上方區域，不留一大片黑空 */
+  const oy=inScene?(H>W?Math.max(48,(H*0.70-VIEW.h*scale)/2):(H-VIEW.h*scale)/2):(H-worldView.h*scale)/2;
+  const bgG=ctx.createLinearGradient(0,0,0,H);bgG.addColorStop(0,"#1b2440");bgG.addColorStop(.55,"#22355c");bgG.addColorStop(1,"#1d3a2e");ctx.fillStyle=bgG;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
   if(campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene){
-    ctx.translate(0,Math.min(0,Math.max(48,H*0.07)-oy)); // 直式手機場景上移，角色泡泡在面板上方
     if(carScene)drawCarScene(now);else if(fishScene)drawFishScene(now);else if(tripScene)drawTripScene(now);else if(hikeScene)drawHikeScene(now);else if(storyScene)drawStoryScene(now);else if(postScene)drawPostScene(now);else if(bakeScene)drawBakeScene(now);else drawCampScene(now);
     floats=floats.filter(f=>now<f.until);
     floats.forEach(f=>{
@@ -6234,18 +6288,18 @@ function drawScene(now){
   // v14 大世界：鏡頭跟隨（只畫鏡頭附近，手機順暢）
   stepCam();
   ctx.translate(-cam.x,-cam.y);
-  const vx=cam.x,vy=cam.y,vx2=cam.x+VIEW.w,vy2=cam.y+VIEW.h;
+  const vx=cam.x,vy=cam.y,vx2=cam.x+worldView.w,vy2=cam.y+worldView.h;
   // 夜空帶 + 草地
   const sky=ctx.createLinearGradient(0,0,0,180);sky.addColorStop(0,"#1b2440");sky.addColorStop(1,"#35508a");
-  ctx.fillStyle=sky;ctx.fillRect(vx,0,VIEW.w,180);
+  ctx.fillStyle=sky;ctx.fillRect(vx,0,worldView.w,180);
   ctx.fillStyle="#fff6c9";ctx.beginPath();ctx.arc(1760,60,26,0,7);ctx.fill();
   ctx.fillStyle="#1b2440";ctx.beginPath();ctx.arc(1748,52,22,0,7);ctx.fill();
   ctx.fillStyle="#ffffff";
   for(let i=0;i<110;i++){const sx=(i*167)%WORLD.w,sy=(i*53)%150;if(sx<vx-10||sx>vx2+10)continue;ctx.globalAlpha=.4+.6*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,3,3);}
   ctx.globalAlpha=1;
   drawMeteor(now);
-  ctx.fillStyle="#2e6b4f";ctx.fillRect(vx,180,VIEW.w,WORLD.h-180);
-  ctx.fillStyle="#357a59";ctx.fillRect(vx,180,VIEW.w,14);
+  ctx.fillStyle="#2e6b4f";ctx.fillRect(vx,180,worldView.w,WORLD.h-180);
+  ctx.fillStyle="#357a59";ctx.fillRect(vx,180,worldView.w,14);
   // 散步小徑：中央廣場十字路連到各區
   ctx.fillStyle="#8a7a5a";
   ctx.fillRect(120,628,WORLD.w-240,34);          // 東西向：日曆—長椅—流星毯
@@ -7249,8 +7303,20 @@ $("summitFile").addEventListener("change",e=>{
   $("summitStatus").textContent="🖼️ 本機預覽中：這張只在這台裝置顯示，沒有上傳、也沒有同步給對方。";
 });
 
+/* v32 標題玩法說明預設收起，入口按鈕先看得到、按得到（手機優先） */
+let titleHelpOpen=false;
+function toggleTitleHelp(force){
+  titleHelpOpen=typeof force==="boolean"?force:!titleHelpOpen;
+  $("titleHelp").classList.toggle("hidden",!titleHelpOpen);
+  const b=$("btnTitleHelp");
+  b.textContent=titleHelpOpen?"玩法說明▾":"玩法說明▸";
+  b.setAttribute("aria-expanded",titleHelpOpen?"true":"false");
+  return titleHelpOpen;
+}
+$("btnTitleHelp").onclick=()=>toggleTitleHelp();
+
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v31",POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v32",POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -7269,7 +7335,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,acceptCarInvite,declineCarInvite,leaveCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},get carScene(){return carScene},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,tripAct,acceptTripInvite,declineTripInvite,leaveTrip,get tripScene(){return tripScene},boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,hikeAct,acceptHikeInvite,declineHikeInvite,leaveHike,get hikeScene(){return hikeScene},eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,bakeAct,BAKE_STEPS,openBake,closeBake,acceptBakeInvite,declineBakeInvite,leaveBake,get bakeScene(){return bakeScene},prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,STORY,nearStory,story,STORY_ATTACKS,STORY_CARDS,storyAct,openStory,closeStory,acceptStoryInvite,declineStoryInvite,leaveStory,get storyScene(){return storyScene},pickStoryCard,catchStory,nextStory,storyCount,storyTotal,resetStory,get storyOpen(){return storyOpen},partnerStoryCount:()=>partnerStoryCount,storyTurn,storyCatcher,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair,SCENE_PANELS,togglePanelFold,togglePanelInfo,openSummitPhoto,closeSummitPhoto,get summitPhotoOpen(){return summitPhotoOpen}};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,tripAct,acceptTripInvite,declineTripInvite,leaveTrip,get tripScene(){return tripScene},boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,hikeAct,acceptHikeInvite,declineHikeInvite,leaveHike,get hikeScene(){return hikeScene},eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,bakeAct,BAKE_STEPS,openBake,closeBake,acceptBakeInvite,declineBakeInvite,leaveBake,get bakeScene(){return bakeScene},prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,STORY,nearStory,story,STORY_ATTACKS,STORY_CARDS,storyAct,openStory,closeStory,acceptStoryInvite,declineStoryInvite,leaveStory,get storyScene(){return storyScene},pickStoryCard,catchStory,nextStory,storyCount,storyTotal,resetStory,get storyOpen(){return storyOpen},partnerStoryCount:()=>partnerStoryCount,storyTurn,storyCatcher,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair,SCENE_PANELS,togglePanelFold,togglePanelInfo,openSummitPhoto,closeSummitPhoto,get summitPhotoOpen(){return summitPhotoOpen},toggleTitleHelp,get titleHelpOpen(){return titleHelpOpen},fitWorldView,get worldView(){return worldView}};
 updateFishHud();
 resize();
 </script>
