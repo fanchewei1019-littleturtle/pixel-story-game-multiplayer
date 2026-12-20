@@ -195,6 +195,20 @@
   .hikeBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
   .hikeWide{width:100%;margin-bottom:10px}
   #hikeNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v19 一起做蛋糕 */
+  #btnBake{background:#c94f6d;box-shadow:0 4px 0 #8a2f47;font-size:24px}
+  #bakePanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #ff8fb3;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #bakePanel h2{margin:0 34px 8px 0;font-size:19px}
+  #btnBakeClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .bakeBoard{background:linear-gradient(180deg,#fff3d6,#ffe3ec);color:#5a2f3a;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.65;font-size:14px}
+  .bakeBoard .stop{display:inline-block;margin:2px 3px;padding:2px 8px;border-radius:999px;background:#f3d9c8;font-size:12.5px}
+  .bakeBoard .stop.done{background:#ff8fb3;color:#4a1024;font-weight:700}
+  .bakeBoard .stop.now{background:#ffd166;color:#5a3a08;font-weight:800;outline:2px solid #c94f6d}
+  #bakeStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  #bakeBar{height:16px;background:#2b3a6b;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden;margin-bottom:10px}
+  #bakeFill{height:100%;background:linear-gradient(90deg,#ff8fb3,#ffd166);width:0%}
+  .bakeWide{width:100%;margin-bottom:10px}
+  #bakeNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -204,7 +218,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v18 · 金面山你也要爬</div>
+    <div class="verpill">v19 · 一起做蛋糕</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -214,6 +228,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnBake" aria-label="一起做蛋糕">🎂</button>
       <button class="abtn" id="btnHike" aria-label="金面山">⛰️</button>
       <button class="abtn" id="btnTrip" aria-label="嘉義懷舊行程">🚂</button>
       <button class="abtn" id="btnCar" aria-label="坐副駕">🚗</button>
@@ -315,14 +330,21 @@
     <div id="hikeBody"></div>
   </div>
 
+  <!-- 一起做蛋糕（v19） -->
+  <div id="bakePanel" class="hidden" role="dialog" aria-label="一起做蛋糕">
+    <h2>🎂 一起做蛋糕 · 我也想要做</h2>
+    <button id="btnBakeClose" aria-label="關閉做蛋糕">✖</button>
+    <div id="bakeBody"></div>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v18 · ⛰️ 金面山 · 你也要爬、淺度旅遊</div>
+    <div class="verpill">v19 · 🎂 一起做蛋糕 · 我也想要做</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -975,14 +997,17 @@ function renderWall(){
       "她堅持兩天夠、他拗三天。去右下火車站按 🚂，嘉義通帶路、她決定節奏，走完兩天就蓋章收進來。")+
     item("⛰️","金面山淺度旅遊",hikeTotal(),
       "爬上剪刀石了！泰雅軒的快樂還在，腳也冰敷好了——淺度旅遊結束 ♥",
-      "她本來只想帶他到登山口，他說你也要爬。去左上內側登山口按 ⛰️，先吃泰雅軒，再一步一步等對方爬上去。");
+      "她本來只想帶他到登山口，他說你也要爬。去左上內側登山口按 ⛰️，先吃泰雅軒，再一步一步等對方爬上去。")+
+    item("🎂","一起做的蛋糕",bakeTotal(),
+      "像買的一樣好看，但這顆是兩人一起做的——她抹面、他扶碗，收拾也一起收 ♥",
+      "她去跟朋友做蛋糕，他吃醋說我也想要做。去左下內側做蛋糕桌按 🎂，這次不只吃，要一起做。");
   $("wallNote").textContent=(mode==="host"||mode==="guest")
     ?"雙人連線：牆上顯示兩人收集的較多者（你這邊海報 ×"+m.poster+"、毛巾 ×"+m.towel+"；對方海報 ×"+partnerCollection.poster+"、毛巾 ×"+partnerCollection.towel+"）♥"
     :"收集存在這台裝置；雙人連線時會跟對方同步牆上的數量 ♥";
 }
 function openWall(){
   if(concert.phase!=="idle")return;
-  closePostcard();closeCar();closeTrip();closeHike();
+  closePostcard();closeCar();closeTrip();closeHike();closeBake();
   stagePair(WALL.x,WALL.y+10,"🖼️");
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
@@ -1099,7 +1124,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();
   stagePair(CAL.x,CAL.y+20,"📅");
   calOpen=true;
   $("calPanel").classList.remove("hidden");
@@ -1624,7 +1649,7 @@ function openDiary(){
     addFloat("📓 日記本在中央長椅旁（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();
   stagePair(DIARY.x,DIARY.y,"📓");
   diaryOpen=true;diary.npcNextAt=performance.now()+700;
   $("diaryPanel").classList.remove("hidden");
@@ -2340,7 +2365,7 @@ function openCar(){
     addFloat("🚗 灰灰的車在上方（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();
   stagePair(CAR.x,CAR.y+30,"🚗");
   carOpen=true;car.npcNextAt=performance.now()+2600;
   $("carPanel").classList.remove("hidden");
@@ -2661,7 +2686,7 @@ function openTrip(){
     addFloat("🚂 嘉義火車站在右下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();
   stagePair(TRAIN.x,TRAIN.y+6,"🚂");
   tripOpen=true;tripNpcSoon();
   $("tripPanel").classList.remove("hidden");
@@ -2973,7 +2998,7 @@ function openHike(){
     addFloat("⛰️ 金面山登山口在左上內側（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();
   stagePair(MOUNT.x,MOUNT.y+10,"⛰️");
   hikeOpen=true;hikeNpcSoon();
   $("hikePanel").classList.remove("hidden");
@@ -3228,6 +3253,346 @@ function drawMount(now){
   ctx.beginPath();ctx.roundRect(x-hw/2,y+78,hw,22,11);ctx.fill();
   ctx.fillStyle="#d8f5e6";ctx.fillText(hlabel,x,y+93);
 }
+/* v19 一起做蛋糕「我也想要做蛋糕」。依據（查證摘要，原文不進公開 repo）：
+   2024-10-07 第一次見面，她親手做生日蛋糕給哲瑋（生日 10/19 前後），
+   他不敢相信是她做的、說太像賣的，她說盒子是之前留下沒用過的、
+   底是她蛋糕盤剪的；隔天他說第一次吃到生日手作蛋糕、開心到飛起來。
+   2024-10-22 她說自己做蛋糕會用一堆碗跟刮刀、東西一堆，做完自己
+   洗起來收好，別人只要吃、洗吃的盤子就好；他笑說我只要吃就好，
+   她說自己的殘局自己解決、跟玩玩具一樣玩好要收。
+   2024-11-15 他說她做的蛋糕好吃，她說覺得還好、太常吃，他生氣
+   說你做的欸怎麼可以覺得還好。
+   2025-07-09 她說明天要去找朋友做蛋糕，他洗完澡回來吃醋說我也
+   想要做蛋糕。所以玩法不是泛用做蛋糕小遊戲：他不要只吃、要一起
+   做——她備一堆碗跟刮刀、他扶碗、她攪拌抹面（像買的一樣）、他
+   偷吃判定好吃她說還好、裝進留下來沒用過的盒子、最後自己的殘局
+   自己收（她洗碗刮刀、他洗吃的盤子），收完才算完成。 */
+const BAKE={x:600,y:940};
+function nearBake(c){return Math.hypot(c.x-BAKE.x,c.y-(BAKE.y+40))<116;}
+let wasNearBake=false,bakeOpen=false,partnerBakeCount=0;
+const BAKE_STEPS=[
+ {icon:"🥣",name:"一堆碗跟刮刀"},
+ {icon:"🙌",name:"他扶碗、她攪拌"},
+ {icon:"🍰",name:"偷吃判定"},
+ {icon:"🔪",name:"刮刀抹面"},
+ {icon:"📦",name:"裝進留下的盒子"},
+ {icon:"🧽",name:"自己的殘局自己收"}
+];
+const bake={phase:"prep",stir:0,frosted:false,turned:false,doubted:false,
+  cleaned:{zw:false,ml:false},note:"",npcNextAt:0,doneAt:0};
+function bakeCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-bake-cake-count"),10)||0));}catch(e){return 0;}}
+function bakeTotal(){return Math.max(bakeCount(),partnerBakeCount);}
+function sendBakeCounts(){send({t:"bake",phase:"counts",count:bakeCount()});}
+function resetBake(){
+  closeBake();
+  Object.assign(bake,{phase:"prep",stir:0,frosted:false,turned:false,doubted:false,
+    cleaned:{zw:false,ml:false},note:"",npcNextAt:0,doneAt:0});
+  partnerBakeCount=0;
+}
+function bakeNpcSoon(){bake.npcNextAt=performance.now()+1500;}
+function bakeStep(now){
+  const near=nearBake(me);
+  if(near&&!wasNearBake&&concert.phase==="idle"&&!meteor.on&&!bakeOpen){
+    me.bubble=me.who==="ml"?"我做蛋糕會用一堆碗喔 🥣":"我也想要做蛋糕！！！🎂";
+    me.bubbleUntil=now+3400;
+    addFloat("🎂 按 🎂 一起做蛋糕：這次不只吃，要一起做（已做 "+bakeTotal()+" 顆）",BAKE.x,BAKE.y-140,4200);
+    if(mode==="single"){partner.bubble="你不要只吃喔，要扶碗 ♥";partner.bubbleUntil=now+3400;}
+  }
+  wasNearBake=near;
+  // 單人：咪嚕 NPC 做她那半（備料、攪拌、抹面、裝盒、洗碗刮刀）
+  if(mode==="single"&&bakeOpen&&now>=bake.npcNextAt){
+    if(bake.phase==="prep"){bake.npcNextAt=now+999999;prepBake(false);}
+    else if(bake.phase==="stir"&&bake.stir<3){bake.npcNextAt=now+1100;stirBake(false);}
+    else if(bake.phase==="frost"&&!bake.frosted){bake.npcNextAt=now+999999;frostBake(false);}
+    else if(bake.phase==="box"){bake.npcNextAt=now+999999;boxBake(false);}
+    else if(bake.phase==="clean"&&!bake.cleaned.ml){bake.npcNextAt=now+999999;cleanBake("ml",false);}
+  }
+}
+function openBake(){
+  if(!mode||concert.phase!=="idle")return false;
+  if(!nearBake(me)){
+    me.bubble="做蛋糕桌在左下內側，走過去再做 🎂";me.bubbleUntil=performance.now()+2800;
+    addFloat("🎂 做蛋糕桌在左下內側（看右上小地圖）",me.x,me.y-128,2800);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();
+  stagePair(BAKE.x,BAKE.y+10,"🎂");
+  bakeOpen=true;bakeNpcSoon();
+  $("bakePanel").classList.remove("hidden");
+  renderBake();
+  return true;
+}
+function closeBake(){
+  bakeOpen=false;
+  const p=$("bakePanel");if(p)p.classList.add("hidden");
+}
+function bakeBubbles(zwText,mlText,zwEmoji,mlEmoji){
+  const now=performance.now();
+  if(zwText){charOf("zw").bubble=zwText;charOf("zw").bubbleUntil=now+3400;}
+  if(mlText){charOf("ml").bubble=mlText;charOf("ml").bubbleUntil=now+3600;}
+  if(zwEmoji)charOf("zw").act={emoji:zwEmoji,until:now+1700};
+  if(mlEmoji)charOf("ml").act={emoji:mlEmoji,until:now+1700};
+}
+function prepBake(mine){
+  if(bake.phase!=="prep")return false;
+  if(mine&&me.who!=="ml")return false;
+  bake.phase="hold";bake.note="";
+  bakeBubbles("一堆碗欸！！！🥣","我做蛋糕就是這樣，碗跟刮刀一堆 😂","♥","🥣");
+  addFloat("🥣 備料好了：一堆碗跟刮刀——他扶碗，她攪拌",BAKE.x,BAKE.y-140,4000);
+  if(mine)send({t:"bake",phase:"prep"});
+  if(bakeOpen)renderBake();
+  return true;
+}
+function eatOnlyBake(mine){
+  if(bake.phase==="done")return false;
+  if(mine&&me.who!=="zw")return false;
+  bakeBubbles("我只要吃就好（好～）","不行！你自己說也想要做的 🎂","🍰","🥣");
+  bake.note="只吃被否決 😂 她跟朋友做你吃醋，這次說好一起做的。";
+  if(mine)send({t:"bake",phase:"eatOnly"});
+  if(bakeOpen)renderBake();
+  return false;
+}
+function holdBake(mine){
+  if(bake.phase!=="hold")return false;
+  if(mine&&me.who!=="zw")return false;
+  bake.phase="stir";bake.stir=0;bake.note="";bakeNpcSoon();
+  bakeBubbles("我扶好了！你攪拌 🙌","扶好喔，不要晃 😂","🙌","🥄");
+  if(mine)send({t:"bake",phase:"hold"});
+  if(bakeOpen)renderBake();
+  return true;
+}
+function stirBake(mine){
+  if(bake.phase!=="stir"||bake.stir>=3)return false;
+  if(mine&&me.who!=="ml")return false;
+  bake.stir++;
+  bakeBubbles(bake.stir>=3?"攪好了！！！":"我扶著我扶著 🙌",
+    bake.stir>=3?"好，麵糊好了 🥣":"攪拌攪拌…（"+bake.stir+"／3）","🙌","🥄");
+  if(bake.stir>=3){bake.phase="taste";bake.note="";}
+  if(mine)send({t:"bake",phase:"stir",stir:bake.stir});
+  if(bakeOpen)renderBake();
+  return true;
+}
+function tasteBake(mine){
+  if(bake.phase!=="taste")return false;
+  if(mine&&me.who!=="zw")return false;
+  bake.phase="frost";bake.frosted=false;bake.turned=false;bake.note="";bakeNpcSoon();
+  bakeBubbles("好吃欸！！！你做的欸，怎麼可以覺得還好 😡","我覺得還好啦，太常吃了 😂","🍰","♥");
+  addFloat("🍰 他判定：好吃！她說還好——太常吃了",BAKE.x,BAKE.y-140,4000);
+  if(mine)send({t:"bake",phase:"taste"});
+  if(bakeOpen)renderBake();
+  return true;
+}
+function frostBake(mine){
+  if(bake.phase!=="frost"||bake.frosted)return false;
+  if(mine&&me.who!=="ml")return false;
+  bake.frosted=true;
+  bakeBubbles("抹得好平！！！像買的一樣","刮刀抹面，專業的 🔪","♥","🔪");
+  if(mine)send({t:"bake",phase:"frost"});
+  maybeBoxBake();
+  if(bakeOpen)renderBake();
+  return true;
+}
+function turnBake(mine){
+  if(bake.phase!=="frost"||bake.turned)return false;
+  if(mine&&me.who!=="zw")return false;
+  bake.turned=true;
+  bakeBubbles("我轉蛋糕盤，你抹 🙌","轉慢一點喔 😂","🎂","♥");
+  if(mine)send({t:"bake",phase:"turn"});
+  maybeBoxBake();
+  if(bakeOpen)renderBake();
+  return true;
+}
+function maybeBoxBake(){
+  if(bake.phase==="frost"&&bake.frosted&&bake.turned){
+    bake.phase="box";bake.doubted=false;bake.note="";bakeNpcSoon();
+    addFloat("🎂 抹好了！像買的一樣——裝進她留下來沒用過的盒子",BAKE.x,BAKE.y-140,4200);
+  }else if(bake.phase==="frost"){
+    bake.note=bake.frosted?"等哲瑋轉蛋糕盤，兩人配合抹面 🎂":"等咪嚕刮刀抹面，他轉蛋糕盤配合 🎂";
+  }
+}
+function doubtBake(mine){
+  if(bake.phase!=="box"||bake.doubted)return false;
+  if(mine&&me.who!=="zw")return false;
+  bake.doubted=true;
+  bakeBubbles("這真的是你做的？太像賣的欸 🤔","真的啦！你看底，是我蛋糕盤剪的 😂","🤔","📦");
+  bake.note="他又懷疑是買的 😂 她翻底給他看：盒子是留下來沒用過的，底是蛋糕盤剪的。";
+  if(mine)send({t:"bake",phase:"doubt"});
+  if(bakeOpen)renderBake();
+  return true;
+}
+function boxBake(mine){
+  if(bake.phase!=="box")return false;
+  if(mine&&me.who!=="ml")return false;
+  bake.phase="clean";bake.cleaned={zw:false,ml:false};bake.note="";bakeNpcSoon();
+  bakeBubbles("真的欸！！！你做的太好了 🎂","裝好了！還沒完，要收拾喔 🧽","♥","📦");
+  addFloat("📦 裝盒好了——自己的殘局自己收，收完才算完成",BAKE.x,BAKE.y-140,4200);
+  if(mine)send({t:"bake",phase:"box"});
+  if(bakeOpen)renderBake();
+  return true;
+}
+function cleanBake(who,mine){
+  if(bake.phase!=="clean")return false;
+  if(who!=="zw"&&who!=="ml")return false;
+  if(bake.cleaned[who])return false;
+  if(mine&&me.who!==who)return false;
+  bake.cleaned[who]=true;
+  if(who==="ml")bakeBubbles("自給自收，跟玩玩具一樣 🧽","一堆碗跟刮刀我自己洗收好 🥣","♥","🧽");
+  else bakeBubbles("吃的盤子我洗！🙌","對，你洗吃的盤子就好 😂","🧽","♥");
+  if(mine)send({t:"bake",phase:who==="ml"?"cleanMl":"cleanZw"});
+  if(bake.cleaned.zw&&bake.cleaned.ml){
+    bake.phase="done";bake.doneAt=performance.now();bake.note="";
+    try{localStorage.setItem("zwml-bake-cake-count",String(bakeCount()+1));}catch(e){}
+    bakeBubbles("第一次一起做的蛋糕！！！開心到飛起來 🎂♥","你有點太喜歡蛋糕了 😂♥","🎂","♥");
+    spawnHearts(me);spawnHearts(partner);
+    addFloat("🎂 一起做的蛋糕完成（共 "+bakeTotal()+" 顆）· 像買的一樣，但這顆是一起做的 ♥",BAKE.x,BAKE.y-140,5200);
+    sendBakeCounts();
+  }else{
+    bake.note=bake.cleaned.ml?"等哲瑋洗吃的盤子，收完才算完成 🧽":"等咪嚕洗一堆碗跟刮刀，自己的殘局自己收 🧽";
+  }
+  if(bakeOpen)renderBake();
+  return true;
+}
+function nextBake(mine){
+  if(bake.phase!=="done")return false;
+  if(performance.now()-bake.doneAt<800)return false;
+  Object.assign(bake,{phase:"prep",stir:0,frosted:false,turned:false,doubted:false,
+    cleaned:{zw:false,ml:false},note:""});
+  bakeBubbles("再做一顆！不要只跟朋友做 🎂","好啦好啦，碗拿出來 🥣","🎂","🥣");
+  bakeNpcSoon();
+  if(mine)send({t:"bake",phase:"next"});
+  if(bakeOpen)renderBake();
+  return true;
+}
+function bakeStepIdx(){
+  return {prep:0,hold:1,stir:1,taste:2,frost:3,box:4,clean:5,done:6}[bake.phase]||0;
+}
+function renderBake(){
+  const iAmMl=me.who==="ml",iAmZw=me.who==="zw",idx=bakeStepIdx();
+  const stops=BAKE_STEPS.map((st,i)=>{
+    const cls=i<idx?"done":(i===idx?"now":"");
+    return '<span class="stop '+cls+'">'+st.icon+" "+st.name+"</span>";
+  }).join("");
+  let status="",html='<div class="bakeBoard">🎂 一起做蛋糕（不只吃，要一起做）<br>'+stops+
+    '<br><small>已一起做 '+bakeTotal()+' 顆 · 做完自己的殘局自己收</small></div>';
+  html+='<div id="bakeBar"><div id="bakeFill" style="width:'+Math.round(idx/6*100)+'%"></div></div>';
+  if(bake.phase==="prep"){
+    status="她去跟朋友做蛋糕，他吃醋了 🎂\n這次換兩人一起做：她先拿出一堆碗跟刮刀，他不要只吃、要扶碗。"+
+      (bake.note?"\n"+bake.note:"");
+    if(iAmMl)html+='<button id="btnBakePrep" class="bakeWide">拿出一堆碗跟刮刀 🥣</button>';
+    else html+='<button class="bakeWide" disabled>等咪嚕拿出一堆碗跟刮刀…</button>';
+    if(iAmZw)html+='<button id="btnBakeEatOnly" class="bakeWide secondary">我只要吃就好（好～）</button>';
+  }else if(bake.phase==="hold"){
+    status="一堆碗跟刮刀備好了 🥣\n他扶好碗，她才攪拌——說好一起做的，手不能閒著。"+
+      (bake.note?"\n"+bake.note:"");
+    if(iAmZw)html+='<button id="btnBakeHold" class="bakeWide">扶好碗 🙌</button>';
+    else html+='<button class="bakeWide" disabled>等哲瑋扶好碗…</button>';
+  }else if(bake.phase==="stir"){
+    status="他扶碗、她攪拌 🥄（"+bake.stir+"／3）\n扶好不要晃，麵糊要攪勻。"+
+      (bake.note?"\n"+bake.note:"");
+    if(iAmMl)html+='<button id="btnBakeStir" class="bakeWide">攪拌 🥄（'+bake.stir+"／3）</button>";
+    else html+='<button class="bakeWide" disabled>扶著碗，等咪嚕攪拌…</button>';
+  }else if(bake.phase==="taste"){
+    status="麵糊好了，先偷吃一口判定 🍰\n他覺得她做的都好吃，她覺得還好——太常吃了。"+
+      (bake.note?"\n"+bake.note:"");
+    if(iAmZw)html+='<button id="btnBakeTaste" class="bakeWide">偷吃一口，判定好吃 🍰</button>';
+    else html+='<button class="bakeWide" disabled>等哲瑋偷吃判定…</button>';
+  }else if(bake.phase==="frost"){
+    status="刮刀抹面 🔪\n她抹面、他轉蛋糕盤配合，抹到像買的一樣平。"+
+      (bake.note?"\n"+bake.note:"");
+    if(iAmMl&&!bake.frosted)html+='<button id="btnBakeFrost" class="bakeWide">刮刀抹面 🔪</button>';
+    if(iAmZw&&!bake.turned)html+='<button id="btnBakeTurn" class="bakeWide">轉蛋糕盤配合 🙌</button>';
+    if((iAmMl&&bake.frosted)||(iAmZw&&bake.turned))
+      html+='<button class="bakeWide" disabled>等對方那一半，兩人配合…</button>';
+  }else if(bake.phase==="box"){
+    status="抹好了，像買的一樣 🎂\n裝進她留下來沒用過的盒子，底是她蛋糕盤剪的。"+
+      (bake.note?"\n"+bake.note:"");
+    if(iAmMl)html+='<button id="btnBakeBox" class="bakeWide">裝進留下來沒用過的盒子 📦</button>';
+    else html+='<button class="bakeWide" disabled>等咪嚕裝盒…</button>';
+    if(iAmZw&&!bake.doubted)html+='<button id="btnBakeDoubt" class="bakeWide secondary">這真的是你做的？太像賣的 🤔</button>';
+  }else if(bake.phase==="clean"){
+    status="自己的殘局自己收 🧽\n她洗一堆碗跟刮刀收好，他洗吃的盤子——跟玩玩具一樣，玩好要收。"+
+      (bake.note?"\n"+bake.note:"");
+    if(iAmMl&&!bake.cleaned.ml)html+='<button id="btnBakeClean" class="bakeWide">洗一堆碗跟刮刀，自己收好 🥣</button>';
+    if(iAmZw&&!bake.cleaned.zw)html+='<button id="btnBakeClean" class="bakeWide">洗吃的盤子 🧽</button>';
+    if((iAmMl&&bake.cleaned.ml)||(iAmZw&&bake.cleaned.zw))
+      html+='<button class="bakeWide" disabled>等對方收好，收完才算完成…</button>';
+  }else{
+    status="一起做的蛋糕完成了 🎂♥ 已一起做 "+bakeTotal()+" 顆。\n"+
+      "像買的一樣好看，但這顆是他扶碗、她抹面，收拾也一起收的。他說開心到飛起來，她說你有點太喜歡蛋糕了。";
+    html+='<button id="btnBakeNext" class="bakeWide">再做一顆 🎂（不要只跟朋友做）</button>';
+  }
+  html='<p id="bakeStatus"></p>'+html+
+    '<p id="bakeNote">她做蛋糕會用一堆碗跟刮刀，做完自己洗收好；他本來只要吃，'+
+    '後來吃醋說我也想要做。換上做蛋糕圍裙（👕）更入戲。</p>';
+  $("bakeBody").innerHTML=html;
+  $("bakeStatus").textContent=status;
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnBakePrep",()=>prepBake(true));
+  bind("btnBakeEatOnly",()=>eatOnlyBake(true));
+  bind("btnBakeHold",()=>holdBake(true));
+  bind("btnBakeStir",()=>stirBake(true));
+  bind("btnBakeTaste",()=>tasteBake(true));
+  bind("btnBakeFrost",()=>frostBake(true));
+  bind("btnBakeTurn",()=>turnBake(true));
+  bind("btnBakeDoubt",()=>doubtBake(true));
+  bind("btnBakeBox",()=>boxBake(true));
+  bind("btnBakeClean",()=>cleanBake(me.who,true));
+  bind("btnBakeNext",()=>nextBake(true));
+}
+function drawBake(now){
+  const x=BAKE.x,y=BAKE.y;
+  if(x<cam.x-240||x>cam.x+VIEW.w+240||y<cam.y-200||y>cam.y+VIEW.h+200)return;
+  const idx=bakeStepIdx();
+  // 桌子
+  ctx.fillStyle="#5a4230";ctx.fillRect(x-96,y+18,10,52);ctx.fillRect(x+86,y+18,10,52);
+  ctx.fillStyle="#8a5a3a";ctx.fillRect(x-110,y,220,20);
+  ctx.fillStyle="#a06a42";ctx.fillRect(x-110,y,220,7);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(x-110,y-6,220,8);
+  // 一堆碗（備料後出現，收拾後消失）
+  if(idx>=1&&bake.phase!=="done"){
+    ctx.font="26px sans-serif";ctx.textAlign="center";
+    ctx.fillText("🥣",x-72,y-14);ctx.fillText("🥣",x-44,y-10);
+    ctx.font="20px sans-serif";ctx.fillText("🔪",x+74,y-12);
+  }
+  // 蛋糕：攪拌後是麵糊碗，抹面後成形，裝盒後進盒子
+  ctx.textAlign="center";
+  if(bake.phase==="done"){
+    ctx.font="46px sans-serif";ctx.fillText("🎂",x,y-16+Math.sin(now/320)*3);
+    ctx.font="18px sans-serif";ctx.fillText("♥",x-44,y-44+Math.sin(now/260)*4);
+    ctx.fillText("♥",x+44,y-50+Math.cos(now/280)*4);
+  }else if(idx>=4){
+    ctx.font="42px sans-serif";ctx.fillText("📦",x,y-14);
+    ctx.font="24px sans-serif";ctx.fillText("🎂",x,y-44);
+  }else if(idx>=3){
+    ctx.font="44px sans-serif";ctx.fillText("🎂",x,y-14);
+  }else if(idx>=2){
+    ctx.font="36px sans-serif";ctx.fillText("🍰",x,y-14);
+  }else if(idx>=1){
+    ctx.font="34px sans-serif";ctx.fillText("🥣",x,y-14);
+    ctx.font="18px sans-serif";ctx.fillText("🥄",x+30,y-34+Math.sin(now/200)*4);
+  }else{
+    ctx.font="30px sans-serif";ctx.globalAlpha=.55;ctx.fillText("🎂",x,y-14);ctx.globalAlpha=1;
+  }
+  // 招牌
+  ctx.fillStyle="#5a4230";ctx.fillRect(x-8,y-96,7,44);
+  ctx.fillStyle="#ffe3ec";ctx.fillRect(x-74,y-128,148,40);
+  ctx.strokeStyle="#c94f6d";ctx.lineWidth=4;ctx.strokeRect(x-74,y-128,148,40);
+  ctx.font="bold 17px sans-serif";ctx.fillStyle="#8a2f47";
+  ctx.fillText("🎂 一起做蛋糕",x,y-104);
+  ctx.font="11px sans-serif";ctx.fillStyle="#5a4a3a";
+  ctx.fillText("我也想要做 · 不只吃",x,y-89);
+  const blabel=bake.phase==="done"?"🎂 一起做的蛋糕 · 已做 "+bakeTotal()+" 顆":
+    bake.phase==="clean"?"🧽 收拾中 · 自己的殘局自己收":
+    bake.phase==="box"?"📦 裝盒中 · 留下來沒用過的盒子":
+    bake.phase==="frost"?"🔪 抹面中 · 像買的一樣":
+    bake.phase==="prep"?"🎂 做蛋糕桌 · 按 🎂 一起做":
+    "🎂 做蛋糕中："+BAKE_STEPS[idx].icon+" "+BAKE_STEPS[idx].name;
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const bw=ctx.measureText(blabel).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(x-bw/2,y+78,bw,22,11);ctx.fill();
+  ctx.fillStyle="#ffd9e6";ctx.fillText(blabel,x,y+93);
+}
 function drawMinimap(W,H){
   if(!mode||concert.phase!=="idle")return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
@@ -3236,7 +3601,7 @@ function drawMinimap(W,H){
   ctx.fillStyle="#2e6b4f";ctx.fillRect(x,y,mw,mh);
   ctx.fillStyle="#3a6ea8";ctx.beginPath();
   ctx.ellipse(x+LAKE.x/WORLD.w*mw,y+LAKE.y/WORLD.h*mh,LAKE.rx/WORLD.w*mw,LAKE.ry/WORLD.h*mh,0,0,7);ctx.fill();
-  const spots=[[POSTER,"🥭"],[MOUNT,"⛰️"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"],[TRAIN,"🚂"]];
+  const spots=[[POSTER,"🥭"],[MOUNT,"⛰️"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"],[BAKE,"🎂"],[TRAIN,"🚂"]];
   ctx.font=Math.max(10,mw*0.075)+"px sans-serif";ctx.textAlign="center";
   spots.forEach(sp=>ctx.fillText(sp[1],x+sp[0].x/WORLD.w*mw,y+sp[0].y/WORLD.h*mh+4));
   ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.2;
@@ -3292,11 +3657,12 @@ function drawScene(now){
   ctx.fillRect(300,645,30,420);ctx.fillRect(1605,645,30,420); // 往郵筒／毯子南下
   ctx.fillRect(1240,1045,320,28); // v16 往嘉義火車站
   ctx.fillRect(610,343,30,130); // v18 往金面山登山口
+  ctx.fillRect(585,645,30,300); // v19 往做蛋糕桌
   ctx.fillStyle="#9a8a6a";ctx.beginPath();ctx.ellipse(960,645,150,64,0,0,7);ctx.fill(); // 中央廣場
   // 區域路牌
   const signs=[[POSTER.x,POSTER.y-118,"🥭 演唱會區"],[CAR.x,CAR.y-104,"🚗 灰灰的車"],[WALL.x,WALL.y-118,"🖼️ 收集牆"],
     [CAL.x,CAL.y-96,"📅 日曆架"],[960,560,"📓 中央長椅"],[BLANKET.x,BLANKET.y-96,"☄️ 流星毯子"],
-    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"],[MOUNT.x,MOUNT.y-132,"⛰️ 金面山"]];
+    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[BAKE.x,BAKE.y-104,"🎂 做蛋糕桌"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"],[MOUNT.x,MOUNT.y-132,"⛰️ 金面山"]];
   ctx.font="bold 15px sans-serif";ctx.textAlign="center";
   signs.forEach(sg=>{if(sg[0]<vx-120||sg[0]>vx2+120||sg[1]<vy-60||sg[1]>vy2+60)return;
     const w=ctx.measureText(sg[2]).width+22;
@@ -3340,6 +3706,7 @@ function drawScene(now){
   drawCar(now);
   drawTrain(now);
   drawMount(now);
+  drawBake(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -3529,7 +3896,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -3562,6 +3929,7 @@ function loop(now){
     carStep(now,dt);
     trainStep(now);
     mountStep(now);
+    bakeStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -3594,7 +3962,7 @@ function npcStep(now,dt){
     return;
   }
   // 活動演出／面板開啟時 NPC 站好陪演，不亂走
-  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||meteor.on){partner.moving=false;return;}
+  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||bakeOpen||meteor.on){partner.moving=false;return;}
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;partner.dir=me.x<partner.x?"left":"right";return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12||d>520){
@@ -3700,16 +4068,16 @@ function setupConn(c,isHost){
     }
     me.y=partner.y=WORLD.h/2;
     snapCam();
-    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
+    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -3908,6 +4276,22 @@ function onData(d){
     else if(d.phase==="help"&&partner.who==="zw"){helpDownHike(false);}
     else if(d.phase==="dinner"&&partner.who==="zw"){dinnerHike(false);}
     else if(d.phase==="next"&&hike.phase==="done"){hike.doneAt=0;nextHike(false);}
+  }else if(d.t==="bake"){
+    if(d.phase==="counts"){
+      partnerBakeCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(bakeOpen)renderBake();if(wallOpen)renderWall();
+    }else if(d.phase==="prep"&&partner.who==="ml"){prepBake(false);}
+    else if(d.phase==="eatOnly"&&partner.who==="zw"){eatOnlyBake(false);}
+    else if(d.phase==="hold"&&partner.who==="zw"){holdBake(false);}
+    else if(d.phase==="stir"&&partner.who==="ml"&&Number.isInteger(d.stir)&&d.stir===bake.stir+1){stirBake(false);}
+    else if(d.phase==="taste"&&partner.who==="zw"){tasteBake(false);}
+    else if(d.phase==="frost"&&partner.who==="ml"){frostBake(false);}
+    else if(d.phase==="turn"&&partner.who==="zw"){turnBake(false);}
+    else if(d.phase==="doubt"&&partner.who==="zw"){doubtBake(false);}
+    else if(d.phase==="box"&&partner.who==="ml"){boxBake(false);}
+    else if(d.phase==="cleanMl"&&partner.who==="ml"){cleanBake("ml",false);}
+    else if(d.phase==="cleanZw"&&partner.who==="zw"){cleanBake("zw",false);}
+    else if(d.phase==="next"&&bake.phase==="done"){bake.doneAt=0;nextBake(false);}
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -3916,7 +4300,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();
+    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();
     sendPos(true);
   }
 }
@@ -3970,7 +4354,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -3982,7 +4366,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();snapCam();
@@ -4004,7 +4388,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();if(hikeOpen)closeHike();}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -4028,6 +4412,8 @@ $("btnTrip").onclick=()=>tripOpen?closeTrip():openTrip();
 $("btnTripClose").onclick=closeTrip;
 $("btnHike").onclick=()=>hikeOpen?closeHike():openHike();
 $("btnHikeClose").onclick=closeHike;
+$("btnBake").onclick=()=>bakeOpen?closeBake():openBake();
+$("btnBakeClose").onclick=closeBake;
 (function(){
   const b=$("btnBeat");
   const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
@@ -4057,6 +4443,7 @@ addEventListener("keydown",e=>{
   if(e.key.toLowerCase()==="c")carOpen?closeCar():openCar();
   if(e.key.toLowerCase()==="t")tripOpen?closeTrip():openTrip();
   if(e.key.toLowerCase()==="h")hikeOpen?closeHike():openHike();
+  if(e.key.toLowerCase()==="b")bakeOpen?closeBake():openBake();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -4079,7 +4466,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v18",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v19",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -4098,7 +4485,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,BAKE_STEPS,openBake,closeBake,prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
 updateFishHud();
 resize();
 </script>
