@@ -172,7 +172,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v15 · 演唱會現場</div>
+    <div class="verpill">v16 · 嘉義行程研究</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -270,11 +270,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站（v16 研究預告）；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 右下火車站立了嘉義行程牌：兩天夠不夠、要準備兩個胃——下一版一起出發</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v15 · 芒果醬演唱會現場 🥭🎶 · 這次兩人都有毛巾可以揮</div>
+    <div class="verpill">v16 · 研究版 🚂 嘉義懷舊行程 · 兩天夠不夠？</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -2535,6 +2535,62 @@ function drawCar(now){
   ctx.beginPath();ctx.roundRect(CAR.x-w/2,y+76,w,22,11);ctx.fill();
   ctx.fillStyle="#d8e6f5";ctx.fillText(label,CAR.x,y+91);
 }
+/* v16 研究版預告：嘉義懷舊行程。依據（查證摘要，原文不進公開 repo）：
+   2025-06-09 咪嚕說我們去嘉義、堅持兩天，哲瑋拗三天；2025-06-11 他說
+   想帶她去以前常去的地方（喜歡的火雞肉飯、燒烤、夜市、以前住的地方、
+   嘉義大學、以前上班的地方、泡腳），笑她要準備兩個胃，她堅持蚵仔自己
+   吃一盤；2025-07-04 她說沒關係你是嘉義通；2025-07-20 凌晨兩人排
+   行程（火車、雞肉飯、嘉大畢業照、日射塔、烤肉、泡腳、文化路夜市），
+   他說想做的都是懷舊行程，行程還設成公告；足湯整修，她說下次再去。
+   所以下一版不是觀光打卡——是嘉義通帶路、兩天塞滿懷舊吃的雙人行程。 */
+const TRAIN={x:1540,y:1040};
+function nearTrain(c){return Math.hypot(c.x-TRAIN.x,c.y-(TRAIN.y+36))<112;}
+let wasNearTrain=false;
+function trainStep(now){
+  const near=nearTrain(me);
+  if(near&&!wasNearTrain&&concert.phase==="idle"&&!meteor.on){
+    me.bubble=me.who==="ml"?"兩天夠了啦 🚂":"嘉義要三天！！！🚂";
+    me.bubbleUntil=now+3400;
+    addFloat("🚂 嘉義行程牌：雞肉飯→嘉大→日射塔→烤肉→文化路（下一版出發）",TRAIN.x,TRAIN.y-128,4200);
+    if(mode==="single"){partner.bubble="你是嘉義通，你帶路 ♥";partner.bubbleUntil=now+3400;}
+  }
+  wasNearTrain=near;
+}
+function drawTrain(now){
+  const x=TRAIN.x,y=TRAIN.y;
+  if(x<cam.x-220||x>cam.x+VIEW.w+220||y<cam.y-180||y>cam.y+VIEW.h+180)return;
+  // 鐵軌
+  ctx.strokeStyle="#6b5a44";ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(x-190,y+58);ctx.lineTo(x+190,y+58);ctx.moveTo(x-190,y+76);ctx.lineTo(x+190,y+76);ctx.stroke();
+  ctx.strokeStyle="#8a6a4a";ctx.lineWidth=6;
+  for(let i=-8;i<=8;i++){ctx.beginPath();ctx.moveTo(x+i*22,y+50);ctx.lineTo(x+i*22,y+84);ctx.stroke();}
+  // 月台與站牌
+  ctx.fillStyle="#9a8a7a";ctx.fillRect(x-150,y+28,300,24);
+  ctx.fillStyle="#5a4230";ctx.fillRect(x-86,y-64,9,96);ctx.fillRect(x+77,y-64,9,96);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(x-98,y-92,196,44);
+  ctx.strokeStyle="#3a6ea8";ctx.lineWidth=4;ctx.strokeRect(x-98,y-92,196,44);
+  ctx.font="bold 24px sans-serif";ctx.textAlign="center";ctx.fillStyle="#23406b";
+  ctx.fillText("🚂 嘉義",x,y-62);
+  // 行程公告牌
+  ctx.fillStyle="#5a4230";ctx.fillRect(x+104,y-30,7,62);
+  ctx.fillStyle="#fff8e6";ctx.fillRect(x+74,y-78,116,54);
+  ctx.strokeStyle="#c94f6d";ctx.lineWidth=3;ctx.strokeRect(x+74,y-78,116,54);
+  ctx.font="bold 12px sans-serif";ctx.fillStyle="#7a3a4a";
+  ctx.fillText("📌 行程公告",x+132,y-60);
+  ctx.font="11px sans-serif";ctx.fillStyle="#5a4a3a";
+  ctx.fillText("雞肉飯·嘉大",x+132,y-44);
+  ctx.fillText("烤肉·文化路",x+132,y-30);
+  // 小火車（停在月台邊，輕輕冒煙）
+  const bob=Math.sin(now/700)*1.5;
+  ctx.fillStyle="#3a6ea8";ctx.fillRect(x-150,y-6+bob,104,38);
+  ctx.fillStyle="#5a93c9";ctx.fillRect(x-150,y-24+bob,44,20);
+  ctx.fillStyle="#dff2ff";for(let i=0;i<3;i++)ctx.fillRect(x-94+i*30,y+2+bob,20,16);
+  ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(x-138,y+12+bob,6,0,7);ctx.fill();
+  ctx.fillStyle="#333";[-128,-92,-60].forEach(dx=>{ctx.beginPath();ctx.arc(x+dx,y+36,10,0,7);ctx.fill();});
+  ctx.font="15px sans-serif";ctx.fillStyle="rgba(255,255,255,.85)";
+  for(let i=0;i<3;i++){const t=((now/900)+i/3)%1;ctx.globalAlpha=.8-t*.6;ctx.fillText("○",x-128+Math.sin(t*5+i)*6,y-34-t*36);}
+  ctx.globalAlpha=1;
+}
 function drawMinimap(W,H){
   if(!mode||concert.phase!=="idle")return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
@@ -2543,7 +2599,7 @@ function drawMinimap(W,H){
   ctx.fillStyle="#2e6b4f";ctx.fillRect(x,y,mw,mh);
   ctx.fillStyle="#3a6ea8";ctx.beginPath();
   ctx.ellipse(x+LAKE.x/WORLD.w*mw,y+LAKE.y/WORLD.h*mh,LAKE.rx/WORLD.w*mw,LAKE.ry/WORLD.h*mh,0,0,7);ctx.fill();
-  const spots=[[POSTER,"🥭"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"]];
+  const spots=[[POSTER,"🥭"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"],[TRAIN,"🚂"]];
   ctx.font=Math.max(10,mw*0.075)+"px sans-serif";ctx.textAlign="center";
   spots.forEach(sp=>ctx.fillText(sp[1],x+sp[0].x/WORLD.w*mw,y+sp[0].y/WORLD.h*mh+4));
   ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.2;
@@ -2597,11 +2653,12 @@ function drawScene(now){
   ctx.fillRect(943,240,34,WORLD.h-330);         // 南北向：灰灰的車—長椅—小湖
   ctx.fillRect(120,313,560,30);ctx.fillRect(1240,313,560,30); // 北邊兩區
   ctx.fillRect(300,645,30,420);ctx.fillRect(1605,645,30,420); // 往郵筒／毯子南下
+  ctx.fillRect(1240,1045,320,28); // v16 往嘉義火車站
   ctx.fillStyle="#9a8a6a";ctx.beginPath();ctx.ellipse(960,645,150,64,0,0,7);ctx.fill(); // 中央廣場
   // 區域路牌
   const signs=[[POSTER.x,POSTER.y-118,"🥭 演唱會區"],[CAR.x,CAR.y-104,"🚗 灰灰的車"],[WALL.x,WALL.y-118,"🖼️ 收集牆"],
     [CAL.x,CAL.y-96,"📅 日曆架"],[960,560,"📓 中央長椅"],[BLANKET.x,BLANKET.y-96,"☄️ 流星毯子"],
-    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"]];
+    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"]];
   ctx.font="bold 15px sans-serif";ctx.textAlign="center";
   signs.forEach(sg=>{if(sg[0]<vx-120||sg[0]>vx2+120||sg[1]<vy-60||sg[1]>vy2+60)return;
     const w=ctx.measureText(sg[2]).width+22;
@@ -2643,6 +2700,7 @@ function drawScene(now){
   drawDiary(now);
   drawMailbox(now);
   drawCar(now);
+  drawTrain(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -2863,6 +2921,7 @@ function loop(now){
     diaryStep(now);
     postStep(now,dt);
     carStep(now,dt);
+    trainStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -3338,7 +3397,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v15",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v16",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -3357,7 +3416,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},WORLD,VIEW,LAKE,cam,snapCam,stagePair};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
 updateFishHud();
 resize();
 </script>
