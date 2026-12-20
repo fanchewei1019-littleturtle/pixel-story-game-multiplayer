@@ -179,6 +179,22 @@
   .tripBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
   .tripWide{width:100%;margin-bottom:10px}
   #tripNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v18 金面山你也要爬 */
+  #btnHike{background:#2a7a5b;box-shadow:0 4px 0 #1a4d39;font-size:24px}
+  #hikePanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #5fd6a5;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #hikePanel h2{margin:0 34px 8px 0;font-size:19px}
+  #btnHikeClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .hikeBoard{background:linear-gradient(180deg,#bfe3ff,#e8f7e8);color:#23402f;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.65;font-size:14px}
+  .hikeBoard .stop{display:inline-block;margin:2px 3px;padding:2px 8px;border-radius:999px;background:#d8ecd2;font-size:12.5px}
+  .hikeBoard .stop.done{background:#2a9d6e;color:#fff;font-weight:700}
+  .hikeBoard .stop.now{background:#ffd166;color:#5a3a08;font-weight:800;outline:2px solid #c94f6d}
+  #hikeStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  #happyBar{height:16px;background:#2b3a6b;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden;margin-bottom:10px}
+  #happyFill{height:100%;background:linear-gradient(90deg,#ffd166,#ff8fb5);width:0%}
+  .hikeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .hikeBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  .hikeWide{width:100%;margin-bottom:10px}
+  #hikeNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -188,7 +204,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v17 · 嘉義兩天塞滿</div>
+    <div class="verpill">v18 · 金面山你也要爬</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -198,6 +214,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnHike" aria-label="金面山">⛰️</button>
       <button class="abtn" id="btnTrip" aria-label="嘉義懷舊行程">🚂</button>
       <button class="abtn" id="btnCar" aria-label="坐副駕">🚗</button>
       <button class="abtn" id="btnPost" aria-label="寄明信片">📮</button>
@@ -291,14 +308,21 @@
     <div id="tripBody"></div>
   </div>
 
+  <!-- 金面山（v18） -->
+  <div id="hikePanel" class="hidden" role="dialog" aria-label="金面山你也要爬">
+    <h2>⛰️ 金面山 · 你也要爬</h2>
+    <button id="btnHikeClose" aria-label="關閉金面山">✖</button>
+    <div id="hikeBody"></div>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程出發：他是嘉義通帶路、她決定節奏，兩天塞滿、要準備兩個胃，蚵仔她自己一盤</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 下方小湖🎣釣魚 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次不坐後面，她慢慢往前開、他扶好蛋糕，副駕是他的位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v17 · 🚂 嘉義懷舊行程 · 兩天塞滿、兩個胃</div>
+    <div class="verpill">v18 · ⛰️ 金面山 · 你也要爬、淺度旅遊</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -948,14 +972,17 @@ function renderWall(){
       "想買的毛巾店家不賣，成了未完成的願望。演唱會快樂值夠高（≥26）並要到簽名，才會掉這條。")+
     item("🚂","嘉義兩天行程",tripTotal(),
       "兩天塞滿懷舊吃的，足湯整修蓋了「下次再去」章——下次還要一起去 ♥",
-      "她堅持兩天夠、他拗三天。去右下火車站按 🚂，嘉義通帶路、她決定節奏，走完兩天就蓋章收進來。");
+      "她堅持兩天夠、他拗三天。去右下火車站按 🚂，嘉義通帶路、她決定節奏，走完兩天就蓋章收進來。")+
+    item("⛰️","金面山淺度旅遊",hikeTotal(),
+      "爬上剪刀石了！泰雅軒的快樂還在，腳也冰敷好了——淺度旅遊結束 ♥",
+      "她本來只想帶他到登山口，他說你也要爬。去左上內側登山口按 ⛰️，先吃泰雅軒，再一步一步等對方爬上去。");
   $("wallNote").textContent=(mode==="host"||mode==="guest")
     ?"雙人連線：牆上顯示兩人收集的較多者（你這邊海報 ×"+m.poster+"、毛巾 ×"+m.towel+"；對方海報 ×"+partnerCollection.poster+"、毛巾 ×"+partnerCollection.towel+"）♥"
     :"收集存在這台裝置；雙人連線時會跟對方同步牆上的數量 ♥";
 }
 function openWall(){
   if(concert.phase!=="idle")return;
-  closePostcard();closeCar();closeTrip();
+  closePostcard();closeCar();closeTrip();closeHike();
   stagePair(WALL.x,WALL.y+10,"🖼️");
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
@@ -1072,7 +1099,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();
   stagePair(CAL.x,CAL.y+20,"📅");
   calOpen=true;
   $("calPanel").classList.remove("hidden");
@@ -1597,7 +1624,7 @@ function openDiary(){
     addFloat("📓 日記本在中央長椅旁（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();
   stagePair(DIARY.x,DIARY.y,"📓");
   diaryOpen=true;diary.npcNextAt=performance.now()+700;
   $("diaryPanel").classList.remove("hidden");
@@ -1974,7 +2001,7 @@ function openPostcard(){
     addFloat("📮 郵筒在左下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();
   stagePair(MAILBOX.x,MAILBOX.y,"📮");
   postOpen=true;post.npcNextAt=performance.now()+800;post.shownProgress=-1;
   $("postPanel").classList.remove("hidden");
@@ -2634,7 +2661,7 @@ function openTrip(){
     addFloat("🚂 嘉義火車站在右下（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();
   stagePair(TRAIN.x,TRAIN.y+6,"🚂");
   tripOpen=true;tripNpcSoon();
   $("tripPanel").classList.remove("hidden");
@@ -2882,6 +2909,325 @@ function drawTrain(now){
   ctx.beginPath();ctx.roundRect(x-tw/2,y+92,tw,22,11);ctx.fill();
   ctx.fillStyle="#d8e6f5";ctx.fillText(tlabel,x,y+107);
 }
+/* v18 金面山「你也要爬」。依據（查證摘要，原文不進公開 repo）：
+   2025-01-12 夜聊到內湖觀光：碧山巖吊橋草莓冰，她說爬山很累、
+   爬完只想回家洗澡，可以吃完帶他去登山口；他說你也要爬、先吃
+   再爬。她說每次見他都下雨（第一次交換禮物下大雨）。
+   2025-01-13 她傳金面山照片，他說是下禮拜去的地方。
+   2025-01-14 他迫不及待，她問可以不要爬山嗎、爬不上去，他說
+   爬一半也行；她說從泰雅軒走到登山口就累了。
+   2025-01-15 她確認真的想爬金面山嗎，他說一點開始爬、開會
+   6:30 很晚，她不跟他吃晚餐、要他回去開會（回去要一小時）。
+   2025-01-16 先吃泰雅軒再一起爬金面山，走小路，她傳剪刀石
+   影片說上去就不恐怖，他說超恐怖；晚上她腳冰敷、用口罩固定。
+   2025-01-17 他謝謝她陪玩、說再去玩一次，她說先不要；她說吃
+   泰雅軒快樂三個月，但爬完山就忘記味道；她自嘲內湖無聊，他說
+   深度旅遊內湖，她說淺度旅遊結束；她走路都有困難。
+   所以玩法不是泛用爬山：先吃泰雅軒把快樂存起來、她想只帶到
+   登山口被否決、兩人輪流一步等對方（爬一半也行）、剪刀石她
+   不怕他怕、下山口罩冰敷、趕回去開會。 */
+const MOUNT={x:640,y:460};
+function nearMount(c){return Math.hypot(c.x-MOUNT.x,c.y-(MOUNT.y+40))<116;}
+let wasNearMount=false,hikeOpen=false,partnerHikeCount=0;
+const HIKE_STOPS=[
+ {icon:"🍜",name:"泰雅軒先吃",zw:"先吃泰雅軒，再爬！",ml:"吃到泰雅軒，快樂三個月 ♥"},
+ {icon:"🚪",name:"登山口",zw:"你也要爬！！！",ml:"從泰雅軒走到登山口就累了…"},
+ {icon:"🌿",name:"走小路",zw:"走小路，慢慢來",ml:"好險走小路…"},
+ {icon:"⛰️",name:"爬一半了",zw:"爬一半也行，不用硬撐",ml:"都爬一半了，繼續啦"},
+ {icon:"🪨",name:"剪刀石快到了",zw:"前面那個……超恐怖的！！！",ml:"上去就不恐怖了"},
+ {icon:"📸",name:"剪刀石頂",zw:"超恐怖，但我們上來了！",ml:"你看，上去就不恐怖 ♥"}
+];
+const hike={phase:"eat",idx:0,turn:"zw",happy:0,photo:{zw:false,ml:false},
+  iced:false,note:"",npcNextAt:0,doneAt:0,againAsk:false};
+function hikeCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-jinmianshan-count"),10)||0));}catch(e){return 0;}}
+function hikeTotal(){return Math.max(hikeCount(),partnerHikeCount);}
+function sendHikeCounts(){send({t:"hike",phase:"counts",count:hikeCount()});}
+function resetHike(){
+  closeHike();
+  Object.assign(hike,{phase:"eat",idx:0,turn:"zw",happy:0,photo:{zw:false,ml:false},
+    iced:false,note:"",npcNextAt:0,doneAt:0,againAsk:false});
+  partnerHikeCount=0;
+}
+function hikeNpcSoon(){hike.npcNextAt=performance.now()+1700;}
+function mountStep(now){
+  const near=nearMount(me);
+  if(near&&!wasNearMount&&concert.phase==="idle"&&!meteor.on&&!hikeOpen){
+    me.bubble=me.who==="ml"?"可以不要爬山嗎 🤦‍♀️":"我已經迫不及待要跟你去爬山了 🧗";
+    me.bubbleUntil=now+3400;
+    addFloat("⛰️ 按 ⛰️ 金面山：先吃泰雅軒，你也要爬（已爬 "+hikeTotal()+" 次）",MOUNT.x,MOUNT.y-140,4200);
+    if(mode==="single"){partner.bubble="我帶你去登山口就好…";partner.bubbleUntil=now+3400;}
+  }
+  wasNearMount=near;
+  // 單人：咪嚕 NPC 做她那半（吃泰雅軒、跟上一步、按快門、口罩冰敷）
+  if(mode==="single"&&hikeOpen&&now>=hike.npcNextAt){
+    if(hike.phase==="eat"){hike.npcNextAt=now+999999;eatHike(false);}
+    else if(hike.phase==="climb"&&hike.turn==="ml"){hike.npcNextAt=now+999999;stepHike("ml",false);}
+    else if(hike.phase==="photo"&&!hike.photo.ml){hike.npcNextAt=now+999999;photoHike("ml",false);}
+    else if(hike.phase==="down"&&!hike.iced){hike.npcNextAt=now+999999;iceHike(false);}
+  }
+}
+function openHike(){
+  if(!mode||concert.phase!=="idle")return false;
+  if(!nearMount(me)){
+    me.bubble="金面山登山口在左上內側，走過去再爬 ⛰️";me.bubbleUntil=performance.now()+2800;
+    addFloat("⛰️ 金面山登山口在左上內側（看右上小地圖）",me.x,me.y-128,2800);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();
+  stagePair(MOUNT.x,MOUNT.y+10,"⛰️");
+  hikeOpen=true;hikeNpcSoon();
+  $("hikePanel").classList.remove("hidden");
+  renderHike();
+  return true;
+}
+function closeHike(){
+  hikeOpen=false;
+  const p=$("hikePanel");if(p)p.classList.add("hidden");
+}
+function eatHike(mine){
+  if(hike.phase!=="eat")return false;
+  if(mine&&me.who!=="ml")return false;
+  hike.phase="climb";hike.idx=1;hike.turn="zw";hike.happy=3;hike.note="";
+  const now=performance.now();
+  charOf("ml").bubble="吃到泰雅軒，快樂三個月 ♥";charOf("ml").bubbleUntil=now+3600;
+  charOf("ml").act={emoji:"🍜",until:now+1700};
+  charOf("zw").bubble="吃飽了，爬山！！！🧗";charOf("zw").bubbleUntil=now+3200;
+  charOf("zw").act={emoji:"♥",until:now+1700};
+  spawnHearts(me);spawnHearts(partner);
+  addFloat("🍜 泰雅軒快樂存好了（快樂三個月）· 出發登山口",MOUNT.x,MOUNT.y-140,4000);
+  if(mine)send({t:"hike",phase:"eat"});
+  if(hikeOpen)renderHike();
+  return true;
+}
+function trailOnlyHike(mine){
+  if(hike.phase==="done")return false;
+  if(mine&&me.who!=="ml")return false;
+  const now=performance.now();
+  charOf("ml").bubble="我帶你去登山口就好嘛…";charOf("ml").bubbleUntil=now+3200;
+  charOf("zw").bubble="不行，你也要爬！！！";charOf("zw").bubbleUntil=now+3400;
+  hike.note="只帶到登山口被否決 😂 說好一起爬的，爬一半也行。";
+  if(mine)send({t:"hike",phase:"trailOnly"});
+  if(hikeOpen)renderHike();
+  return false;
+}
+function youTooHike(mine){
+  if(hike.phase==="done")return false;
+  if(mine&&me.who!=="zw")return false;
+  const now=performance.now();
+  charOf("zw").bubble="你也要爬！！！🧗";charOf("zw").bubbleUntil=now+3200;
+  charOf("ml").bubble="好啦好啦，爬一半喔…";charOf("ml").bubbleUntil=now+3400;
+  hike.note="她答應了：爬一半也行，兩人一步一步等對方。";
+  if(mine)send({t:"hike",phase:"youToo"});
+  if(hikeOpen)renderHike();
+  return true;
+}
+function stepHike(who,mine){
+  if(hike.phase!=="climb")return false;
+  if(who!=="zw"&&who!=="ml")return false;
+  if(hike.turn!==who)return false;
+  if(mine&&me.who!==who)return false;
+  const st=HIKE_STOPS[hike.idx],now=performance.now(),c=charOf(who);
+  c.bubble=who==="zw"?st.zw:st.ml;c.bubbleUntil=now+3400;
+  c.act={emoji:st.icon,until:now+1600};
+  const other=charOf(who==="zw"?"ml":"zw");
+  other.act={emoji:"♥",until:now+1600};
+  if(mine)send({t:"hike",phase:"step",idx:hike.idx,who});
+  hike.idx++;hike.note="";
+  if(hike.idx>=HIKE_STOPS.length){
+    hike.phase="photo";hike.photo={zw:false,ml:false};
+    addFloat("🪨 到剪刀石了！她說上去就不恐怖，他說超恐怖——一起按快門 📸",MOUNT.x,MOUNT.y-140,4600);
+    hikeNpcSoon();
+  }else{
+    hike.turn=who==="zw"?"ml":"zw";
+    if(hike.turn==="ml")hikeNpcSoon();
+  }
+  if(hikeOpen)renderHike();
+  return true;
+}
+function photoHike(who,mine){
+  if(hike.phase!=="photo")return false;
+  if((who!=="zw"&&who!=="ml")||hike.photo[who])return false;
+  if(mine&&me.who!==who)return false;
+  hike.photo[who]=true;
+  const now=performance.now(),c=charOf(who);
+  c.bubble=who==="zw"?"超恐怖！！！📸":"上去就不恐怖 ♥📸";c.bubbleUntil=now+3200;
+  c.act={emoji:"📸",until:now+1600};
+  if(mine)send({t:"hike",phase:"photo"});
+  if(hike.photo.zw&&hike.photo.ml){
+    hike.phase="down";hike.iced=false;hike.note="";
+    spawnHearts(me);spawnHearts(partner);
+    addFloat("📸 剪刀石合照拍好了！慢慢下山，腳要冰敷",MOUNT.x,MOUNT.y-140,4200);
+    hikeNpcSoon();
+  }else{
+    hike.note="等另一個人也按快門，兩人一起拍剪刀石 📸";hikeNpcSoon();
+  }
+  if(hikeOpen)renderHike();
+  return true;
+}
+function iceHike(mine){
+  if(hike.phase!=="down"||hike.iced)return false;
+  if(mine&&me.who!=="ml")return false;
+  hike.iced=true;hike.note="";
+  const now=performance.now();
+  charOf("ml").bubble="口罩固定冰敷，邊走邊冰 😂";charOf("ml").bubbleUntil=now+3600;
+  charOf("ml").act={emoji:"🧊",until:now+1700};
+  charOf("zw").bubble="天才欸！！！";charOf("zw").bubbleUntil=now+3200;
+  if(mine)send({t:"hike",phase:"ice"});
+  if(hikeOpen)renderHike();
+  return true;
+}
+function dinnerHike(mine){
+  if(hike.phase!=="down")return false;
+  if(mine&&me.who!=="zw")return false;
+  const now=performance.now();
+  charOf("zw").bubble="下山一起吃晚餐嘛…";charOf("zw").bubbleUntil=now+3200;
+  charOf("ml").bubble="不行，你回去開會！6:30！";charOf("ml").bubbleUntil=now+3600;
+  hike.note="晚餐被否決 😂 回去要一小時，開會 6:30 不能遲到。";
+  if(mine)send({t:"hike",phase:"dinner"});
+  if(hikeOpen)renderHike();
+  return false;
+}
+function helpDownHike(mine){
+  if(hike.phase!=="down"||!hike.iced)return false;
+  if(mine&&me.who!=="zw")return false;
+  hike.phase="done";hike.doneAt=performance.now();hike.note="";hike.againAsk=false;
+  try{localStorage.setItem("zwml-jinmianshan-count",String(hikeCount()+1));}catch(e){}
+  const now=performance.now();
+  charOf("zw").bubble="謝謝你今天陪我玩 ♥ 深度旅遊內湖！";charOf("zw").bubbleUntil=now+4200;
+  charOf("ml").bubble="我今天也很開心！淺度旅遊結束 ♥";charOf("ml").bubbleUntil=now+4200;
+  charOf("zw").act={emoji:"⛰️",until:now+1900};
+  charOf("ml").act={emoji:"♥",until:now+1900};
+  spawnHearts(me);spawnHearts(partner);
+  addFloat("⛰️ 金面山爬完了（共 "+hikeTotal()+" 次）· 淺度旅遊結束 ♥",MOUNT.x,MOUNT.y-140,5200);
+  if(mine)send({t:"hike",phase:"help"});
+  sendHikeCounts();
+  if(hikeOpen)renderHike();
+  return true;
+}
+function nextHike(mine){
+  if(hike.phase!=="done")return false;
+  if(performance.now()-hike.doneAt<800)return false;
+  if(!hike.againAsk){
+    hike.againAsk=true;
+    const now=performance.now();
+    charOf("zw").bubble="那再去玩一次！";charOf("zw").bubbleUntil=now+3200;
+    charOf("ml").bubble="先不要 🤚";charOf("ml").bubbleUntil=now+3400;
+    hike.note="她說先不要 😂（走路都有困難了）——再按一次，她就會陪你再爬。";
+    if(mine)send({t:"hike",phase:"next"});
+    if(hikeOpen)renderHike();
+    return false;
+  }
+  Object.assign(hike,{phase:"eat",idx:0,turn:"zw",happy:0,photo:{zw:false,ml:false},
+    iced:false,note:"",againAsk:false});
+  hikeNpcSoon();
+  if(mine)send({t:"hike",phase:"next"});
+  if(hikeOpen)renderHike();
+  return true;
+}
+function renderHike(){
+  const iAmMl=me.who==="ml",iAmZw=me.who==="zw";
+  const stops=HIKE_STOPS.map((st,i)=>{
+    const cls=hike.phase==="done"||hike.phase==="down"||hike.phase==="photo"||i<hike.idx?"done":
+      (hike.phase==="climb"&&i===hike.idx?"now":(hike.phase==="eat"&&i===0?"now":""));
+    return '<span class="stop '+cls+'">'+st.icon+" "+st.name+"</span>";
+  }).join("");
+  let status="",html='<div class="hikeBoard">⛰️ 金面山淺度旅遊（先吃再爬）<br>'+stops+
+    '<br><small>已一起爬 '+hikeTotal()+' 次 · 爬一半也行，兩人等對方</small></div>';
+  html+='<div id="happyBar"><div id="happyFill" style="width:'+Math.min(100,hike.happy/3*100)+'%"></div></div>';
+  if(hike.phase==="eat"){
+    status="先吃泰雅軒，再爬山 🍜\n她吃到泰雅軒可以快樂三個月——先把快樂存起來，爬完才不會忘記味道。"+
+      (hike.note?"\n"+hike.note:"");
+    if(iAmMl)html+='<button id="btnHikeEat" class="hikeWide">吃泰雅軒，快樂三個月 🍜</button>';
+    else html+='<button class="hikeWide" disabled>等咪嚕吃泰雅軒存快樂…</button>';
+    if(iAmMl)html+='<button id="btnHikeTrailOnly" class="hikeWide secondary">我帶你去登山口就好…</button>';
+    if(iAmZw)html+='<button id="btnHikeYouToo" class="hikeWide secondary">你也要爬！！！</button>';
+  }else if(hike.phase==="climb"){
+    const st=HIKE_STOPS[hike.idx];
+    status=st.icon+" "+st.name+"（第 "+hike.idx+"／"+(HIKE_STOPS.length-1)+" 段）\n"+
+      "泰雅軒快樂："+hike.happy+" 個月 · 輪到"+(hike.turn==="zw"?"哲瑋拉她一把":"咪嚕跟上一步")+
+      (hike.note?"\n"+hike.note:"");
+    if(hike.turn===me.who)
+      html+='<button id="btnHikeStep" class="hikeWide">'+(iAmZw?"拉她一把，一起往上 🧗":"跟上一步，我也可以 ⛰️")+"</button>";
+    else html+='<button class="hikeWide" disabled>等對方那一步，兩人等對方…</button>';
+    if(iAmMl)html+='<button id="btnHikeTrailOnly" class="hikeWide secondary">我帶你去登山口就好…</button>';
+  }else if(hike.phase==="photo"){
+    status="🪨 剪刀石到了！\n她說上去就不恐怖，他說超恐怖——兩人一起按快門，誰都不准先跑。"+
+      (hike.note?"\n"+hike.note:"");
+    if(!hike.photo[me.who])html+='<button id="btnHikePhoto" class="hikeWide">一起按快門 📸</button>';
+    else html+='<button class="hikeWide" disabled>等對方也按快門…</button>';
+  }else if(hike.phase==="down"){
+    status="慢慢下山 🧊\n她的腳要冰敷，她發明用口罩固定、邊走邊冰；他扶她慢慢下，還要趕回去 6:30 開會。"+
+      (hike.note?"\n"+hike.note:"");
+    if(!hike.iced){
+      if(iAmMl)html+='<button id="btnHikeIce" class="hikeWide">口罩固定冰敷 🧊（天才發明）</button>';
+      else html+='<button class="hikeWide" disabled>等咪嚕口罩冰敷…</button>';
+    }else{
+      if(iAmZw)html+='<button id="btnHikeHelp" class="hikeWide">扶她慢慢下山 ♥</button>';
+      else html+='<button class="hikeWide" disabled>等哲瑋扶你慢慢下…</button>';
+    }
+    if(iAmZw)html+='<button id="btnHikeDinner" class="hikeWide secondary">下山一起吃晚餐嘛…</button>';
+  }else{
+    status="淺度旅遊結束 ⛰️♥ 已一起爬金面山 "+hikeTotal()+" 次。\n"+
+      "泰雅軒的快樂還在、剪刀石合照拍好了、腳也冰敷了。他說深度旅遊內湖，她說淺度旅遊結束。";
+    html+='<button id="btnHikeNext" class="hikeWide">'+(hike.againAsk?"她說先不要…再問一次 ⛰️":"再去玩一次 ⛰️")+"</button>";
+  }
+  html='<p id="hikeStatus"></p>'+html+
+    '<p id="hikeNote">她本來只想帶他到登山口，他說你也要爬——爬一半也行。'+
+    '先吃泰雅軒存快樂三個月，剪刀石上去就不恐怖，下山口罩冰敷。</p>';
+  $("hikeBody").innerHTML=html;
+  $("hikeStatus").textContent=status;
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnHikeEat",()=>eatHike(true));
+  bind("btnHikeTrailOnly",()=>trailOnlyHike(true));
+  bind("btnHikeYouToo",()=>youTooHike(true));
+  bind("btnHikeStep",()=>stepHike(me.who,true));
+  bind("btnHikePhoto",()=>photoHike(me.who,true));
+  bind("btnHikeIce",()=>iceHike(true));
+  bind("btnHikeHelp",()=>helpDownHike(true));
+  bind("btnHikeDinner",()=>dinnerHike(true));
+  bind("btnHikeNext",()=>nextHike(true));
+}
+function drawMount(now){
+  const x=MOUNT.x,y=MOUNT.y;
+  if(x<cam.x-240||x>cam.x+VIEW.w+240||y<cam.y-200||y>cam.y+VIEW.h+200)return;
+  // 山體與剪刀石
+  ctx.fillStyle="#1f4d38";
+  ctx.beginPath();ctx.moveTo(x-170,y+64);ctx.lineTo(x-40,y-96);ctx.lineTo(x+30,y-40);ctx.lineTo(x+90,y-110);ctx.lineTo(x+175,y+64);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#2a6449";
+  ctx.beginPath();ctx.moveTo(x-170,y+64);ctx.lineTo(x-40,y-96);ctx.lineTo(x+10,y+64);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#9aa5b1";
+  ctx.beginPath();ctx.moveTo(x+62,y-104);ctx.lineTo(x+86,y-138);ctx.lineTo(x+96,y-102);ctx.lineTo(x+112,y-130);ctx.lineTo(x+122,y-96);ctx.lineTo(x+90,y-84);ctx.closePath();ctx.fill();
+  ctx.font="15px sans-serif";ctx.textAlign="center";ctx.fillText("🪨",x+92,y-140);
+  // 登山小徑（進度點）
+  ctx.strokeStyle="rgba(255,243,214,.85)";ctx.lineWidth=3;ctx.setLineDash([2,8]);ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x-120,y+58);ctx.quadraticCurveTo(x-30,y-10,x+40,y-46);ctx.quadraticCurveTo(x+70,y-70,x+92,y-92);ctx.stroke();
+  ctx.setLineDash([]);
+  const prog=hike.phase==="done"||hike.phase==="down"||hike.phase==="photo"?1:
+    hike.phase==="climb"?hike.idx/(HIKE_STOPS.length-1):0;
+  for(let i=0;i<6;i++){
+    const t=i/5,px=x-120+t*212,py=y+58-t*150+Math.sin(t*3.1)*10;
+    ctx.fillStyle=t<=prog?"#ffd166":"rgba(255,255,255,.45)";
+    ctx.beginPath();ctx.arc(px,py,t<=prog?5:3.5,0,7);ctx.fill();
+  }
+  // 登山口牌
+  ctx.fillStyle="#5a4230";ctx.fillRect(x-132,y+6,8,58);ctx.fillRect(x-56,y+6,8,58);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(x-142,y-26,104,40);
+  ctx.strokeStyle="#2a7a5b";ctx.lineWidth=4;ctx.strokeRect(x-142,y-26,104,40);
+  ctx.font="bold 17px sans-serif";ctx.fillStyle="#1a4d39";
+  ctx.fillText("⛰️ 金面山",x-90,y+1);
+  ctx.font="11px sans-serif";ctx.fillStyle="#5a4a3a";
+  ctx.fillText("登山口 · 你也要爬",x-90,y+17);
+  const hlabel=hike.phase==="done"?"⛰️ 淺度旅遊結束 · 已爬 "+hikeTotal()+" 次":
+    hike.phase==="climb"?"⛰️ 爬山中："+HIKE_STOPS[hike.idx].icon+" "+HIKE_STOPS[hike.idx].name:
+    hike.phase==="photo"?"🪨 剪刀石 · 一起按快門":
+    hike.phase==="down"?"🧊 下山中 · 口罩冰敷":
+    "⛰️ 金面山 · 按 ⛰️ 先吃泰雅軒再爬";
+  ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
+  const hw=ctx.measureText(hlabel).width+18;
+  ctx.fillStyle="rgba(20,28,51,.82)";
+  ctx.beginPath();ctx.roundRect(x-hw/2,y+78,hw,22,11);ctx.fill();
+  ctx.fillStyle="#d8f5e6";ctx.fillText(hlabel,x,y+93);
+}
 function drawMinimap(W,H){
   if(!mode||concert.phase!=="idle")return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
@@ -2890,7 +3236,7 @@ function drawMinimap(W,H){
   ctx.fillStyle="#2e6b4f";ctx.fillRect(x,y,mw,mh);
   ctx.fillStyle="#3a6ea8";ctx.beginPath();
   ctx.ellipse(x+LAKE.x/WORLD.w*mw,y+LAKE.y/WORLD.h*mh,LAKE.rx/WORLD.w*mw,LAKE.ry/WORLD.h*mh,0,0,7);ctx.fill();
-  const spots=[[POSTER,"🥭"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"],[TRAIN,"🚂"]];
+  const spots=[[POSTER,"🥭"],[MOUNT,"⛰️"],[CAR,"🚗"],[WALL,"🖼️"],[CAL,"📅"],[DIARY,"📓"],[BLANKET,"☄️"],[MAILBOX,"📮"],[TRAIN,"🚂"]];
   ctx.font=Math.max(10,mw*0.075)+"px sans-serif";ctx.textAlign="center";
   spots.forEach(sp=>ctx.fillText(sp[1],x+sp[0].x/WORLD.w*mw,y+sp[0].y/WORLD.h*mh+4));
   ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.2;
@@ -2945,11 +3291,12 @@ function drawScene(now){
   ctx.fillRect(120,313,560,30);ctx.fillRect(1240,313,560,30); // 北邊兩區
   ctx.fillRect(300,645,30,420);ctx.fillRect(1605,645,30,420); // 往郵筒／毯子南下
   ctx.fillRect(1240,1045,320,28); // v16 往嘉義火車站
+  ctx.fillRect(610,343,30,130); // v18 往金面山登山口
   ctx.fillStyle="#9a8a6a";ctx.beginPath();ctx.ellipse(960,645,150,64,0,0,7);ctx.fill(); // 中央廣場
   // 區域路牌
   const signs=[[POSTER.x,POSTER.y-118,"🥭 演唱會區"],[CAR.x,CAR.y-104,"🚗 灰灰的車"],[WALL.x,WALL.y-118,"🖼️ 收集牆"],
     [CAL.x,CAL.y-96,"📅 日曆架"],[960,560,"📓 中央長椅"],[BLANKET.x,BLANKET.y-96,"☄️ 流星毯子"],
-    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"]];
+    [MAILBOX.x,MAILBOX.y-96,"📮 郵筒"],[LAKE.x,LAKE.y-LAKE.ry-34,"🎣 小湖"],[TRAIN.x,TRAIN.y-118,"🚂 嘉義火車站"],[MOUNT.x,MOUNT.y-132,"⛰️ 金面山"]];
   ctx.font="bold 15px sans-serif";ctx.textAlign="center";
   signs.forEach(sg=>{if(sg[0]<vx-120||sg[0]>vx2+120||sg[1]<vy-60||sg[1]>vy2+60)return;
     const w=ctx.measureText(sg[2]).width+22;
@@ -2992,6 +3339,7 @@ function drawScene(now){
   drawMailbox(now);
   drawCar(now);
   drawTrain(now);
+  drawMount(now);
   // 釣魚：浮標、魚線、咬餌水花
   [me,partner].forEach(c=>{
     if(!c.fish)return;
@@ -3181,7 +3529,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -3213,6 +3561,7 @@ function loop(now){
     postStep(now,dt);
     carStep(now,dt);
     trainStep(now);
+    mountStep(now);
     concertStep(now,dt);
     if(mode==="single"&&concert.phase==="idle")npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
@@ -3245,7 +3594,7 @@ function npcStep(now,dt){
     return;
   }
   // 活動演出／面板開啟時 NPC 站好陪演，不亂走
-  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||meteor.on){partner.moving=false;return;}
+  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||hikeOpen||meteor.on){partner.moving=false;return;}
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;partner.dir=me.x<partner.x?"left":"right";return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12||d>520){
@@ -3351,16 +3700,16 @@ function setupConn(c,isHost){
     }
     me.y=partner.y=WORLD.h/2;
     snapCam();
-    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
+    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -3546,6 +3895,19 @@ function onData(d){
     }else if(d.phase==="next"&&trip.phase==="done"){
       trip.doneAt=0;nextTrip(false);
     }
+  }else if(d.t==="hike"){
+    if(d.phase==="counts"){
+      partnerHikeCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(hikeOpen)renderHike();if(wallOpen)renderWall();
+    }else if(d.phase==="eat"&&partner.who==="ml"){eatHike(false);}
+    else if(d.phase==="trailOnly"&&partner.who==="ml"){trailOnlyHike(false);}
+    else if(d.phase==="youToo"&&partner.who==="zw"){youTooHike(false);}
+    else if(d.phase==="step"&&d.idx===hike.idx&&d.who===partner.who){stepHike(partner.who,false);}
+    else if(d.phase==="photo"){photoHike(partner.who,false);}
+    else if(d.phase==="ice"&&partner.who==="ml"){iceHike(false);}
+    else if(d.phase==="help"&&partner.who==="zw"){helpDownHike(false);}
+    else if(d.phase==="dinner"&&partner.who==="zw"){dinnerHike(false);}
+    else if(d.phase==="next"&&hike.phase==="done"){hike.doneAt=0;nextHike(false);}
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -3554,7 +3916,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();
+    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();
     sendPos(true);
   }
 }
@@ -3608,7 +3970,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -3620,7 +3982,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();snapCam();
@@ -3642,7 +4004,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)closeCar();if(tripOpen)closeTrip();if(hikeOpen)closeHike();}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -3664,6 +4026,8 @@ $("btnCar").onclick=()=>carOpen?closeCar():openCar();
 $("btnCarClose").onclick=closeCar;
 $("btnTrip").onclick=()=>tripOpen?closeTrip():openTrip();
 $("btnTripClose").onclick=closeTrip;
+$("btnHike").onclick=()=>hikeOpen?closeHike():openHike();
+$("btnHikeClose").onclick=closeHike;
 (function(){
   const b=$("btnBeat");
   const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
@@ -3692,6 +4056,7 @@ addEventListener("keydown",e=>{
   if(e.key.toLowerCase()==="p")postOpen?closePostcard():openPostcard();
   if(e.key.toLowerCase()==="c")carOpen?closeCar():openCar();
   if(e.key.toLowerCase()==="t")tripOpen?closeTrip():openTrip();
+  if(e.key.toLowerCase()==="h")hikeOpen?closeHike():openHike();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -3714,7 +4079,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v17",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v18",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -3733,7 +4098,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
 updateFishHud();
 resize();
 </script>
