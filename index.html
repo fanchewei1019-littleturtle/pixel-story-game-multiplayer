@@ -77,7 +77,7 @@
   #btnBeat:active{transform:translateX(-50%) translateY(3px);box-shadow:0 3px 0 #b57d10}
   #btnBeat.pulse{animation:fishPulse .3s infinite alternate}
   /* v23 演唱會邀請面板＋YouTube 背景播放列（小、靠邊，不蓋角色與泡泡） */
-  #concertPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #f6c453;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #concertPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #f6c453;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.5)}
   #concertPanel h2{margin:0 0 6px;font-size:17px}
   #concertStatus{font-size:14px;line-height:1.6;margin:0 0 8px;white-space:pre-line}
   .concertGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -148,7 +148,7 @@
   #diaryNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v12 明信片要用寄的（v29 邀請＋郵筒街景，面板小而靠下，不蓋角色與泡泡） */
   #btnPost{background:#2a9d6e;box-shadow:0 4px 0 #1d7050;font-size:24px}
-  #postPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5fd6a5;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #postPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5fd6a5;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
   #postPanel h2{margin:0 34px 8px 0;font-size:17px}
   #btnPostClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
   .postCard{background:#fff8ec;color:#2b2440;border-radius:12px;padding:10px 12px;min-height:78px;margin-bottom:10px;position:relative;overflow:hidden}
@@ -166,7 +166,7 @@
   #postNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v13 這次坐副駕 */
   #btnCar{background:#6a7a8a;box-shadow:0 4px 0 #48545f;font-size:24px}
-  #carPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #a8bfd4;border-radius:18px;padding:12px 14px 12px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #carPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #a8bfd4;border-radius:18px;padding:12px 14px 12px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
   #carPanel h2{margin:0 34px 6px 0;font-size:17px}
   #btnCarClose{position:absolute;top:8px;right:8px;min-width:0;width:36px;height:36px;border-radius:50%;padding:0;font-size:16px;background:#3d4f8a;box-shadow:none}
   .carView{background:linear-gradient(180deg,#35508a,#2e6b4f 55%);border-radius:14px;padding:12px 10px 10px;margin-bottom:10px;text-align:center;font-size:15px;line-height:1.7}
@@ -183,7 +183,7 @@
   #carNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v17 嘉義懷舊行程 */
   #btnTrip{background:#3a6ea8;box-shadow:0 4px 0 #23406b;font-size:24px}
-  #tripPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #7ab5e8;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #tripPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #7ab5e8;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
   .tripInviteGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .tripInviteBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
   .tripInviteBtn.main{background:#2a6ea8;box-shadow:0 3px 0 #1d4e78}
@@ -202,7 +202,7 @@
   #tripNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v18 金面山你也要爬 */
   #btnHike{background:#2a7a5b;box-shadow:0 4px 0 #1a4d39;font-size:24px}
-  #hikePanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5fd6a5;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #hikePanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5fd6a5;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
   #hikePanel h2{margin:0 34px 8px 0;font-size:19px}
   #btnHikeClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
   .hikeBoard{background:linear-gradient(180deg,#bfe3ff,#e8f7e8);color:#23402f;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.65;font-size:14px}
@@ -222,7 +222,7 @@
   
 /* v19 一起做蛋糕（v30 邀請＋廚房場景，面板小而靠下，不蓋角色與泡泡） */
   #btnBake{background:#c94f6d;box-shadow:0 4px 0 #8a2f47;font-size:24px}
-  #bakePanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #ff8fb3;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #bakePanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #ff8fb3;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
   #bakePanel h2{margin:0 34px 8px 0;font-size:17px}
   .bakeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
   .bakeBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
@@ -239,7 +239,7 @@
   #bakeNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v21 投票露營：邀請＋換場景，面板小而靠下，不蓋角色與泡泡 */
   #btnCamp{background:#2e7d5b;box-shadow:0 4px 0 #1d523c;font-size:24px}
-  #campPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #7fd6a8;border-radius:18px;padding:12px 14px 12px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #campPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #7fd6a8;border-radius:18px;padding:12px 14px 12px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
   #campPanel h2{margin:0 34px 6px 0;font-size:17px}
   #btnCampClose{position:absolute;top:8px;right:8px;min-width:0;width:36px;height:36px;border-radius:50%;padding:0;font-size:16px;background:#3d4f8a;box-shadow:none}
   #campStatus{font-size:14px;line-height:1.6;margin:0 0 8px;white-space:pre-line}
@@ -250,7 +250,7 @@
   .campWide{width:100%;margin-bottom:8px;padding:12px 10px;font-size:15px}
   #campNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* v24 釣魚邀請面板＋湖邊場景操作列（小、靠下/靠邊，不蓋角色與泡泡） */
-  #fishPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5a93c9;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #fishPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5a93c9;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.5)}
   #fishPanel.scene{left:10px;transform:none;width:min(300px,62vw)}
   #fishPanel h2{margin:0 0 6px;font-size:17px}
   #fishStatus{font-size:14px;line-height:1.6;margin:0 0 8px;white-space:pre-line}
@@ -265,7 +265,7 @@
   .fishWide{width:100%;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
   /* v28 大綠國王的森林：邀請＋森林場景，面板小而靠下，不蓋角色與泡泡 */
   #btnStory{background:#2a7a5b;box-shadow:0 4px 0 #1a4d39;font-size:24px}
-  #storyPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:38dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5fd6a5;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #storyPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #5fd6a5;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
   #storyPanel h2{margin:0 34px 8px 0;font-size:19px}
   #btnStoryClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
   .storyBoard{background:linear-gradient(180deg,#1f3550,#1f4d38);color:#d8f5e6;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.65;font-size:14px}
@@ -286,6 +286,39 @@
   #storyNote{font-size:12px;opacity:.75;margin:0 0 10px;line-height:1.55}
   /* 體驗修正二：所有活動面板一併縮小靠下、半透明，角色與泡泡看得到 */
   #wardrobe,#wallPanel,#calPanel,#diaryPanel{max-height:52dvh;background:rgba(20,28,51,.94)}
+
+  /* v31 用戶 16:43 回報：場景面板再縮小（30dvh）、可收合成標題列、說明預設收起 */
+  .scenePanel{padding:10px 12px!important}
+  .scenePanel h2{margin-right:172px!important;font-size:16px!important;min-height:36px;display:flex;align-items:center}
+  .panelTool{position:absolute;top:8px;min-width:0;height:36px;border-radius:999px;padding:0 11px;font-size:13px;background:#3d4f8a;box-shadow:none;z-index:3}
+  .panelFoldBtn{right:52px}
+  .panelInfoBtn{right:126px}
+  .scenePanel.noClose .panelFoldBtn{right:8px}
+  .scenePanel.noClose .panelInfoBtn{right:82px}
+  .scenePanel.noClose h2{margin-right:128px!important}
+  .scenePanel button{padding-top:10px;padding-bottom:10px;font-size:15px}
+  .scenePanel p{margin-bottom:6px!important}
+  #happyBar,#stomachBar,#bakeBar,#postBar,#cleanBar,#cakeBar{height:10px;margin-bottom:6px}
+  .scenePanel.folded{max-height:none!important;overflow:visible}
+  .scenePanel.folded>div{display:none!important}
+  .scenePanel:not(.showInfo) .hikeBoard,.scenePanel:not(.showInfo) .tripBoard,
+  .scenePanel:not(.showInfo) .bakeBoard,.scenePanel:not(.showInfo) .storyBoard,
+  .scenePanel:not(.showInfo) .carView,.scenePanel:not(.showInfo) .postCard,
+  .scenePanel:not(.showInfo) [id$="Note"]{display:none!important}
+  /* v31 山頂拍照框：像素剪刀石場景＋本機選照片預覽（不上傳不同步），右上 ✖ 關 */
+  #summitPhoto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(400px,92vw);max-height:88dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #5fd6a5;border-radius:20px;padding:14px 16px 16px;box-shadow:0 14px 50px rgba(0,0,0,.6);text-align:center}
+  #summitPhoto h2{margin:0 40px 10px 0;font-size:18px;text-align:left}
+  #btnSummitClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  #summitFrame{background:#fff8ec;border-radius:14px;padding:10px 10px 6px;box-shadow:inset 0 0 0 2px #e8dcc0}
+  #summitPlaceholder{border-radius:10px;background:linear-gradient(180deg,#7fb6e8 0%,#cfe8f7 52%,#2a6449 53%,#1f4d38 100%);color:#123a2a;padding:26px 12px 20px;line-height:1.6;font-weight:700}
+  #summitPlaceholder .summitScene{font-size:56px;line-height:1.25}
+  #summitPlaceholder small{display:block;margin-top:8px;font-weight:400;color:#23402f}
+  #summitImg{width:100%;max-height:46dvh;object-fit:contain;border-radius:10px;display:block;background:#123a2a}
+  #summitCaption{color:#5a4a3a;font-size:13px;padding:6px 0 2px;font-weight:700}
+  #summitStatus{font-size:14px;line-height:1.6;margin:10px 0;white-space:pre-line}
+  #summitPick{display:block;background:#2a7a5b;color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:13px 10px;cursor:pointer;box-shadow:0 4px 0 #1a4d39;margin-bottom:10px}
+  .summitNote{font-size:12px;opacity:.75;margin:0 0 10px;line-height:1.55}
+  #btnSummitDone{width:100%}
 </style>
 </head>
 <body>
@@ -295,7 +328,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v30 · 🎂 一起做蛋糕</div>
+    <div class="verpill">v31 · ⛰️ 金面山拍照框</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -452,14 +485,34 @@
     <div id="storyBody"></div>
   </div>
 
+  <!-- 山頂拍照框（v31：像素場景＋本機選照片預覽，右上 ✖） -->
+  <div id="summitPhoto" class="hidden" role="dialog" aria-label="剪刀石山頂拍照框">
+    <h2>📸 剪刀石頂 · 一起拍照</h2>
+    <button id="btnSummitClose" aria-label="關閉山頂拍照框">✖</button>
+    <div id="summitFrame">
+      <div id="summitPlaceholder">
+        <div class="summitScene">🪨⛰️</div>
+        <div>哲瑋 ♥ 咪嚕<br>上去就不恐怖（他：超恐怖）</div>
+        <small>像素剪刀石場景 · 金面山頂真照片待電腦上線後依授權嵌入</small>
+      </div>
+      <img id="summitImg" class="hidden" alt="本機選的金面山照片預覽">
+      <div id="summitCaption">金面山 · 剪刀石頂 ♥</div>
+    </div>
+    <p id="summitStatus"></p>
+    <label id="summitPick" for="summitFile">🖼️ 從這台裝置選照片預覽</label>
+    <input id="summitFile" type="file" accept="image/*" class="hidden">
+    <p class="summitNote">選的照片只在這台裝置顯示，不上傳、不同步給對方；兩人同步的只有「已拍照」狀態。</p>
+    <button id="btnSummitDone" class="secondary">關閉拍照框</button>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行，結束回原位置<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——先三隻，小小隻到底算嗎？她說算，三隻都算 ♥</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——先三隻，小小隻到底算嗎？她說算，三隻都算 ♥</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v30 · 🎂 一起做蛋糕 · 我也想要做</div>
+    <div class="verpill">v31 · ⛰️ 金面山拍照框 · 面板可收合</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -1421,7 +1474,7 @@ function renderWall(){
       "她堅持兩天夠、他拗三天。去右下火車站按 🚂 邀請對方，兩人都同意一起進車站場景，嘉義通帶路、她決定節奏，走完兩天就蓋章收進來。")+
     item("⛰️","金面山淺度旅遊",hikeTotal(),
       "爬上剪刀石了！泰雅軒的快樂還在，腳也冰敷好了——淺度旅遊結束 ♥",
-      "她本來只想帶他到登山口，他說你也要爬。去左上內側登山口按 ⛰️ 邀請對方，兩人都同意一起進登山場景，先吃泰雅軒，再一步一步等對方爬上剪刀石。")+
+      "她本來只想帶他到登山口，他說你也要爬。去左上內側登山口按 ⛰️ 邀請對方，兩人都同意一起進登山場景，先吃泰雅軒，再一步一步等對方爬上剪刀石頂拍照（拍照框可本機選照片預覽）。")+
     item("🎂","一起做的蛋糕",bakeTotal(),
       "像買的一樣好看，但這顆是兩人一起做的——她抹面、他扶碗，收拾也一起收 ♥",
       "她去跟朋友做蛋糕，他吃醋說我也想要做。去左下內側做蛋糕桌按 🎂 邀請對方，兩人都同意一起進廚房場景，這次不只吃，要一起做。")+
@@ -3895,7 +3948,7 @@ function exitHikeScene(){
     if(mode==="single"&&hikeAct.returnPartner){partner.x=hikeAct.returnPartner.x;partner.y=hikeAct.returnPartner.y;}
     snapCam();sendPos(true);
   }
-  hikeScene=false;hikeOpen=false;
+  hikeScene=false;hikeOpen=false;closeSummitPhoto();
   if(hikeAct.phase==="scene")hikeAct.phase="idle";
   hikeAct.returnMe=null;hikeAct.returnPartner=null;
   const p=$("hikePanel");if(p)p.classList.add("hidden");
@@ -3981,7 +4034,7 @@ function stepHike(who,mine){
   if(hike.idx>=HIKE_STOPS.length){
     hike.phase="photo";hike.photo={zw:false,ml:false};
     addFloat("🪨 到剪刀石了！她說上去就不恐怖，他說超恐怖——一起按快門 📸",480,140,4600);
-    hikeNpcSoon();
+    hikeNpcSoon();openSummitPhoto();
   }else{
     hike.turn=who==="zw"?"ml":"zw";
     if(hike.turn==="ml")hikeNpcSoon();
@@ -3997,7 +4050,8 @@ function photoHike(who,mine){
   const now=performance.now(),c=charOf(who);
   c.bubble=who==="zw"?"超恐怖！！！📸":"上去就不恐怖 ♥📸";c.bubbleUntil=now+3200;
   c.act={emoji:"📸",until:now+1600};
-  if(mine)send({t:"hike",phase:"photo"});
+  if(mine)send({t:"hike",phase:"photo"}); // 只同步「已拍照」，照片內容不同步
+  updateSummitStatus();
   if(hike.photo.zw&&hike.photo.ml){
     hike.phase="down";hike.iced=false;hike.note="";
     spawnHearts(me);spawnHearts(partner);
@@ -4063,7 +4117,7 @@ function nextHike(mine){
     return false;
   }
   Object.assign(hike,{phase:"eat",idx:0,turn:"zw",happy:0,photo:{zw:false,ml:false},
-    iced:false,note:"",againAsk:false});
+    iced:false,note:"",againAsk:false});closeSummitPhoto();
   hikeNpcSoon();
   if(mine)send({t:"hike",phase:"next"});
   if(hikeOpen)renderHike();
@@ -4132,6 +4186,8 @@ function renderHike(){
       "泰雅軒的快樂還在、剪刀石合照拍好了、腳也冰敷了。他說深度旅遊內湖，她說淺度旅遊結束。";
     html+='<button id="btnHikeNext" class="hikeWide">'+(hike.againAsk?"她說先不要…再問一次 ⛰️":"再去玩一次 ⛰️")+"</button>";
   }
+  if(hike.phase==="photo"||hike.phase==="down"||hike.phase==="done")
+    html+='<button id="btnHikeFrame" class="hikeWide secondary">📸 山頂拍照框</button>';
   html='<p id="hikeStatus"></p>'+html+boardHtml+
     '<p id="hikeNote">她本來只想帶他到登山口，他說你也要爬——爬一半也行。'+
     '先吃泰雅軒存快樂三個月，剪刀石上去就不恐怖，下山口罩冰敷。</p>'+
@@ -4149,6 +4205,7 @@ function renderHike(){
   bind("btnHikeDinner",()=>dinnerHike(true));
   bind("btnHikeNext",()=>nextHike(true));
   bind("btnHikeLeave",()=>leaveHike(true));
+  bind("btnHikeFrame",()=>openSummitPhoto());
 }
 function drawMount(now){
   const x=MOUNT.x,y=MOUNT.y;
@@ -7027,7 +7084,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postScene||postAct.phase==="invite")leavePostcard(true);if(carOpen)leaveCar(true);if(tripScene||tripAct.phase==="invite")leaveTrip(true);if(hikeScene||hikeAct.phase==="invite")leaveHike(true);if(bakeScene||bakeAct.phase==="invite")leaveBake(true);if(campOpen)leaveCamp(true);if(concertScene||concert.phase==="invite")leaveConcert(true);if(fishScene||fishAct.phase==="invite")leaveFish(true);if(storyScene||storyAct.phase==="invite")leaveStory(true);}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(summitPhotoOpen){closeSummitPhoto();return;}if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postScene||postAct.phase==="invite")leavePostcard(true);if(carOpen)leaveCar(true);if(tripScene||tripAct.phase==="invite")leaveTrip(true);if(hikeScene||hikeAct.phase==="invite")leaveHike(true);if(bakeScene||bakeAct.phase==="invite")leaveBake(true);if(campOpen)leaveCamp(true);if(concertScene||concert.phase==="invite")leaveConcert(true);if(fishScene||fishAct.phase==="invite")leaveFish(true);if(storyScene||storyAct.phase==="invite")leaveStory(true);}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -7123,8 +7180,77 @@ function sendChat(){
 $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
+
+/* v31 用戶 16:43 回報：所有活動場景面板再縮小（30dvh）、可收合成
+   只剩標題列、說明/進度板預設收起按「說明」才展開，場景角色為主、
+   不擋角色與對話泡泡。狀態掛在面板 class 上，render 重寫 body 不影響；
+   面板關閉（hidden）時自動重置，下次開啟回到小面板預設。 */
+const SCENE_PANELS=["concertPanel","fishPanel","postPanel","carPanel","tripPanel",
+  "hikePanel","bakePanel","campPanel","storyPanel"];
+function syncPanelTools(panel){
+  const fold=panel.querySelector(".panelFoldBtn"),info=panel.querySelector(".panelInfoBtn");
+  if(fold){const f=panel.classList.contains("folded");
+    fold.textContent=f?"展開▸":"收合▾";fold.setAttribute("aria-expanded",f?"false":"true");}
+  if(info){const s=panel.classList.contains("showInfo");
+    info.textContent=s?"說明▾":"說明▸";info.setAttribute("aria-expanded",s?"true":"false");}
+}
+function togglePanelFold(id){const p=$(id);if(!p)return false;
+  p.classList.toggle("folded");syncPanelTools(p);return p.classList.contains("folded");}
+function togglePanelInfo(id){const p=$(id);if(!p)return false;
+  p.classList.toggle("showInfo");syncPanelTools(p);return p.classList.contains("showInfo");}
+SCENE_PANELS.forEach(id=>{
+  const panel=$(id);if(!panel)return;
+  panel.classList.add("scenePanel");
+  if(!panel.querySelector('button[id$="Close"]'))panel.classList.add("noClose");
+  const info=document.createElement("button");
+  info.className="panelTool panelInfoBtn";info.type="button";
+  info.setAttribute("aria-label","展開或收起說明");
+  info.onclick=()=>togglePanelInfo(id);
+  const fold=document.createElement("button");
+  fold.className="panelTool panelFoldBtn";fold.type="button";
+  fold.setAttribute("aria-label","收合或展開面板");
+  fold.onclick=()=>togglePanelFold(id);
+  panel.appendChild(info);panel.appendChild(fold);
+  syncPanelTools(panel);
+  new MutationObserver(()=>{
+    if(panel.classList.contains("hidden")&&(panel.classList.contains("folded")||panel.classList.contains("showInfo"))){
+      panel.classList.remove("folded","showInfo");syncPanelTools(panel);
+    }
+  }).observe(panel,{attributes:true,attributeFilter:["class"]});
+});
+/* v31 山頂拍照框：爬到剪刀石頂跳出，右上 ✖ 關。用戶已授權金面山頂
+   真照片公開嵌入，但照片在用戶電腦、目前離線拿不到——本版框內預設
+   像素剪刀石場景＋提示，可從這台裝置選照片本機預覽（object URL，
+   只在本機顯示、不上傳不同步）；同步協定只同步「已拍照」狀態。 */
+let summitPhotoOpen=false,summitPhotoUrl="";
+function updateSummitStatus(){
+  const el=$("summitStatus");if(!el)return;
+  el.textContent=hike.photo.zw&&hike.photo.ml?"📸 兩人都按快門了，剪刀石合照拍好了 ♥\n慢慢下山，腳要冰敷。":
+    hike.photo[me.who]?"你按快門了 📸 等對方也按，兩人一起拍。":
+    (hike.photo.zw||hike.photo.ml)?"對方按快門了 📸 換你一起按，誰都不准先跑。":
+    "到剪刀石頂了 🪨\n她說上去就不恐怖，他說超恐怖——關掉拍照框，兩人一起按快門。";
+}
+function openSummitPhoto(){
+  summitPhotoOpen=true;updateSummitStatus();
+  $("summitPhoto").classList.remove("hidden");return true;
+}
+function closeSummitPhoto(){
+  summitPhotoOpen=false;
+  const el=$("summitPhoto");if(el)el.classList.add("hidden");return true;
+}
+$("btnSummitClose").onclick=()=>closeSummitPhoto();
+$("btnSummitDone").onclick=()=>closeSummitPhoto();
+$("summitFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(summitPhotoUrl)URL.revokeObjectURL(summitPhotoUrl);
+  summitPhotoUrl=URL.createObjectURL(f); // 只在本機預覽，不上傳不同步
+  const img=$("summitImg");img.src=summitPhotoUrl;img.classList.remove("hidden");
+  $("summitPlaceholder").classList.add("hidden");
+  $("summitStatus").textContent="🖼️ 本機預覽中：這張只在這台裝置顯示，沒有上傳、也沒有同步給對方。";
+});
+
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v30",POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v31",POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -7143,7 +7269,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,acceptCarInvite,declineCarInvite,leaveCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},get carScene(){return carScene},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,tripAct,acceptTripInvite,declineTripInvite,leaveTrip,get tripScene(){return tripScene},boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,hikeAct,acceptHikeInvite,declineHikeInvite,leaveHike,get hikeScene(){return hikeScene},eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,bakeAct,BAKE_STEPS,openBake,closeBake,acceptBakeInvite,declineBakeInvite,leaveBake,get bakeScene(){return bakeScene},prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,STORY,nearStory,story,STORY_ATTACKS,STORY_CARDS,storyAct,openStory,closeStory,acceptStoryInvite,declineStoryInvite,leaveStory,get storyScene(){return storyScene},pickStoryCard,catchStory,nextStory,storyCount,storyTotal,resetStory,get storyOpen(){return storyOpen},partnerStoryCount:()=>partnerStoryCount,storyTurn,storyCatcher,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,tripAct,acceptTripInvite,declineTripInvite,leaveTrip,get tripScene(){return tripScene},boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,hikeAct,acceptHikeInvite,declineHikeInvite,leaveHike,get hikeScene(){return hikeScene},eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,bakeAct,BAKE_STEPS,openBake,closeBake,acceptBakeInvite,declineBakeInvite,leaveBake,get bakeScene(){return bakeScene},prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,STORY,nearStory,story,STORY_ATTACKS,STORY_CARDS,storyAct,openStory,closeStory,acceptStoryInvite,declineStoryInvite,leaveStory,get storyScene(){return storyScene},pickStoryCard,catchStory,nextStory,storyCount,storyTotal,resetStory,get storyOpen(){return storyOpen},partnerStoryCount:()=>partnerStoryCount,storyTurn,storyCatcher,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair,SCENE_PANELS,togglePanelFold,togglePanelInfo,openSummitPhoto,closeSummitPhoto,get summitPhotoOpen(){return summitPhotoOpen}};
 updateFishHud();
 resize();
 </script>
