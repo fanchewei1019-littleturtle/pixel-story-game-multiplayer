@@ -111,6 +111,23 @@
   #btnMeteor{background:#33407a;box-shadow:0 4px 0 #222a4a;font-size:24px}
   #btnMeteor.shining{background:#ffd166;box-shadow:0 4px 0 #c9972f;animation:fishPulse .3s infinite alternate}
   #meteorHud{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;background:rgba(20,28,51,.94);border:2px solid #ffd166;border-radius:18px;padding:9px 18px;font-size:14.5px;font-weight:700;text-align:center;max-width:92vw;line-height:1.55;pointer-events:none;white-space:pre-line}
+  /* v11 交換日記 */
+  #btnDiary{background:#c94f7c;box-shadow:0 4px 0 #9c3a5f;font-size:24px}
+  #diaryPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #ff8fb5;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
+  #diaryPanel h2{margin:0 34px 8px 0;font-size:19px}
+  #btnDiaryClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .diaryPage{background:#fff6fa;color:#2b2440;border-radius:14px;padding:12px 14px;min-height:118px;margin-bottom:10px;background-image:repeating-linear-gradient(180deg,transparent 0 27px,#f3b8cd 27px 29px);line-height:29px;font-size:16px}
+  .diaryPage .stamp{display:inline-block;margin:0 6px 2px 0;padding:0 8px;border:2px solid #ff5f8f;color:#c94f7c;border-radius:8px;font-weight:800;transform:rotate(-2deg);background:rgba(255,255,255,.75);line-height:24px}
+  .diaryPage .stamp.draw{border-color:#4a90d9;color:#2a6ea8}
+  .diaryPage .stamp.eval{border-color:#e8a51c;color:#9c6a08}
+  #diaryStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  #diaryFill{height:16px;background:#2b3a6b;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden;margin-bottom:10px}
+  #diaryFillBar{height:100%;background:linear-gradient(90deg,#ff8fb5,#ffd93c);width:0%}
+  .diaryGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .diaryBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  .diaryBtn.main{background:#ff7aa8;box-shadow:0 3px 0 #c94f7c}
+  .diaryWide{width:100%;margin-bottom:10px}
+  #diaryNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -120,7 +137,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v10 · 研究版：交換日記</div>
+    <div class="verpill">v11 · 交換日記：輪流傳本</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -130,6 +147,7 @@
       <div class="dbtn" id="dLeft">◀</div><div class="dbtn" id="dRight">▶</div>
     </div>
     <div id="actions">
+      <button class="abtn" id="btnDiary" aria-label="交換日記">📓</button>
       <button class="abtn" id="btnMeteor" aria-label="一起看流星">☄️</button>
       <button class="abtn" id="btnCal" aria-label="日曆">📅</button>
       <button class="abtn" id="btnConcert" aria-label="演唱會">🎶</button>
@@ -190,14 +208,21 @@
     <div id="calBody"></div>
   </div>
 
+  <!-- 交換日記（v11） -->
+  <div id="diaryPanel" class="hidden" role="dialog" aria-label="交換日記">
+    <h2>📓 交換日記</h2>
+    <button id="btnDiaryClose" aria-label="關閉交換日記">✖</button>
+    <div id="diaryBody"></div>
+  </div>
+
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本<br>☄️ 右邊草地毯子按 ☄️：躺著等流星，兩人同時喊到才算一起看到<br>📓 長椅旁的交換日記本：她寫滿滿、他畫圖回覆，最後一頁寫滿才能看（v11 籌備中）</p>
+    <p class="sub">連線小天地<br>一起走走、傳愛心、聊聊天、換衣服、去小湖邊釣魚<br>🥭🎶 走到演唱會海報牆旁按 🎶，隔著牆一起聽<br>🖼️ 拿到的簽名海報與毛巾，貼上右邊的回憶收集牆<br>📅 左邊草地的日曆架按 📅：她撕頁、他貼色紙，每日一頁收回日曆本<br>☄️ 右邊草地毯子按 ☄️：躺著等流星，兩人同時喊到才算一起看到<br>📓 長椅旁按 📓 交換日記：本子在誰手上誰才能寫，她寫滿滿、他畫圖回覆，最後一頁寫滿才能一起看</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v10 · 研究版：交換日記 📓 最後一頁鎖著</div>
+    <div class="verpill">v11 · 交換日記 📓 輪流傳本 · 最後一頁鎖著</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -838,7 +863,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊草地",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();
+  closeWardrobe();closeWall();closeDiary();
   calOpen=true;
   $("calPanel").classList.remove("hidden");
   renderCalendar();
@@ -1295,29 +1320,306 @@ function drawMeteor(now){
   ctx.fillText("☄️",x+14,y-12);
 }
 
-/* ============ v10 研究版「交換日記」預告 ============ */
-/* 依據（查證摘要，原文不進公開 repo）：2025-05-27 咪嚕分享她和朋友輪流寫的
-   筆記本、拿到都很開心，哲瑋說想寫跟咪嚕出去玩的故事、約好買一本來交換，
-   她還開玩笑要買有密碼的；2025-06-03 她寫了日記本、要他拿到了慢慢看，
-   笑說再寫下去就變成她自己的日記、不用換了；2025-06-08 他看完寫了回覆，
-   卻需要時間作畫——筆快沒水、沒有膠帶貼紙，她說她都會隨身攜帶；
-   2025-06-17 她寫得很快、寫完就想馬上丟給他，他主要畫圖加回覆，
-   評價要寫在日記裡不在聊天裡講，她說要送他彩虹筆；
-   2025-07-24 她花快一小時寫旅行日記，內容多半是好吃好棒好讚，
-   最後一頁要整本寫滿才能看，每頁只寫一個字的偷吃步被他否決、要寫滿滿。
-   所以 v11 不是泛用留言板：是「本子在誰手上誰才能寫、她寫字他畫圖、
-   寫完傳給對方、最後一頁鎖到寫滿」的輪流交換。設計詳見 ROADMAP.md。 */
+/* ============ v11「交換日記」輪流傳本 ============ */
+/* 依據（查證摘要，原文不進公開 repo）：2025-05-27 咪嚕分享和朋友輪流寫的
+   筆記本，哲瑋說想寫跟咪嚕出去玩的故事、約好買一本來交換，她開玩笑要
+   有密碼的；2025-06-02 她寫第一篇，2025-06-03 要他拿到了慢慢看，笑說
+   再寫下去變成她自己的日記就不用換；2025-06-08 他看完寫回覆，卻需要
+   時間作畫——筆快沒水、沒膠帶沒貼紙，她說她都會隨身攜帶；2025-06-12
+   她催「你想要交換日記再跟我說」，他堅持回家拿色筆；2025-06-17 她寫完
+   就想馬上丟給他，他主要畫圖加回覆，評價要寫在日記裡不在聊天裡講，
+   她說要送他彩虹筆；2025-07-24 她花快一小時寫旅行日記，自嘲一直是
+   好吃好棒好讚，最後一頁整本寫滿才能看，一頁一字的偷吃步被否決。
+   所以玩法不是留言板：一本本子同時只在一個人手上，她寫字他畫圖、
+   缺筆缺貼紙要補給、評價蓋章、寫滿傳給對方，最後一頁鎖到整本寫滿。 */
 const DIARY={x:620,y:365};
+const DIARY_PAGES=4;
+const DIARY_WORDS=["好吃！","好棒！","好讚！","一起出去玩 ♥","今天也散播歡樂","寫滿滿給你看"];
+const DIARY_DRAWS=["🐢 烏龜","🎣 小魚","♥ 愛心","🥭 芒果","☄️ 流星","📅 日曆"];
+const DIARY_EVALS=["好看！","亂畫 😂","再畫一張"];
 function nearDiary(c){return Math.hypot(c.x-DIARY.x,c.y-(DIARY.y+26))<92;}
-let wasNearDiary=false;
+let wasNearDiary=false,diaryOpen=false,partnerDiaryBooks=0;
+const diary={holder:"ml",page:1,fill:0,stamps:[],pendingEval:false,lastEval:"",
+  ink:3,rainbow:false,needSticker:false,stickerDone:false,phase:"write",
+  myHold:false,partnerHold:false,holdSince:0,npcNextAt:0,booksDone:false,doneAt:0};
+function diaryBooks(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-diary-books"),10)||0));}catch(e){return 0;}}
+function sendDiaryBooks(){send({t:"diary",phase:"books",count:diaryBooks()});}
+function resetDiary(){
+  closeDiary();
+  Object.assign(diary,{holder:"ml",page:1,fill:0,stamps:[],pendingEval:false,lastEval:"",
+    ink:3,rainbow:false,needSticker:false,stickerDone:false,phase:"write",
+    myHold:false,partnerHold:false,holdSince:0,npcNextAt:0,booksDone:false});
+  partnerDiaryBooks=0;
+}
 function diaryStep(now){
   const near=nearDiary(me);
-  if(near&&!wasNearDiary&&concert.phase==="idle"&&!meteor.on){
+  if(near&&!wasNearDiary&&concert.phase==="idle"&&!meteor.on&&!diaryOpen){
     me.bubble=me.who==="ml"?"寫完就想馬上丟給你 📓":"我要回家拿色筆畫畫 🎨";
     me.bubbleUntil=now+3200;
-    addFloat("📓 交換日記本（v11 籌備中）",DIARY.x,DIARY.y-84,3400);
+    addFloat("📓 按 📓 交換日記（本子在"+(diary.holder==="ml"?"咪嚕":"哲瑋")+"手上）",DIARY.x,DIARY.y-84,3400);
   }
   wasNearDiary=near;
+  // 單人：咪嚕 NPC 寫字那半（寫很快、會催），玩家畫圖回覆
+  if(mode==="single"&&diaryOpen&&diary.phase==="write"&&diary.holder==="ml"&&now>=diary.npcNextAt){
+    diary.npcNextAt=now+950;
+    if(diary.pendingEval)applyDiaryEval(0,false);
+    else if(diary.fill>=100)passDiary(false);
+    else applyDiaryStamp(Math.floor(Math.random()*3),false); // 好吃／好棒／好讚招牌三連
+  }
+  if(mode==="single"&&diaryOpen&&diary.needSticker&&now>=diary.npcNextAt){
+    diary.npcNextAt=now+999999;
+    giveSticker(false);
+  }
+  // 最後一頁：兩人同時按住開鎖
+  if(diary.phase==="unlock"){
+    const both=diary.myHold&&(mode==="single"||diary.partnerHold);
+    if(both){
+      if(!diary.holdSince)diary.holdSince=now;
+      if(now-diary.holdSince>=1500)openLastPage();
+    }else diary.holdSince=0;
+  }
+}
+function openDiary(){
+  if(!mode||concert.phase!=="idle")return false;
+  if(!nearDiary(me)){
+    me.bubble="交換日記在長椅旁的木箱上 📓";me.bubbleUntil=performance.now()+2800;
+    addFloat("📓 日記本在長椅旁",me.x,me.y-128,2800);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();
+  diaryOpen=true;diary.npcNextAt=performance.now()+700;
+  $("diaryPanel").classList.remove("hidden");
+  renderDiary();
+  return true;
+}
+function closeDiary(){
+  diaryOpen=false;diary.myHold=false;
+  const p=$("diaryPanel");if(p)p.classList.add("hidden");
+}
+function diaryStampList(){return diary.holder==="ml"?DIARY_WORDS:DIARY_DRAWS;}
+function pressDiaryStamp(i){
+  if(diary.phase!=="write"||diary.pendingEval||diary.holder!==me.who)return false;
+  if(!Number.isInteger(i)||i<0||i>=diaryStampList().length)return false;
+  if(me.who==="zw"&&(diary.ink<=0||diary.needSticker))return false;
+  if(diary.fill>=100)return false;
+  applyDiaryStamp(i,true);
+  return true;
+}
+function applyDiaryStamp(i,mine){
+  if(diary.phase!=="write"||diary.pendingEval)return;
+  const list=diaryStampList();
+  if(!Number.isInteger(i)||i<0||i>=list.length)return;
+  diary.stamps.push({who:diary.holder,text:list[i]});
+  diary.fill=Math.min(100,diary.fill+(diary.holder==="ml"?34:25));
+  const c=charOf(diary.holder),now=performance.now();
+  if(diary.holder==="zw"){
+    diary.ink=Math.max(0,diary.ink-1);
+    if(diary.fill>=50&&!diary.stickerDone&&!diary.needSticker&&diary.fill<100){
+      diary.needSticker=true;diary.npcNextAt=now+1600;
+      c.bubble="沒貼紙了…😅";c.bubbleUntil=now+3000;
+      addFloat("📓 哲瑋缺貼紙，等咪嚕遞給他",DIARY.x,DIARY.y-84,3200);
+    }else if(diary.ink===0&&diary.fill<100){
+      c.bubble="筆快沒水了…🖊️";c.bubbleUntil=now+3000;
+    }else{c.bubble="畫好了這一格 🎨";c.bubbleUntil=now+2200;}
+  }else{
+    c.bubble=diary.fill>=100?"寫完了，丟給你！📓":"寫滿滿…✍️";c.bubbleUntil=now+2400;
+    if(diary.fill>=100)addFloat("📓 再寫下去變我的日記了 😂",DIARY.x,DIARY.y-84,3200);
+  }
+  if(mine)send({t:"diary",phase:"stamp",i:i,page:diary.page});
+  if(diaryOpen)renderDiary();
+}
+function refillPen(){
+  if(me.who!=="zw"||diary.holder!=="zw"||diary.ink>0)return false;
+  diary.rainbow=true;diary.ink=5;
+  me.bubble="換上她送的彩虹筆 🌈";me.bubbleUntil=performance.now()+3000;
+  send({t:"diary",phase:"pen",page:diary.page});
+  if(diaryOpen)renderDiary();
+  return true;
+}
+function giveSticker(mine){
+  if(!diary.needSticker)return false;
+  diary.needSticker=false;diary.stickerDone=true;
+  const ml=charOf("ml"),now=performance.now();
+  ml.bubble="貼紙我都會隨身攜帶 ✨";ml.bubbleUntil=now+3200;
+  charOf("zw").bubble="得救了，繼續畫 🎨";charOf("zw").bubbleUntil=now+2800;
+  if(mine)send({t:"diary",phase:"sticker",page:diary.page});
+  if(diaryOpen)renderDiary();
+  return true;
+}
+function pressGiveSticker(){
+  if(me.who!=="ml")return false;
+  return giveSticker(true);
+}
+function passDiary(mine){
+  if(diary.phase!=="write"||diary.fill<100||diary.pendingEval)return false;
+  if(mine&&diary.holder!==me.who)return false;
+  const from=diary.holder;
+  diary.page++;
+  diary.stamps=[];diary.fill=0;diary.ink=3;diary.rainbow=false;
+  diary.needSticker=false;diary.stickerDone=false;diary.lastEval="";
+  if(diary.page>DIARY_PAGES){
+    diary.phase="unlock";diary.pendingEval=false;
+    addFloat("📓 整本寫滿了！最後一頁的鎖鬆了 🔓",DIARY.x,DIARY.y-84,4000);
+    charOf("ml").bubble="寫滿了才能看 ♥";charOf("ml").bubbleUntil=performance.now()+3600;
+    charOf("zw").bubble="一起打開最後一頁";charOf("zw").bubbleUntil=performance.now()+3600;
+  }else{
+    diary.holder=from==="ml"?"zw":"ml";
+    diary.pendingEval=true;
+    charOf(from).bubble="交給你，慢慢看 📓";charOf(from).bubbleUntil=performance.now()+3200;
+    addFloat("📓 本子傳到"+(diary.holder==="ml"?"咪嚕":"哲瑋")+"手上（第 "+diary.page+" 頁）",DIARY.x,DIARY.y-84,3400);
+  }
+  diary.npcNextAt=performance.now()+900;
+  if(mine)send({t:"diary",phase:"pass",page:diary.page});
+  if(diaryOpen)renderDiary();
+  return true;
+}
+function pressDiaryEval(i){
+  if(!diary.pendingEval||diary.holder!==me.who)return false;
+  if(!Number.isInteger(i)||i<0||i>=DIARY_EVALS.length)return false;
+  applyDiaryEval(i,true);
+  return true;
+}
+function applyDiaryEval(i,mine){
+  if(!diary.pendingEval||!Number.isInteger(i)||i<0||i>=DIARY_EVALS.length)return;
+  diary.pendingEval=false;diary.lastEval=DIARY_EVALS[i];
+  diary.stamps.push({who:diary.holder,text:"評價："+DIARY_EVALS[i],eval:true});
+  const c=charOf(diary.holder);
+  c.bubble="評價寫在日記裡了 📓";c.bubbleUntil=performance.now()+3000;
+  diary.npcNextAt=performance.now()+900;
+  if(mine)send({t:"diary",phase:"eval",i:i,page:diary.page});
+  if(diaryOpen)renderDiary();
+}
+function diaryPeek(){
+  const zw=charOf("zw"),ml=charOf("ml"),now=performance.now();
+  ml.bubble="想偷看最後一頁 👀";ml.bubbleUntil=now+2800;
+  zw.bubble="要寫完才能看 🔒";zw.bubbleUntil=now+3200;
+  addFloat("🔒 最後一頁要整本寫滿才能看",DIARY.x,DIARY.y-84,3200);
+  return false;
+}
+function diaryCheat(){
+  const ml=charOf("ml"),zw=charOf("zw"),now=performance.now();
+  ml.bubble="每頁只寫一個字？😏";ml.bubbleUntil=now+2800;
+  zw.bubble="要寫滿滿欸，寫完看到才開心";zw.bubbleUntil=now+3400;
+  addFloat("📓 一字偷吃步被否決，要寫滿滿",DIARY.x,DIARY.y-84,3200);
+  return false;
+}
+function diaryUrge(){
+  if(diary.holder===me.who)return false;
+  me.bubble=me.who==="ml"?"你想要交換日記再跟我說 📓":"寫完就丟給我嘛 ♥";
+  me.bubbleUntil=performance.now()+3200;
+  spawnHearts(me);
+  send({t:"diary",phase:"urge"});
+  return true;
+}
+function diaryHoldStart(){
+  if(diary.phase!=="unlock")return false;
+  diary.myHold=true;
+  send({t:"diary",phase:"hold",holding:true});
+  const hb=$("btnDiaryHold");if(hb)hb.textContent="兩人同時按住開鎖 🔓（你按著了…）";
+  return true;
+}
+function diaryHoldEnd(){
+  if(!diary.myHold)return;
+  diary.myHold=false;diary.holdSince=0;
+  send({t:"diary",phase:"hold",holding:false});
+  const hb=$("btnDiaryHold");if(hb&&diary.phase==="unlock")hb.textContent="兩人同時按住開鎖 🔓";
+}
+function openLastPage(){
+  if(diary.phase!=="unlock")return;
+  diary.phase="done";diary.doneAt=performance.now();diary.myHold=false;diary.partnerHold=false;diary.holdSince=0;
+  if(!diary.booksDone){
+    diary.booksDone=true;
+    try{localStorage.setItem("zwml-diary-books",String(diaryBooks()+1));}catch(e){}
+  }
+  spawnHearts(me);spawnHearts(partner);
+  charOf("ml").bubble="最後一頁，是我們一起寫的 ♥";charOf("ml").bubbleUntil=performance.now()+4200;
+  charOf("zw").bubble="寫滿看到，真的比較開心 📓";charOf("zw").bubbleUntil=performance.now()+4200;
+  addFloat("📓 交換日記寫完一本！（共 "+Math.max(diaryBooks(),partnerDiaryBooks)+" 本）",DIARY.x,DIARY.y-84,4500);
+  sendDiaryBooks();
+  if(diaryOpen)renderDiary();
+}
+function newDiaryBook(){
+  if(diary.phase!=="done")return false;
+  if(performance.now()-diary.doneAt<800)return false; // 防開鎖手指放開的 click 誤觸
+  Object.assign(diary,{holder:"ml",page:1,fill:0,stamps:[],pendingEval:false,lastEval:"",
+    ink:3,rainbow:false,needSticker:false,stickerDone:false,phase:"write",
+    myHold:false,partnerHold:false,holdSince:0,npcNextAt:performance.now()+900,booksDone:false});
+  send({t:"diary",phase:"new"});
+  if(diaryOpen)renderDiary();
+  return true;
+}
+function renderDiary(){
+  const mine=diary.holder===me.who;
+  const holderName=diary.holder==="ml"?"咪嚕":"哲瑋";
+  let status="",html="";
+  if(diary.phase==="done"){
+    status="最後一頁打開了 🔓\n這一頁沒有字，只有兩人一起寫滿整本的紀念 ♥\n（交換日記已寫完 "+Math.max(diaryBooks(),partnerDiaryBooks)+" 本）";
+    html='<div class="diaryPage" style="text-align:center;font-size:20px">♥ 哲瑋 ♥ 咪嚕 ♥<br>整本寫滿，一起看的最後一頁 📓</div>';
+    html+='<button id="btnDiaryNew" class="diaryWide">再買一本新的來交換 📓</button>';
+  }else if(diary.phase==="unlock"){
+    status="整本 "+DIARY_PAGES+" 頁都寫滿了！\n最後一頁的鎖鬆了——兩人同時按住下面的按鈕，一起打開 🔒";
+    html='<div class="diaryPage" style="text-align:center;font-size:34px">📓 🔒<br><span style="font-size:15px">最後一頁 · 寫滿才能看</span></div>';
+    html+='<button id="btnDiaryHold" class="diaryWide">兩人同時按住開鎖 🔓'+
+      (diary.myHold?"（你按著了…）":"")+'</button>';
+  }else{
+    const pageHtml=diary.stamps.length
+      ?diary.stamps.map(st=>'<span class="stamp'+(st.eval?" eval":st.who==="zw"?" draw":"")+'">'+st.text+'</span>').join("")
+      :'<span style="opacity:.55">（這一頁還空空的，寫滿滿才算數）</span>';
+    html='<div class="diaryPage">'+pageHtml+'</div>';
+    html+='<div id="diaryFill"><div id="diaryFillBar" style="width:'+diary.fill+'%"></div></div>';
+    if(diary.pendingEval){
+      status=mine
+        ?"本子傳到你手上了（第 "+diary.page+" 頁）。\n先在日記裡蓋評價章——評價不在聊天裡講 📓"
+        :"本子在"+holderName+"手上（第 "+diary.page+" 頁），等"+holderName+"在日記裡蓋評價章…";
+      if(mine)html+='<div class="diaryGrid">'+DIARY_EVALS.map((t,i)=>
+        '<button class="diaryBtn" data-deval="'+i+'">'+t+'</button>').join("")+'</div>';
+    }else if(diary.fill>=100){
+      status="第 "+diary.page+" 頁寫滿了！"+(diary.holder==="ml"?"再寫下去就變她的日記了 😂":"")+
+        "\n"+(mine?"按下面把本子交給對方，換人寫。":"等"+holderName+"把本子交出來…");
+      if(mine)html+='<button id="btnDiaryPass" class="diaryWide">交給對方 📓</button>';
+    }else if(mine&&me.who==="ml"){
+      status="本子在妳手上（第 "+diary.page+" 頁）：選句子印章把這頁寫滿 ✍️\n好吃／好棒／好讚是妳的招牌三連，寫完就想丟給他。";
+      html+='<div class="diaryGrid">'+DIARY_WORDS.map((t,i)=>
+        '<button class="diaryBtn" data-dstamp="'+i+'">'+t+'</button>').join("")+'</div>';
+    }else if(mine&&me.who==="zw"){
+      if(diary.needSticker)status="本子在你手上（第 "+diary.page+" 頁），但沒貼紙了 😅\n等咪嚕遞貼紙給你——她都會隨身攜帶。";
+      else if(diary.ink<=0)status="本子在你手上（第 "+diary.page+" 頁），筆沒水了 🖊️\n換上她送的彩虹筆繼續畫（墨水最耐用）。";
+      else status="本子在你手上（第 "+diary.page+" 頁）：蓋像素塗鴉章回覆 🎨\n筆墨剩 "+diary.ink+" 格"+(diary.rainbow?"（彩虹筆 🌈）":"")+"，畫滿滿再交回去。";
+      if(diary.ink<=0&&!diary.needSticker)html+='<button id="btnDiaryPen" class="diaryWide">換彩虹筆 🌈</button>';
+      html+='<div class="diaryGrid">'+DIARY_DRAWS.map((t,i)=>
+        '<button class="diaryBtn" data-dstamp="'+i+'"'+((diary.ink<=0||diary.needSticker)?" disabled":"")+'>'+t+'</button>').join("")+'</div>';
+    }else{
+      status="本子在"+holderName+"手上（第 "+diary.page+" 頁），只有拿著的人能寫。\n你在旁邊傳愛心催促就好——少了等待就不成立 ♥";
+      if(me.who==="ml"&&diary.needSticker)
+        html+='<button id="btnDiarySticker" class="diaryWide">遞貼紙給他 ✨（妳都隨身攜帶）</button>';
+      html+='<button id="btnDiaryUrge" class="diaryWide secondary">催一下 ♥</button>';
+    }
+    html+='<div class="diaryGrid">'+
+      '<button class="diaryBtn" id="btnDiaryPeek">偷看最後一頁 👀</button>'+
+      '<button class="diaryBtn" id="btnDiaryCheat">每頁只寫一個字 😏</button></div>';
+  }
+  html='<p id="diaryStatus"></p>'+html+
+    '<p id="diaryNote">整本 '+DIARY_PAGES+' 頁，每頁寫滿才傳給對方；最後一頁鎖著，整本寫滿兩人一起開。'+
+    '已寫完 '+Math.max(diaryBooks(),partnerDiaryBooks)+' 本 📓</p>';
+  $("diaryBody").innerHTML=html;
+  $("diaryStatus").textContent=status;
+  document.querySelectorAll("[data-dstamp]").forEach(b=>b.onclick=()=>pressDiaryStamp(+b.dataset.dstamp));
+  document.querySelectorAll("[data-deval]").forEach(b=>b.onclick=()=>pressDiaryEval(+b.dataset.deval));
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnDiaryPass",()=>passDiary(true));
+  bind("btnDiaryPen",refillPen);
+  bind("btnDiarySticker",pressGiveSticker);
+  bind("btnDiaryUrge",diaryUrge);
+  bind("btnDiaryPeek",diaryPeek);
+  bind("btnDiaryCheat",diaryCheat);
+  bind("btnDiaryNew",newDiaryBook);
+  const hb=$("btnDiaryHold");
+  if(hb){
+    hb.addEventListener("pointerdown",e=>{e.preventDefault();diaryHoldStart();});
+    ["pointerup","pointercancel","lostpointercapture","pointerleave"].forEach(ev=>
+      hb.addEventListener(ev,diaryHoldEnd));
+    hb.addEventListener("contextmenu",e=>e.preventDefault());
+  }
 }
 function drawDiary(now){
   const x=DIARY.x,y=DIARY.y;
@@ -1344,7 +1646,7 @@ function drawDiary(now){
   rainbow.forEach((col,i)=>{ctx.fillStyle=col;ctx.fillRect(-3,-22+i*6,6,6);});
   ctx.fillStyle="#f2d7a0";ctx.beginPath();ctx.moveTo(-3,14);ctx.lineTo(3,14);ctx.lineTo(0,22);ctx.fill();
   ctx.restore();
-  const label="📓 交換日記 · 最後一頁 🔒";
+  const label=diary.phase==="done"?"📓 交換日記 · 寫完 "+Math.max(diaryBooks(),partnerDiaryBooks)+" 本 ♥":diary.phase==="unlock"?"📓 寫滿了 · 一起開最後一頁 🔓":"📓 交換日記 · 第"+diary.page+"頁在"+(diary.holder==="ml"?"咪嚕":"哲瑋")+"手上";
   ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
   const w=ctx.measureText(label).width+18;
   ctx.fillStyle="rgba(20,28,51,.82)";
@@ -1591,7 +1893,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -1753,16 +2055,16 @@ function setupConn(c,isHost){
       me.x=WORLD.w/2+60;partner.x=WORLD.w/2-60;
     }
     me.y=partner.y=WORLD.h/2;
-    resetFishing();resetConcert();resetCalSession();resetMeteor();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetConcert();resetCalSession();resetMeteor();
+    connected=false;resetConcert();resetCalSession();resetMeteor();resetDiary();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -1837,6 +2139,35 @@ function onData(d){
       const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(99999,v)):0;
       partnerMeteor={together:cl(d.together),photo:cl(d.photo)};
     }
+  }else if(d.t==="diary"){
+    const pageOk=Number.isInteger(d.page)&&d.page===diary.page;
+    if(d.phase==="books"){
+      partnerDiaryBooks=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(diaryOpen)renderDiary();
+    }else if(d.phase==="stamp"&&pageOk&&diary.holder===partner.who&&
+        Number.isInteger(d.i)&&d.i>=0&&d.i<diaryStampList().length){
+      if(!(diary.holder==="zw"&&(diary.ink<=0||diary.needSticker)))applyDiaryStamp(d.i,false);
+    }else if(d.phase==="pen"&&pageOk&&diary.holder==="zw"&&partner.who==="zw"&&diary.ink<=0){
+      diary.rainbow=true;diary.ink=5;if(diaryOpen)renderDiary();
+    }else if(d.phase==="sticker"&&pageOk&&partner.who==="ml"){
+      giveSticker(false);
+    }else if(d.phase==="pass"&&Number.isInteger(d.page)&&d.page===diary.page+1&&
+        diary.holder===partner.who&&diary.fill>=100){
+      passDiary(false);
+    }else if(d.phase==="eval"&&pageOk&&diary.holder===partner.who){
+      applyDiaryEval(d.i,false);
+    }else if(d.phase==="urge"){
+      partner.bubble=partner.who==="ml"?"你想要交換日記再跟我說 📓":"寫完就丟給我嘛 ♥";
+      partner.bubbleUntil=performance.now()+3200;spawnHearts(partner);
+    }else if(d.phase==="hold"){
+      diary.partnerHold=!!d.holding;
+      if(diaryOpen&&!diary.myHold)renderDiary();
+    }else if(d.phase==="new"&&diary.phase==="done"){
+      Object.assign(diary,{holder:"ml",page:1,fill:0,stamps:[],pendingEval:false,lastEval:"",
+        ink:3,rainbow:false,needSticker:false,stickerDone:false,phase:"write",
+        myHold:false,partnerHold:false,holdSince:0,booksDone:false});
+      if(diaryOpen)renderDiary();
+    }
   }else if(d.t==="collection"){
     const cl=v=>Number.isInteger(v)?Math.max(0,Math.min(999,v)):0;
     partnerCollection={poster:cl(d.poster),towel:cl(d.towel)};
@@ -1845,7 +2176,7 @@ function onData(d){
     if(Number.isInteger(d.outfit))partner.outfit=validOutfit(partner.who,d.outfit);
     if(Number.isInteger(d.fishCount)){partner.fishCount=Math.max(0,Math.min(3,d.fishCount));updateFishHud();}
     send({t:"outfit",outfit:me.outfit});
-    sendCollection();sendCalPages();sendMeteorCounts();
+    sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();
     sendPos(true);
   }
 }
@@ -1899,7 +2230,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -1911,7 +2242,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();
@@ -1933,7 +2264,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -1947,6 +2278,8 @@ $("btnConcert").onclick=()=>startConcert(false);
 $("btnCal").onclick=()=>calOpen?closeCalendar():openCalendar();
 $("btnMeteor").onclick=()=>pressMeteor();
 $("btnCalClose").onclick=closeCalendar;
+$("btnDiary").onclick=()=>diaryOpen?closeDiary():openDiary();
+$("btnDiaryClose").onclick=closeDiary;
 (function(){
   const b=$("btnBeat");
   const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}
@@ -1971,6 +2304,7 @@ addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT")return;
   if(e.key.toLowerCase()==="f")tryFish();
   if(e.key.toLowerCase()==="m")pressMeteor();
+  if(e.key.toLowerCase()==="n")diaryOpen?closeDiary():openDiary();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -1993,14 +2327,17 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v10",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v11",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
   setCalDateOverride:v=>{calDateOverride=v;resetCalendarProgress();},
   BLANKET,nearBlanket,startMeteor,pressMeteor,meteor,meteorCounts,myMeteor,resetMeteor,
   spawnMeteor:()=>spawnMeteor(),partnerSpotMeteor,
-  setMeteorEndsAt:v=>{meteor.endsAt=v;},DIARY,nearDiary};
+  setMeteorEndsAt:v=>{meteor.endsAt=v;},DIARY,nearDiary,diary,openDiary,closeDiary,
+  pressDiaryStamp,passDiary,pressDiaryEval,refillPen,pressGiveSticker,diaryPeek,diaryCheat,
+  diaryUrge,diaryHoldStart,diaryHoldEnd,newDiaryBook,diaryBooks,DIARY_PAGES,
+  get diaryOpen(){return diaryOpen},partnerDiaryBooks:()=>partnerDiaryBooks};
 updateFishHud();
 resize();
 </script>
