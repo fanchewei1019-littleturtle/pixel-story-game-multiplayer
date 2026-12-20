@@ -284,6 +284,22 @@
   #storyZone{position:absolute;top:0;bottom:0;left:58%;width:28%;background:rgba(95,214,165,.55);border-left:2px dashed #5fd6a5;border-right:2px dashed #5fd6a5}
   #storyMarker{position:absolute;top:2px;bottom:2px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 6px #5fd6a5}
   #storyNote{font-size:12px;opacity:.75;margin:0 0 10px;line-height:1.55}
+  /* v37 呱呱山導覽：邀請＋換場景，面板小而靠下，不蓋角色與泡泡 */
+  #btnGuagua{background:#3f9a72;box-shadow:0 4px 0 #2a6b4f;font-size:24px}
+  #guaguaPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #7fd6a8;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #guaguaPanel h2{margin:0 34px 8px 0;font-size:17px}
+  #btnGuaguaClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .guaguaBoard{background:linear-gradient(180deg,#1f4d38,#2a6b4f);color:#d8f5e6;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.65;font-size:14px}
+  .guaguaBoard .stop{display:inline-block;margin:2px 3px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12.5px}
+  .guaguaBoard .stop.done{background:#3f9a72;color:#fff;font-weight:700}
+  .guaguaBoard .stop.now{background:#ffd166;color:#5a3a08;font-weight:800;outline:2px solid #c94f6d}
+  #guaguaStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  .guaguaGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .guaguaBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f;line-height:1.4}
+  .guaguaBtn.main{background:#3f9a72;box-shadow:0 3px 0 #2a6b4f}
+  .guaguaWide{width:100%;margin-bottom:10px}
+  .guaguaWide.main{background:#3f9a72;box-shadow:0 4px 0 #2a6b4f}
+  #guaguaNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* 體驗修正二：所有活動面板一併縮小靠下、半透明，角色與泡泡看得到 */
   #wardrobe,#wallPanel,#calPanel,#diaryPanel{max-height:52dvh;background:rgba(20,28,51,.94)}
 
@@ -304,7 +320,7 @@
   .scenePanel:not(.showInfo) .calPage,.scenePanel:not(.showInfo) .diaryPage,.scenePanel:not(.showInfo) .diaryExtra{display:none!important}
   .scenePanel:not(.showInfo) .hikeBoard,.scenePanel:not(.showInfo) .tripBoard,
   .scenePanel:not(.showInfo) .bakeBoard,.scenePanel:not(.showInfo) .storyBoard,
-  .scenePanel:not(.showInfo) .carView,.scenePanel:not(.showInfo) .postCard,
+  .scenePanel:not(.showInfo) .carView,.scenePanel:not(.showInfo) .postCard,.scenePanel:not(.showInfo) .guaguaBoard,
   .scenePanel:not(.showInfo) [id$="Note"]{display:none!important}
   /* v31 山頂拍照框：像素剪刀石場景＋本機選照片預覽（不上傳不同步），右上 ✖ 關 */
   #summitPhoto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(400px,92vw);max-height:88dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #5fd6a5;border-radius:20px;padding:14px 16px 16px;box-shadow:0 14px 50px rgba(0,0,0,.6);text-align:center}
@@ -397,7 +413,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v36 · 🐸 研究版：呱呱山導覽</div>
+    <div class="verpill">v37 · 🐸 呱呱山導覽：這次換你導覽</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -409,6 +425,7 @@
     <div id="actionWrap">
     <div id="actions" class="collapsed">
       <button class="abtn" id="btnStory" aria-label="大綠國王的森林">🐢</button>
+      <button class="abtn" id="btnGuagua" aria-label="呱呱山導覽">🐸</button>
       <button class="abtn" id="btnCamp" aria-label="投票露營">⛺</button>
       <button class="abtn" id="btnBake" aria-label="一起做蛋糕">🎂</button>
       <button class="abtn" id="btnHike" aria-label="金面山">⛰️</button>
@@ -555,6 +572,13 @@
     <div id="storyBody"></div>
   </div>
 
+  <!-- 呱呱山導覽（v37 邀請＋換場景：這次換他導覽、她糾正） -->
+  <div id="guaguaPanel" class="hidden" role="dialog" aria-label="呱呱山導覽">
+    <h2>🐸 呱呱山導覽</h2>
+    <button id="btnGuaguaClose" aria-label="離開呱呱山">✖</button>
+    <div id="guaguaBody"></div>
+  </div>
+
   <!-- 山頂拍照框（v31：像素場景＋本機選照片預覽，右上 ✖） -->
   <div id="summitPhoto" class="hidden" role="dialog" aria-label="剪刀石山頂拍照框">
     <h2>📸 剪刀石頂 · 一起拍照</h2>
@@ -584,7 +608,7 @@
       maxlength="12" placeholder="密碼" aria-label="密碼">
     <button id="btnUnlock">🔓 開門</button>
     <div class="msg" id="lockMsg"></div>
-    <div class="verpill">v36 · 🐸 研究版：呱呱山導覽</div>
+    <div class="verpill">v37 · 🐸 呱呱山導覽：這次換你導覽</div>
   </div>
 
   <!-- v33 兩人相簿（解密後才有照片，點圖看大圖） -->
@@ -616,9 +640,9 @@
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
     <button id="btnTitleAlbum" class="secondary">📸 兩人相簿</button>
-    <div class="verpill">v36 · 🐸 研究版：呱呱山導覽 · 面板無捲軸</div>
+    <div class="verpill">v37 · 🐸 呱呱山導覽：這次換你導覽</div>
     <button id="btnTitleHelp" class="secondary" aria-expanded="false">玩法說明▸</button>
-    <div id="titleHelp" class="hidden">連線小天地<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山導覽預告；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽（研究版預告）：中央廣場南邊立起呱呱山小丘與搖搖椅——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；後來他自己去逛、學會亂導覽「那棵石頭是水！」被她糾正「那是圍欄！」。v37 實作邀請＋導覽場景，這次換他導覽、她糾正<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——先三隻，小小隻到底算嗎？她說算，三隻都算 ♥</div>
+    <div id="titleHelp" class="hidden">連線小天地<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——先三隻，小小隻到底算嗎？她說算，三隻都算 ♥</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -857,7 +881,7 @@ function tryFish(){
     addFloat("🎣 小湖在地圖下方，站在湖邊按 🎣 邀請對方一起釣（看右上小地圖）",me.x,me.y-128,3000);
     return;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeStory();closeGuagua();
   fishAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(LAKE.x,LAKE.y-LAKE.ry-76,"🎣");
   if(mode==="single"){
@@ -1206,7 +1230,7 @@ function openConcert(){
     addFloat("🥭 海報牆在左上（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   concert.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(POSTER.x,POSTER.y+10,"🥭");
   if(mode==="single"){
@@ -1611,14 +1635,17 @@ function renderWall(){
       "她堅持明信片不能當面給，要收郵票跟印章。去左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景，選顏色貼郵票、確認地址、投郵筒靠緣分等它到。")+
     item("🐢","大綠國王的故事",storyTotal(),
       "守完一集了！國王的潔癖還在，結尾不准幸福快樂——To be continued，請明天繼續鎖定 ♥",
-      "2025-03-26 凌晨睡前兩人輪流編的故事。去右上內側森林按 🐢 邀請對方，兩人同意進森林場景，輪流說故事選卡、另一人接招，守護大綠國王的潔癖。");
+      "2025-03-26 凌晨睡前兩人輪流編的故事。去右上內側森林按 🐢 邀請對方，兩人同意進森林場景，輪流說故事選卡、另一人接招，守護大綠國王的潔癖。")+
+    item("🐸","呱呱志工章",guaguaTotal(),
+      "蓋到章了！這次不用羨慕志工了——他是跟她一起來的，亂導覽也被她糾正回來了 ♥",
+      "他就住在呱呱山對面卻不知道這座山，她在那裡當志工導覽。去中央廣場南邊呱呱山按 🐸 邀請對方，兩人同意進場景，搖搖椅等集合、兩把傘打開，這次換他導覽、她糾正。");
   $("wallNote").textContent=(mode==="host"||mode==="guest")
     ?"雙人連線：牆上顯示兩人收集的較多者（你這邊海報 ×"+m.poster+"、毛巾 ×"+m.towel+"；對方海報 ×"+partnerCollection.poster+"、毛巾 ×"+partnerCollection.towel+"）♥"
     :"收集存在這台裝置；雙人連線時會跟對方同步牆上的數量 ♥";
 }
 function openWall(){
   if(concert.phase!=="idle"||storyScene||postScene||postAct.phase==="invite"||calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite")return;
-  closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   stagePair(WALL.x,WALL.y+10,"🖼️");
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
@@ -1766,7 +1793,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊（看右上小地圖），站在架旁按 📅 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   calAct.pendingReturn={x:me.x,y:me.y};
   stagePair(CAL.x,CAL.y+20,"📅");
   if(mode==="single"){
@@ -1783,7 +1810,7 @@ function openCalendar(){
   return true;
 }
 function enterCalScene(){
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   ensureCalDate();
   calAct.returnMe=calAct.pendingReturn||{x:me.x,y:me.y};
   calAct.pendingReturn=null;
@@ -2456,7 +2483,7 @@ function openDiary(){
     addFloat("📓 日記本在中央長椅旁（看右上小地圖），站在旁邊按 📓 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   diaryAct.pendingReturn={x:me.x,y:me.y};
   stagePair(DIARY.x,DIARY.y,"📓");
   if(mode==="single"){
@@ -2473,7 +2500,7 @@ function openDiary(){
   return true;
 }
 function enterDiaryScene(){
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   diaryAct.returnMe=diaryAct.pendingReturn||{x:me.x,y:me.y};
   diaryAct.pendingReturn=null;
   diaryAct.returnPartner={x:partner.x,y:partner.y};
@@ -3032,7 +3059,7 @@ function openPostcard(){
     addFloat("📮 郵筒在左下（看右上小地圖），站在郵筒旁按 📮 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   postAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(MAILBOX.x,MAILBOX.y,"📮");
   if(mode==="single"){
@@ -3048,7 +3075,7 @@ function openPostcard(){
   return true;
 }
 function enterPostScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   postAct.returnMe=postAct.pendingReturn||{x:me.x,y:me.y};
   postAct.pendingReturn=null;
   postAct.returnPartner={x:partner.x,y:partner.y};
@@ -3656,7 +3683,7 @@ function openCar(){
     addFloat("🚗 灰灰的車在上方（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   stagePair(CAR.x,CAR.y+30,"🚗");
   if(mode==="single"){
     partner.bubble="好啦，這次坐副駕 🚗♥";partner.bubbleUntil=performance.now()+3200;
@@ -4008,7 +4035,7 @@ function openTrip(){
     addFloat("🚂 嘉義火車站在右下（看右上小地圖），站在站前按 🚂 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   tripAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(TRAIN.x,TRAIN.y+6,"🚂");
   if(mode==="single"){
@@ -4025,7 +4052,7 @@ function openTrip(){
   return true;
 }
 function enterTripScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   tripAct.returnMe=tripAct.pendingReturn||{x:me.x,y:me.y};
   tripAct.pendingReturn=null;
   tripAct.returnPartner={x:partner.x,y:partner.y};
@@ -4413,7 +4440,7 @@ function openHike(){
     addFloat("⛰️ 金面山登山口在左上內側（看右上小地圖），站在登山口按 ⛰️ 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   hikeAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(MOUNT.x,MOUNT.y+10,"⛰️");
   if(mode==="single"){
@@ -4430,7 +4457,7 @@ function openHike(){
   return true;
 }
 function enterHikeScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   hikeAct.returnMe=hikeAct.pendingReturn||{x:me.x,y:me.y};
   hikeAct.pendingReturn=null;
   hikeAct.returnPartner={x:partner.x,y:partner.y};
@@ -4939,7 +4966,7 @@ function openBake(){
     addFloat("🎂 做蛋糕桌在左下內側（看右上小地圖），站在桌旁按 🎂 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();
   bakeAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(BAKE.x,BAKE.y+10,"🎂");
   if(mode==="single"){
@@ -4955,7 +4982,7 @@ function openBake(){
   return true;
 }
 function enterBakeScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();
   bakeAct.returnMe=bakeAct.pendingReturn||{x:me.x,y:me.y};
   bakeAct.pendingReturn=null;
   bakeAct.returnPartner={x:partner.x,y:partner.y};
@@ -5517,7 +5544,7 @@ function openCamp(){
     addFloat("⛺ 投票露營帳篷在右下內側（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
   stagePair(CAMP.x,CAMP.y+10,"⛺");
   if(mode==="single"){
     partner.bubble="好啦，一起去露營 ⛺♥";partner.bubbleUntil=performance.now()+3200;
@@ -6690,16 +6717,394 @@ function drawStory(now){
    站點接力、搖搖椅等集合、帶傘判定。 */
 const GUAGUA={x:880,y:830};
 function nearGuagua(c){return Math.hypot(c.x-GUAGUA.x,c.y-(GUAGUA.y+30))<115;}
-let wasNearGuagua=false;
+let wasNearGuagua=false,guaguaOpen=false,partnerGuaguaCount=0;
+/* v37 邀請＋呱呱山導覽場景：搖搖椅等集合（他太早出門、特地回去
+   拿傘怕她沒帶，結果她有帶——兩把傘都打開才算集合），接著 4 站
+   換他導覽：他選正經版／亂講版，她判定——亂講她糾正得糾正章，
+   講對她誇「現在真的會導覽了」。糾正權永遠在她那邊；結尾蓋
+   呱呱志工章，這次他不用羨慕志工了，因為他是跟她一起來的。 */
+let guaguaScene=false;
+const guaguaAct={phase:"idle",inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,pendingReturn:null};
+const GUAGUA_STOPS=[
+  {name:"登山口",icon:"🐸",x:150,
+   serious:"這裡就是呱呱山登山口，我家就在對面！",
+   silly:"這座山我住對面這麼久，第一次知道它存在！",
+   correct:"這麼近你也不知道？😂",praise:"現在真的會導覽了 ♥"},
+  {name:"圍欄與石頭",icon:"🪨",x:370,
+   serious:"這是圍欄，旁邊那棵是石頭。",
+   silly:"那棵石頭是水！！！",
+   correct:"那是圍欄！😂",praise:"這次沒亂講，給過 ♥"},
+  {name:"志工小屋",icon:"🏠",x:590,
+   serious:"志工小屋，她在這裡當志工導覽。",
+   silly:"志工一認識就能跟她玩，我羨慕死了！",
+   correct:"羨慕歸羨慕，今天你也來了 ♥",praise:"導覽員本人認證 ♥"},
+  {name:"搖搖椅",icon:"🪑",x:800,
+   serious:"搖搖椅，我坐在這裡等她集合。",
+   silly:"我太早出門，坐到差點白爬了！",
+   correct:"就說你太早出門了 😂",praise:"等到了就好 ♥"}];
+const guagua={phase:"meet",station:0,pending:-1,results:[],
+  umbrella:{zw:false,ml:false},npcNextAt:0,doneAt:0,counted:false};
+function guaguaCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-guagua-count"),10)||0));}catch(e){return 0;}}
+function guaguaTotal(){return Math.max(guaguaCount(),partnerGuaguaCount);}
+function sendGuaguaCount(){send({t:"guagua",phase:"count",count:guaguaCount()});}
+function resetGuaguaRound(){
+  Object.assign(guagua,{phase:"meet",station:0,pending:-1,results:[],
+    umbrella:{zw:false,ml:false},npcNextAt:performance.now()+1400,doneAt:0,counted:false});
+}
+function resetGuagua(){
+  exitGuaguaScene();
+  guaguaAct.phase="idle";guaguaAct.inviteFrom="";guaguaAct.inviteUntil=0;guaguaAct.pendingReturn=null;
+  resetGuaguaRound();partnerGuaguaCount=0;
+}
+function guaguaFloatXY(){return guaguaScene?[480,120]:[GUAGUA.x,GUAGUA.y-104];}
 function guaguaStep(now){
+  if(guaguaAct.phase==="invite"&&now>guaguaAct.inviteUntil){
+    const wasInviter=guaguaAct.inviteFrom===me.who;
+    guaguaAct.phase="idle";guaguaAct.inviteFrom="";guaguaAct.inviteUntil=0;guaguaAct.pendingReturn=null;
+    guaguaOpen=false;$("guaguaPanel").classList.add("hidden");
+    if(wasInviter)addFloat("🐸 邀請逾時，不硬拉人",me.x,me.y-128,2800);
+  }
   const near=nearGuagua(me);
-  if(near&&!wasNearGuagua&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene){
+  if(near&&!wasNearGuagua&&concert.phase==="idle"&&!meteor.on&&!guaguaOpen&&!guaguaScene&&guaguaAct.phase==="idle"&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene){
     me.bubble=me.who==="ml"?"這麼近你也不知道？🐸 這是呱呱山！":"我現在會導覽了哦！那棵石頭是水！！！🐸";
     me.bubbleUntil=now+3400;
-    if(mode==="single"){partner.bubble=me.who==="ml"?"那是圍欄！🐸":"那是圍欄！下次換你帶我去 🐸♥";partner.bubbleUntil=now+3400;}
-    addFloat("🐸 呱呱山導覽預告：v37 換他導覽、她糾正（研究版）",GUAGUA.x,GUAGUA.y-104,4200);
+    if(mode==="single"){partner.bubble="那是圍欄！下次換你帶我去 🐸♥";partner.bubbleUntil=now+3400;}
+    addFloat("🐸 按 🐸 邀請一起導覽呱呱山（已蓋 "+guaguaTotal()+" 次志工章）",GUAGUA.x,GUAGUA.y-104,4200);
   }
   wasNearGuagua=near;
+  // 單人：咪嚕 NPC 補上她的那半（開傘集合／判定糾正或誇獎）
+  if(mode==="single"&&guaguaScene&&guaguaOpen&&now>=guagua.npcNextAt){
+    if(guagua.phase==="meet"&&!guagua.umbrella.ml){guagua.npcNextAt=now+999999;applyGuaguaUmbrella("ml",false);}
+    else if(guagua.phase==="judge"&&guagua.pending>=0){guagua.npcNextAt=now+999999;applyGuaguaJudge(guagua.pending,false);}
+  }
+}
+function openGuagua(){
+  if(!mode)return false;
+  if(guaguaScene||guaguaAct.phase==="invite"){guaguaOpen=true;$("guaguaPanel").classList.remove("hidden");renderGuagua();return true;}
+  if(concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||calScene||diaryScene||bakeScene)return false;
+  if(!nearGuagua(me)){
+    me.bubble="呱呱山在中央廣場南邊 🐸";me.bubbleUntil=performance.now()+2800;
+    addFloat("🐸 呱呱山在中央廣場南邊（看右上小地圖 🐸），站在小丘旁按 🐸 邀請對方",me.x,me.y-128,3000);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
+  guaguaAct.pendingReturn={x:me.x,y:me.y};
+  stagePair(GUAGUA.x,GUAGUA.y,"🐸");
+  if(mode==="single"){
+    partner.bubble="好啦，這次換你導覽，我糾正 🐸♥";partner.bubbleUntil=performance.now()+3200;
+    return enterGuaguaScene();
+  }
+  guaguaAct.phase="invite";guaguaAct.inviteFrom=me.who;guaguaAct.inviteUntil=performance.now()+30000;
+  guaguaOpen=true;
+  me.bubble=me.who==="ml"?"這次換你導覽，我來糾正 🐸":"我現在會導覽了哦，下次換我帶你去 🐸";
+  me.bubbleUntil=performance.now()+3400;
+  $("guaguaPanel").classList.remove("hidden");
+  renderGuagua();
+  send({t:"guagua",phase:"invite"});
+  return true;
+}
+function enterGuaguaScene(){
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+  guaguaAct.returnMe=guaguaAct.pendingReturn||{x:me.x,y:me.y};
+  guaguaAct.pendingReturn=null;
+  guaguaAct.returnPartner={x:partner.x,y:partner.y};
+  guaguaScene=true;guaguaAct.phase="scene";guaguaAct.inviteFrom="";guaguaAct.inviteUntil=0;
+  guaguaOpen=true;floats=[];resetGuaguaRound();
+  charOf("zw").bubble="我先到！坐搖搖椅等妳 🪑";charOf("zw").bubbleUntil=performance.now()+3400;
+  charOf("ml").bubble="就說你太早出門了 😂";charOf("ml").bubbleUntil=performance.now()+3400;
+  spawnHearts(me);spawnHearts(partner);
+  if(mode)$("controls").classList.add("hidden");
+  $("guaguaPanel").classList.remove("hidden");
+  renderGuagua();
+  return true;
+}
+function exitGuaguaScene(){
+  if(guaguaScene){
+    if(guaguaAct.returnMe){me.x=guaguaAct.returnMe.x;me.y=guaguaAct.returnMe.y;}
+    if(mode==="single"&&guaguaAct.returnPartner){partner.x=guaguaAct.returnPartner.x;partner.y=guaguaAct.returnPartner.y;}
+    snapCam();sendPos(true);
+  }
+  guaguaScene=false;guaguaOpen=false;
+  if(guaguaAct.phase==="scene")guaguaAct.phase="idle";
+  guaguaAct.returnMe=null;guaguaAct.returnPartner=null;
+  const p=$("guaguaPanel");if(p)p.classList.add("hidden");
+  if(mode)$("controls").classList.remove("hidden");
+}
+function acceptGuaguaInvite(mine){
+  if(guaguaAct.phase!=="invite")return false;
+  if(mine)send({t:"guagua",phase:"accept"});
+  return enterGuaguaScene();
+}
+function declineGuaguaInvite(mine){
+  if(guaguaAct.phase!=="invite")return false;
+  if(mine)send({t:"guagua",phase:"decline"});
+  const wasInviter=guaguaAct.inviteFrom===me.who;
+  guaguaAct.phase="idle";guaguaAct.inviteFrom="";guaguaAct.inviteUntil=0;guaguaAct.pendingReturn=null;
+  guaguaOpen=false;$("guaguaPanel").classList.add("hidden");
+  addFloat(wasInviter?"🐸 對方先不要，不硬拉，改天再導覽":"🐸 好，改天再一起去呱呱山",me.x,me.y-128,3000);
+  return true;
+}
+function leaveGuagua(mine){
+  if(guaguaAct.phase==="invite")return declineGuaguaInvite(mine);
+  if(!guaguaScene)return false;
+  if(mine)send({t:"guagua",phase:"leave"});
+  exitGuaguaScene();
+  addFloat("🐸 回到大世界原位置 · 呱呱山就在對面",me.x,me.y-128,2600);
+  return true;
+}
+function closeGuagua(){
+  if(guaguaAct.phase==="invite"&&guaguaAct.inviteFrom===me.who)send({t:"guagua",phase:"decline"});
+  else if(guaguaScene)send({t:"guagua",phase:"leave"});
+  if(guaguaAct.phase==="invite"){guaguaAct.phase="idle";guaguaAct.inviteFrom="";guaguaAct.inviteUntil=0;guaguaAct.pendingReturn=null;}
+  exitGuaguaScene();
+}
+function pressGuaguaUmbrella(){
+  if(!guaguaScene||guagua.phase!=="meet"||guagua.umbrella[me.who])return false;
+  return applyGuaguaUmbrella(me.who,true);
+}
+function applyGuaguaUmbrella(who,mine){
+  if(guagua.phase!=="meet"||(who!=="zw"&&who!=="ml")||guagua.umbrella[who])return false;
+  guagua.umbrella[who]=true;
+  const c=charOf(who),now=performance.now();
+  c.bubble=who==="zw"?"我特地回去拿傘了，怕妳沒帶 ☂️":"我也有帶啦 ☂️♥";
+  c.bubbleUntil=now+3200;
+  if(mine)send({t:"guagua",phase:"umbrella"});
+  if(guagua.umbrella.zw&&guagua.umbrella.ml){
+    guagua.phase="guide";guagua.station=0;guagua.pending=-1;
+    addFloat("🐸 兩把傘都打開了，集合完成！這次換他導覽",...guaguaFloatXY(),3800);
+    charOf("zw").bubble="我現在會導覽了哦！🐸";charOf("zw").bubbleUntil=now+3400;
+    charOf("ml").bubble="好，我聽你導，亂講我糾正 😏";charOf("ml").bubbleUntil=now+3400;
+    spawnHearts(me);spawnHearts(partner);
+  }
+  if(guaguaOpen)renderGuagua();
+  return true;
+}
+function pressGuaguaGuide(choice){
+  if(!guaguaScene||guagua.phase!=="guide"||me.who!=="zw")return false;
+  return applyGuaguaGuide(choice,true);
+}
+function applyGuaguaGuide(choice,mine){
+  if(guagua.phase!=="guide"||(choice!==0&&choice!==1))return false;
+  const stop=GUAGUA_STOPS[guagua.station];if(!stop)return false;
+  guagua.pending=choice;guagua.phase="judge";
+  guagua.npcNextAt=performance.now()+1300;
+  const zw=charOf("zw");
+  zw.bubble=choice===0?stop.serious:stop.silly;
+  zw.bubbleUntil=performance.now()+3800;
+  if(mine)send({t:"guagua",phase:"guide",station:guagua.station,choice:choice});
+  if(guaguaOpen)renderGuagua();
+  return true;
+}
+function pressGuaguaJudge(choice){
+  if(!guaguaScene||guagua.phase!=="judge"||me.who!=="ml")return false;
+  return applyGuaguaJudge(choice,true);
+}
+function applyGuaguaJudge(choice,mine){
+  if(guagua.phase!=="judge"||guagua.pending<0||(choice!==0&&choice!==1))return false;
+  const stop=GUAGUA_STOPS[guagua.station];if(!stop)return false;
+  const ml=charOf("ml"),now=performance.now();
+  if(mine)send({t:"guagua",phase:"judge",station:guagua.station,choice:choice});
+  if(choice!==guagua.pending){
+    ml.bubble=guagua.pending===1?"欸，他剛剛是亂講的啦，要糾正！😂":"欸，他這次講對了，要誇他！♥";
+    ml.bubbleUntil=now+3200;
+    addFloat("🐸 判定反了——亂講要糾正，講對要誇獎",...guaguaFloatXY(),3000);
+    if(guaguaOpen)renderGuagua();
+    return true;
+  }
+  guagua.results[guagua.station]=choice===1?"correct":"praise";
+  ml.bubble=choice===1?stop.correct:stop.praise;
+  ml.bubbleUntil=now+3600;
+  charOf("zw").bubble=choice===1?"被糾正了…下站我認真 😅":"被誇了！我真的會導覽 ♥";
+  charOf("zw").bubbleUntil=now+3200;
+  spawnHearts(ml);
+  guagua.station++;guagua.pending=-1;
+  if(guagua.station>=GUAGUA_STOPS.length){
+    guagua.phase="done";guagua.doneAt=now;
+    if(!guagua.counted){
+      guagua.counted=true;
+      try{localStorage.setItem("zwml-guagua-count",String(guaguaCount()+1));}catch(e){}
+    }
+    addFloat("🐸 呱呱志工章蓋好了！（共 "+guaguaTotal()+" 次）",...guaguaFloatXY(),4500);
+    charOf("zw").bubble="這次不用羨慕志工了 ♥";charOf("zw").bubbleUntil=now+4200;
+    charOf("ml").bubble="因為你是跟我一起來的 🐸♥";charOf("ml").bubbleUntil=now+4200;
+    spawnHearts(me);spawnHearts(partner);
+    sendGuaguaCount();
+  }else{
+    guagua.phase="guide";
+    addFloat("🐸 下一站："+GUAGUA_STOPS[guagua.station].icon+" "+GUAGUA_STOPS[guagua.station].name,...guaguaFloatXY(),3000);
+  }
+  if(guaguaOpen)renderGuagua();
+  return true;
+}
+function nextGuagua(){
+  if(guagua.phase!=="done")return false;
+  if(performance.now()-guagua.doneAt<800)return false;
+  resetGuaguaRound();
+  charOf("zw").bubble="再導覽一次，我先去搖搖椅等妳 🪑";charOf("zw").bubbleUntil=performance.now()+3200;
+  send({t:"guagua",phase:"new"});
+  if(guaguaOpen)renderGuagua();
+  return true;
+}
+function renderGuagua(){
+  const body=$("guaguaBody");
+  if(guaguaAct.phase==="invite"){
+    if(guaguaAct.inviteFrom===me.who){
+      body.innerHTML='<p id="guaguaStatus">邀請已送出，等'+partner.name+'接受…\n兩人都同意才一起進呱呱山場景，拒絕不硬拉 🐸</p>'+
+        '<button class="guaguaWide" id="btnGuaguaCancel">取消邀請</button>';
+      $("btnGuaguaCancel").onclick=()=>declineGuaguaInvite(true);
+    }else{
+      body.innerHTML='<p id="guaguaStatus">'+partner.name+'邀請你一起導覽呱呱山 🐸\n接受就一起進場景：搖搖椅等集合、兩把傘都打開，這次換他導覽 4 站、她判定糾正或誇獎。</p>'+
+        '<div class="guaguaGrid"><button class="guaguaBtn main" id="btnGuaguaAccept">接受，一起去 ♥</button>'+
+        '<button class="guaguaBtn" id="btnGuaguaDecline">先不要</button></div>';
+      $("btnGuaguaAccept").onclick=()=>acceptGuaguaInvite(true);
+      $("btnGuaguaDecline").onclick=()=>declineGuaguaInvite(true);
+    }
+    return;
+  }
+  const board='<div class="guaguaBoard">'+GUAGUA_STOPS.map((st,i)=>{
+    const cls=guagua.phase==="done"||i<guagua.station?"done":i===guagua.station&&(guagua.phase==="guide"||guagua.phase==="judge")?"now":"";
+    const mark=guagua.results[i]==="correct"?"糾正章":guagua.results[i]==="praise"?"誇獎章":"";
+    return '<span class="stop '+cls+'">'+st.icon+" "+st.name+(mark?" · "+mark:"")+"</span>";
+  }).join("")+"</div>";
+  let status="",html=board;
+  if(guagua.phase==="done"){
+    const corr=guagua.results.filter(r=>r==="correct").length;
+    status="導覽結束，呱呱志工章蓋好了 🐸♥\n糾正章 "+corr+" · 誇獎章 "+(GUAGUA_STOPS.length-corr)+"（共導覽 "+guaguaTotal()+" 次）\n這次他不用羨慕志工了，因為他是跟她一起來的。";
+    html+='<button id="btnGuaguaNext" class="guaguaWide main">再導覽一次 🐸</button>';
+  }else if(guagua.phase==="meet"){
+    status="集合中：他太早出門，坐在搖搖椅等她 🪑\n哲瑋傘 "+(guagua.umbrella.zw?"☂️ 開了":"還沒開")+" · 咪嚕傘 "+(guagua.umbrella.ml?"☂️ 開了":"還沒開")+"\n兩把傘都打開才算集合完成。";
+    if(!guagua.umbrella[me.who])
+      html+='<button id="btnGuaguaUmbrella" class="guaguaWide main">'+
+        (me.who==="zw"?"我特地回去拿傘了 ☂️":"我也有帶傘 ☂️")+"</button>";
+    else html+='<p id="guaguaStatus2">你的傘開了，等對方也打開 ☂️</p>';
+  }else if(guagua.phase==="guide"){
+    const stop=GUAGUA_STOPS[guagua.station];
+    status="第 "+(guagua.station+1)+" 站 "+stop.icon+" "+stop.name+"\n"+
+      (me.who==="zw"?"換你導覽：選正經版，還是亂講版？（亂講會被她糾正）":"等他導覽這一站…他亂講的話，糾正權在妳這邊 😏");
+    if(me.who==="zw")html+='<div class="guaguaGrid">'+
+      '<button class="guaguaBtn main" data-gguide="0">正經導覽</button>'+
+      '<button class="guaguaBtn" data-gguide="1">亂講一下 😏</button></div>';
+  }else if(guagua.phase==="judge"){
+    const stop=GUAGUA_STOPS[guagua.station];
+    status="第 "+(guagua.station+1)+" 站 "+stop.icon+" "+stop.name+"，他剛剛說：\n「"+(guagua.pending===0?stop.serious:stop.silly)+"」\n"+
+      (me.who==="ml"?"換妳判定：亂講就糾正，講對就誇他。":"等她判定…糾正權永遠在她那邊 🐸");
+    if(me.who==="ml")html+='<div class="guaguaGrid">'+
+      '<button class="guaguaBtn main" data-gjudge="0">誇他：會導覽了 ♥</button>'+
+      '<button class="guaguaBtn" data-gjudge="1">糾正他！</button></div>';
+  }
+  if(guaguaScene)html+='<button id="btnGuaguaLeave" class="guaguaWide secondary">離開呱呱山，回大世界</button>';
+  html='<p id="guaguaStatus"></p>'+html+
+    '<p id="guaguaNote">他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽；這次換他導覽、她糾正。已蓋 '+guaguaTotal()+' 次呱呱志工章 🐸</p>';
+  body.innerHTML=html;
+  $("guaguaStatus").textContent=status;
+  document.querySelectorAll("[data-gguide]").forEach(b=>b.onclick=()=>pressGuaguaGuide(+b.dataset.gguide));
+  document.querySelectorAll("[data-gjudge]").forEach(b=>b.onclick=()=>pressGuaguaJudge(+b.dataset.gjudge));
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnGuaguaUmbrella",pressGuaguaUmbrella);
+  bind("btnGuaguaNext",nextGuagua);
+  bind("btnGuaguaLeave",()=>leaveGuagua(true));
+}
+function drawGuaguaScene(now){
+  const sky=ctx.createLinearGradient(0,0,0,640);
+  sky.addColorStop(0,"#7ec3f0");sky.addColorStop(.55,"#cfe8f7");sky.addColorStop(1,"#e8f5e0");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,960,640);
+  ctx.fillStyle="#fff6c9";ctx.beginPath();ctx.arc(864,74,30,0,7);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.9)";
+  [[150,80],[430,56],[700,96]].forEach((c,i)=>{
+    const cx=c[0]+Math.sin(now/2400+i)*14;
+    ctx.beginPath();ctx.ellipse(cx,c[1],54,17,0,0,7);ctx.ellipse(cx+34,c[1]+4,38,13,0,0,7);ctx.fill();});
+  // 對面的家（他住的地方就在呱呱山對面）
+  ctx.fillStyle="#f3e2c7";ctx.fillRect(28,300,96,74);
+  ctx.fillStyle="#8a5a3a";ctx.beginPath();ctx.moveTo(18,300);ctx.lineTo(76,262);ctx.lineTo(134,300);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#5a4230";ctx.fillRect(64,332,24,42);
+  ctx.font="bold 12px sans-serif";ctx.textAlign="center";ctx.fillStyle="#5a4230";
+  ctx.fillText("他家就在對面",76,392);
+  // 山坡＋步道（4 站沿坡往上）
+  ctx.fillStyle="#2a7a5b";ctx.beginPath();
+  ctx.moveTo(0,640);ctx.lineTo(0,470);ctx.quadraticCurveTo(480,300,960,210);ctx.lineTo(960,640);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#357a59";ctx.beginPath();
+  ctx.moveTo(0,640);ctx.lineTo(0,540);ctx.quadraticCurveTo(520,400,960,330);ctx.lineTo(960,640);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#c9b078";ctx.lineWidth=34;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(70,560);ctx.quadraticCurveTo(480,420,890,300);ctx.stroke();
+  ctx.strokeStyle="rgba(90,66,48,.35)";ctx.lineWidth=3;ctx.setLineDash([4,26]);
+  ctx.beginPath();ctx.moveTo(70,560);ctx.quadraticCurveTo(480,420,890,300);ctx.stroke();ctx.setLineDash([]);
+  // 樹
+  [[210,430],[520,340],[760,270],[90,500],[880,380]].forEach(t=>{
+    ctx.fillStyle="#5a4230";ctx.fillRect(t[0]-5,t[1],10,30);
+    ctx.fillStyle="#1f4d38";ctx.beginPath();ctx.arc(t[0],t[1]-20,30,0,7);ctx.fill();
+    ctx.fillStyle="#2a6449";ctx.beginPath();ctx.arc(t[0]-12,t[1]-30,20,0,7);ctx.fill();});
+  // 志工小屋（第 3 站）＋旗
+  ctx.fillStyle="#f3e2c7";ctx.fillRect(548,196,92,62);
+  ctx.fillStyle="#b8543f";ctx.beginPath();ctx.moveTo(538,196);ctx.lineTo(594,162);ctx.lineTo(650,196);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#5a4230";ctx.fillRect(582,222,24,36);
+  ctx.fillStyle="#ffe9a8";ctx.fillRect(558,210,16,16);ctx.fillRect(616,210,16,16);
+  ctx.strokeStyle="#5a4230";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(594,162);ctx.lineTo(594,132);ctx.stroke();
+  ctx.fillStyle="#3f9a72";ctx.beginPath();
+  ctx.moveTo(594,132);ctx.lineTo(632,140+Math.sin(now/300)*2);ctx.lineTo(594,150);ctx.closePath();ctx.fill();
+  // 圍欄與石頭（第 2 站：那棵石頭是水／那是圍欄）
+  ctx.strokeStyle="#8a5a3a";ctx.lineWidth=6;ctx.lineCap="round";
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(316+i*30,392);ctx.lineTo(316+i*30,348);ctx.stroke();}
+  ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(308,362);ctx.lineTo(444,362);ctx.moveTo(308,380);ctx.lineTo(444,380);ctx.stroke();
+  ctx.fillStyle="#9aa3ad";ctx.beginPath();ctx.ellipse(472,384,34,24,0,0,7);ctx.fill();
+  ctx.fillStyle="#b8c0c9";ctx.beginPath();ctx.ellipse(460,374,18,12,-.4,0,7);ctx.fill();
+  // 搖搖椅（第 4 站／集合點）＋呱呱招牌（登山口）
+  const rock=Math.sin(now/650)*0.06;
+  ctx.save();ctx.translate(812,318);ctx.rotate(rock);
+  ctx.strokeStyle="#a9744a";ctx.lineWidth=6;
+  ctx.beginPath();ctx.moveTo(-34,14);ctx.quadraticCurveTo(0,28,40,14);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-22,10);ctx.lineTo(-30,-42);ctx.moveTo(-22,4);ctx.lineTo(28,4);
+  ctx.moveTo(20,4);ctx.lineTo(20,14);ctx.moveTo(-16,4);ctx.lineTo(-16,14);ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle="#5a4230";ctx.fillRect(126,470,9,58);
+  ctx.fillStyle="#8a5a3a";ctx.beginPath();ctx.roundRect(82,424,104,48,8);ctx.fill();
+  ctx.strokeStyle="#5a4230";ctx.lineWidth=2.5;ctx.stroke();
+  ctx.font="26px sans-serif";ctx.fillText("🐸",108,456);
+  ctx.font="bold 16px sans-serif";ctx.fillStyle="#fff3d6";ctx.fillText("呱呱山",150,446);
+  ctx.font="bold 11px sans-serif";ctx.fillStyle="#ffd9a8";ctx.fillText("登山口",150,464);
+  // 站點標記（完成蓋章、目前站亮起）
+  GUAGUA_STOPS.forEach((st,i)=>{
+    const sx=st.x,sy=560-(st.x-70)*0.32;
+    const done=guagua.phase==="done"||i<guagua.station;
+    const isNow=i===guagua.station&&(guagua.phase==="guide"||guagua.phase==="judge");
+    ctx.fillStyle=done?"#3f9a72":isNow?"#ffd166":"rgba(20,28,51,.75)";
+    ctx.beginPath();ctx.arc(sx,sy-64,isNow?17+Math.sin(now/300)*2:15,0,7);ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();
+    ctx.font="bold 15px sans-serif";ctx.fillStyle=done?"#fff":isNow?"#5a3a08":"#fff";ctx.fillText(done?"✓":String(i+1),sx,sy-58);
+    ctx.font="bold 12.5px sans-serif";
+    const label=st.name+(guagua.results[i]==="correct"?" · 糾正章":guagua.results[i]==="praise"?" · 誇獎章":"");
+    const w=ctx.measureText(label).width+16;
+    ctx.fillStyle="rgba(20,28,51,.82)";ctx.beginPath();ctx.roundRect(sx-w/2,sy-44,w,20,10);ctx.fill();
+    ctx.fillStyle=done?"#b8f0d0":"#fff3d6";ctx.fillText(label,sx,sy-30);
+  });
+  // 兩人位置：集合在搖搖椅旁，導覽時站在目前站面對面，他指、她判定
+  const zw=charOf("zw"),ml=charOf("ml");
+  let zx,zy,mx,my;
+  if(guagua.phase==="meet"){zx=772;zy=352;mx=856;my=352;}
+  else if(guagua.phase==="done"){zx=430;zy=452;mx=530;my=452;}
+  else{const st=GUAGUA_STOPS[guagua.station];const sy=560-(st.x-70)*0.32;zx=st.x-46;zy=sy+16;mx=st.x+46;my=sy+16;}
+  const bobZ=guagua.phase==="judge"?Math.abs(Math.sin(now/280))*4:0;
+  drawChar(Object.assign({},zw,{x:zx,y:zy-bobZ,dir:"right",moving:false}),now);
+  drawChar(Object.assign({},ml,{x:mx,y:my,dir:"left",moving:false}),now);
+  ctx.font="26px sans-serif";
+  if(guagua.umbrella.zw)ctx.fillText("☂️",zx-30,zy-64+Math.sin(now/500)*2);
+  if(guagua.umbrella.ml)ctx.fillText("☂️",mx+30,my-64+Math.cos(now/520)*2);
+  if(guagua.phase==="guide"||guagua.phase==="judge")ctx.fillText("🐸",zx+34,zy-58+Math.abs(Math.sin(now/420))*4);
+  if(guagua.phase==="done"){
+    ctx.save();ctx.translate(480,250);ctx.rotate(-.08);
+    ctx.strokeStyle="#3f9a72";ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,74,0,7);ctx.stroke();
+    ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,62,0,7);ctx.stroke();
+    ctx.font="44px sans-serif";ctx.fillText("🐸",0,-2);
+    ctx.font="bold 17px sans-serif";ctx.fillStyle="#2a6b4f";ctx.fillText("呱呱志工",0,34);
+    ctx.restore();
+  }
+  const label=guagua.phase==="done"?"🐸 呱呱志工章蓋好了 · 這次是跟她一起來的 ♥":
+    guagua.phase==="meet"?"🪑 搖搖椅等集合 · 兩把傘都打開才出發":
+    guagua.phase==="judge"?"🐸 她判定中：亂講糾正、講對誇獎":
+    "🐸 這次換他導覽 · 第 "+(guagua.station+1)+" 站 "+GUAGUA_STOPS[guagua.station].name;
+  ctx.font="bold 16px sans-serif";
+  const tw=ctx.measureText(label).width+28;
+  ctx.fillStyle="rgba(20,28,51,.85)";ctx.beginPath();ctx.roundRect(480-tw/2,36,tw,30,15);ctx.fill();
+  ctx.fillStyle="#d8f5e6";ctx.fillText(label,480,57);
 }
 function drawGuagua(now){
   const x=GUAGUA.x,y=GUAGUA.y;
@@ -6725,7 +7130,7 @@ function drawGuagua(now){
   ctx.strokeStyle="#5a4230";ctx.lineWidth=2.5;ctx.stroke();
   ctx.font="26px sans-serif";ctx.textAlign="center";ctx.fillText("🐸",x-116,y-14);
   ctx.font="bold 15px sans-serif";ctx.fillStyle="#fff3d6";ctx.fillText("呱呱山",x-76,y-26);
-  ctx.font="bold 10.5px sans-serif";ctx.fillStyle="#ffd9a8";ctx.fillText("導覽預告",x-76,y-10);
+  ctx.font="bold 10.5px sans-serif";ctx.fillStyle="#ffd9a8";ctx.fillText("換你導覽",x-76,y-10);
   // 搖搖椅（他坐在這裡等她）＋傘（他特地回去拿的，她也有帶）
   const rock=Math.sin(now/650)*0.06;
   ctx.save();ctx.translate(x+92,y+42);ctx.rotate(rock);
@@ -6736,7 +7141,7 @@ function drawGuagua(now){
   ctx.restore();
   ctx.font="24px sans-serif";ctx.fillText("☂️",x+128,y+18+Math.sin(now/500)*2);
   ctx.font="20px sans-serif";ctx.fillText("🐸",x-52,y+52+Math.abs(Math.sin(now/420))*4);
-  const label="🐸 呱呱山導覽預告 · 這麼近你也不知道？（v37 實作）";
+  const label="🐸 呱呱山 · 按 🐸 邀請一起導覽（已蓋 "+guaguaTotal()+" 次志工章）";
   ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
   const w=ctx.measureText(label).width+18;
   ctx.fillStyle="rgba(20,28,51,.82)";
@@ -6744,7 +7149,7 @@ function drawGuagua(now){
   ctx.fillStyle="#d8f5e6";ctx.fillText(label,x,y+87);
 }
 function drawMinimap(W,H){
-  if(!mode||concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene)return;
+  if(!mode||concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene)return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
   ctx.fillStyle="rgba(20,28,51,.78)";
   ctx.beginPath();ctx.roundRect(x-4,y-4,mw+8,mh+8,10);ctx.fill();
@@ -6762,15 +7167,15 @@ function drawMinimap(W,H){
 }
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
-  const inScene=campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||concertScene;
+  const inScene=campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||concertScene;
   const scale=inScene?Math.min(W/VIEW.w,H/VIEW.h):Math.max(W/worldView.w,H/worldView.h);
   const ox=inScene?(W-VIEW.w*scale)/2:(W-worldView.w*scale)/2;
   /* 直式場景置中在面板上方區域，不留一大片黑空 */
   const oy=inScene?(H>W?Math.max(48,(H*0.70-VIEW.h*scale)/2):(H-VIEW.h*scale)/2):(H-worldView.h*scale)/2;
   const bgG=ctx.createLinearGradient(0,0,0,H);bgG.addColorStop(0,"#1b2440");bgG.addColorStop(.55,"#22355c");bgG.addColorStop(1,"#1d3a2e");ctx.fillStyle=bgG;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
-  if(campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene){
-    if(carScene)drawCarScene(now);else if(fishScene)drawFishScene(now);else if(tripScene)drawTripScene(now);else if(hikeScene)drawHikeScene(now);else if(storyScene)drawStoryScene(now);else if(postScene)drawPostScene(now);else if(bakeScene)drawBakeScene(now);else if(calScene)drawCalScene(now);else if(diaryScene)drawDiaryScene(now);else drawCampScene(now);
+  if(campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene){
+    if(carScene)drawCarScene(now);else if(fishScene)drawFishScene(now);else if(tripScene)drawTripScene(now);else if(hikeScene)drawHikeScene(now);else if(storyScene)drawStoryScene(now);else if(postScene)drawPostScene(now);else if(bakeScene)drawBakeScene(now);else if(calScene)drawCalScene(now);else if(diaryScene)drawDiaryScene(now);else if(guaguaScene)drawGuaguaScene(now);else drawCampScene(now);
     floats=floats.filter(f=>now<f.until);
     floats.forEach(f=>{
       ctx.font="bold 16px sans-serif";ctx.textAlign="center";
@@ -7077,7 +7482,7 @@ dpad.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId)){acti
 dpad.addEventListener("contextmenu",e=>e.preventDefault());
 
 function inputVector(){
-  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||tripScene||tripAct.phase==="invite"||hikeOpen||hikeScene||hikeAct.phase==="invite"||bakeOpen||campOpen||campScene||carScene||fishScene||fishAct.phase==="invite"||storyOpen||storyScene||storyAct.phase==="invite"||postScene||postAct.phase==="invite"||calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite"||concert.phase!=="idle")return{x:0,y:0};
+  if(wardrobeOpen||wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||tripScene||tripAct.phase==="invite"||hikeOpen||hikeScene||hikeAct.phase==="invite"||bakeOpen||campOpen||campScene||carScene||fishScene||fishAct.phase==="invite"||storyOpen||storyScene||storyAct.phase==="invite"||postScene||postAct.phase==="invite"||calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite"||guaguaScene||guaguaAct.phase==="invite"||concert.phase!=="idle")return{x:0,y:0};
   let x=touchDir.x,y=touchDir.y;
   if(keys["arrowleft"]||keys["a"])x=-1;
   if(keys["arrowright"]||keys["d"])x=1;
@@ -7116,7 +7521,7 @@ function loop(now){
     guaguaStep(now);
     fishStep(now);
     concertStep(now,dt);
-    if(mode==="single"&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene)npcStep(now,dt);
+    if(mode==="single"&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene&&!guaguaScene)npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
   }
   drawScene(now);
@@ -7127,7 +7532,7 @@ requestAnimationFrame(loop);
 function npcStep(now,dt){
   // 單人模式：咪嚕 NPC 慢慢逛；釣魚改邀請＋湖邊場景後，她在場景內陪釣（fishStep）
   // 活動演出／面板開啟時 NPC 站好陪演，不亂走
-  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||tripScene||tripAct.phase==="invite"||hikeOpen||bakeOpen||campOpen||campScene||carScene||fishAct.phase==="invite"||storyOpen||storyScene||storyAct.phase==="invite"||postScene||postAct.phase==="invite"||calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite"||meteor.on){partner.moving=false;return;}
+  if(wallOpen||calOpen||diaryOpen||postOpen||carOpen||tripOpen||tripScene||tripAct.phase==="invite"||hikeOpen||bakeOpen||campOpen||campScene||carScene||fishAct.phase==="invite"||storyOpen||storyScene||storyAct.phase==="invite"||postScene||postAct.phase==="invite"||calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite"||guaguaScene||guaguaAct.phase==="invite"||meteor.on){partner.moving=false;return;}
   const d=Math.hypot(me.x-partner.x,me.y-partner.y);
   if(d<90){partner.moving=false;partner.dir=me.x<partner.x?"left":"right";return;}
   if(!npcTarget||Math.hypot(npcTarget.x-partner.x,npcTarget.y-partner.y)<12||d>520){
@@ -7194,7 +7599,7 @@ function drawPreview(){
 }
 let previewTimer=null;
 function openWardrobe(who){
-  if(mode){closeFish();closeStory();}
+  if(mode){closeFish();closeStory();closeGuagua();}
   wardrobeWho=canDress(who||me.who)?(who||me.who):me.who;
   wardrobeOpen=true;
   $("wardrobe").classList.remove("hidden");
@@ -7234,7 +7639,7 @@ function setupConn(c,isHost){
     }
     me.y=partner.y=WORLD.h/2;
     snapCam();
-    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
     send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();sendCampCounts();sendStoryCount();
     sendPos(true);
@@ -7243,7 +7648,7 @@ function setupConn(c,isHost){
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();
+    connected=false;resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -7357,7 +7762,7 @@ function onData(d){
   }else if(d.t==="diary"){
     const pageOk=Number.isInteger(d.page)&&d.page===diary.page;
     if(d.phase==="invite"&&diaryAct.phase==="idle"&&!diaryScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+      closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
       diaryAct.phase="invite";diaryAct.inviteFrom=partner.who;diaryAct.inviteUntil=performance.now()+30000;
       diaryAct.pendingReturn={x:me.x,y:me.y};
       diaryOpen=true;$("diaryPanel").classList.remove("hidden");renderDiary();
@@ -7394,9 +7799,35 @@ function onData(d){
         myHold:false,partnerHold:false,holdSince:0,booksDone:false});
       if(diaryOpen)renderDiary();
     }
+  }else if(d.t==="guagua"){
+    if(d.phase==="invite"&&guaguaAct.phase==="idle"&&!guaguaScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!diaryScene&&diaryAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
+      guaguaAct.phase="invite";guaguaAct.inviteFrom=partner.who;guaguaAct.inviteUntil=performance.now()+30000;
+      guaguaAct.pendingReturn={x:me.x,y:me.y};
+      guaguaOpen=true;$("guaguaPanel").classList.remove("hidden");renderGuagua();
+      partner.bubble=partner.who==="ml"?"這次換你導覽，我來糾正 🐸":"我現在會導覽了哦，下次換我帶你去 🐸";
+      partner.bubbleUntil=performance.now()+3400;
+      addFloat("🐸 "+partner.name+"邀請你一起導覽呱呱山",me.x,me.y-128,3600);
+    }else if(d.phase==="accept"&&guaguaAct.phase==="invite"&&guaguaAct.inviteFrom===me.who){acceptGuaguaInvite(false);}
+    else if(d.phase==="decline"&&guaguaAct.phase==="invite"){declineGuaguaInvite(false);}
+    else if(d.phase==="leave"&&guaguaScene){leaveGuagua(false);}
+    else if(d.phase==="count"){
+      partnerGuaguaCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(guaguaOpen)renderGuagua();if(wallOpen)renderWall();
+    }else if(d.phase==="umbrella"&&guaguaScene&&guagua.phase==="meet"){
+      applyGuaguaUmbrella(partner.who,false);
+    }else if(d.phase==="guide"&&guaguaScene&&partner.who==="zw"&&guagua.phase==="guide"&&
+        Number.isInteger(d.station)&&d.station===guagua.station&&(d.choice===0||d.choice===1)){
+      applyGuaguaGuide(d.choice,false);
+    }else if(d.phase==="judge"&&guaguaScene&&partner.who==="ml"&&guagua.phase==="judge"&&
+        Number.isInteger(d.station)&&d.station===guagua.station&&(d.choice===0||d.choice===1)){
+      applyGuaguaJudge(d.choice,false);
+    }else if(d.phase==="new"&&guaguaScene&&guagua.phase==="done"){
+      resetGuaguaRound();if(guaguaOpen)renderGuagua();
+    }
   }else if(d.t==="postcard"){
     if(d.phase==="invite"&&postAct.phase==="idle"&&!postScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
       postAct.phase="invite";postAct.inviteFrom=partner.who;postAct.inviteUntil=performance.now()+30000;
       postAct.pendingReturn={x:me.x,y:me.y};
       postOpen=true;$("postPanel").classList.remove("hidden");renderPostcard();
@@ -7445,7 +7876,7 @@ function onData(d){
       partnerCarCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(carOpen)renderCar();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&car.phase==="idle"&&!carScene&&concert.phase==="idle"&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeStory();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeStory();closeGuagua();
       car.phase="invite";car.inviteFrom=partner.who;car.inviteUntil=performance.now()+30000;car.note="";
       carOpen=true;$("carPanel").classList.remove("hidden");renderCar();
       partner.bubble="一起坐副駕嘛 🚗";partner.bubbleUntil=performance.now()+3600;
@@ -7474,7 +7905,7 @@ function onData(d){
       partnerTripCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(tripOpen&&tripAct.phase!=="invite")renderTrip();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&tripAct.phase==="idle"&&!tripScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
       tripAct.phase="invite";tripAct.inviteFrom=partner.who;tripAct.inviteUntil=performance.now()+30000;
       tripOpen=true;$("tripPanel").classList.remove("hidden");renderTrip();
       partner.bubble="我們去嘉義嘛 🚂 兩天塞滿！";partner.bubbleUntil=performance.now()+3600;
@@ -7505,7 +7936,7 @@ function onData(d){
       partnerHikeCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(hikeOpen)renderHike();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&hikeAct.phase==="idle"&&!hikeScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();
       hikeAct.phase="invite";hikeAct.inviteFrom=partner.who;hikeAct.inviteUntil=performance.now()+30000;
       hikeAct.pendingReturn={x:me.x,y:me.y};
       hikeOpen=true;$("hikePanel").classList.remove("hidden");renderHike();
@@ -7527,7 +7958,7 @@ function onData(d){
       partnerBakeCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(bakeOpen)renderBake();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&bakeAct.phase==="idle"&&!bakeScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();
       bakeAct.phase="invite";bakeAct.inviteFrom=partner.who;bakeAct.inviteUntil=performance.now()+30000;
       bakeAct.pendingReturn={x:me.x,y:me.y};
       bakeOpen=true;$("bakePanel").classList.remove("hidden");renderBake();
@@ -7647,7 +8078,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -7659,7 +8090,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();snapCam();
@@ -7681,7 +8112,7 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(photoCardIdx>=0){closePhotoCard();return;}if(albumOpen){closeAlbum();return;}if(summitPhotoOpen){closeSummitPhoto();return;}if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite")leaveCal(true);if(diaryScene||diaryAct.phase==="invite")leaveDiary(true);if(postScene||postAct.phase==="invite")leavePostcard(true);if(carOpen)leaveCar(true);if(tripScene||tripAct.phase==="invite")leaveTrip(true);if(hikeScene||hikeAct.phase==="invite")leaveHike(true);if(calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite")leaveBake(true);if(campOpen)leaveCamp(true);if(concertScene||concert.phase==="invite")leaveConcert(true);if(fishScene||fishAct.phase==="invite")leaveFish(true);if(storyScene||storyAct.phase==="invite")leaveStory(true);}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(photoCardIdx>=0){closePhotoCard();return;}if(albumOpen){closeAlbum();return;}if(summitPhotoOpen){closeSummitPhoto();return;}if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite")leaveCal(true);if(diaryScene||diaryAct.phase==="invite")leaveDiary(true);if(guaguaScene||guaguaAct.phase==="invite")leaveGuagua(true);if(postScene||postAct.phase==="invite")leavePostcard(true);if(carOpen)leaveCar(true);if(tripScene||tripAct.phase==="invite")leaveTrip(true);if(hikeScene||hikeAct.phase==="invite")leaveHike(true);if(calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite")leaveBake(true);if(campOpen)leaveCamp(true);if(concertScene||concert.phase==="invite")leaveConcert(true);if(fishScene||fishAct.phase==="invite")leaveFish(true);if(storyScene||storyAct.phase==="invite")leaveStory(true);}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
@@ -7719,6 +8150,8 @@ $("btnBake").onclick=()=>openBake();
 $("btnBakeClose").onclick=()=>leaveBake(true);
 $("btnCamp").onclick=()=>campOpen?leaveCamp(true):openCamp();
 $("btnStory").onclick=()=>openStory();
+$("btnGuagua").onclick=()=>guaguaOpen?closeGuagua():openGuagua();
+$("btnGuaguaClose").onclick=()=>leaveGuagua(true);
 $("btnStoryClose").onclick=()=>leaveStory(true);
 $("btnCampClose").onclick=()=>leaveCamp(true);
 (function(){
@@ -7743,6 +8176,7 @@ addEventListener("keyup",e=>{
 });
 addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT")return;
+  if((guaguaScene||guaguaAct.phase==="invite")&&e.key.toLowerCase()!=="q")return;
   if((storyScene||storyAct.phase==="invite")&&e.key.toLowerCase()!=="g")return;
   if((postScene||postAct.phase==="invite")&&e.key.toLowerCase()!=="p")return;
   if((calScene||calAct.phase==="invite"||bakeScene||bakeAct.phase==="invite")&&e.key.toLowerCase()!=="b")return;
@@ -7757,6 +8191,7 @@ addEventListener("keydown",e=>{
   if(e.key.toLowerCase()==="h")openHike();
   if(e.key.toLowerCase()==="b")openBake();
   if(e.key.toLowerCase()==="v")campOpen?leaveCamp(true):openCamp();
+  if(e.key.toLowerCase()==="q")guaguaOpen?closeGuagua():openGuagua();
 });
 $("btnHeart").onclick=()=>{
   spawnHearts(me);
@@ -7784,7 +8219,7 @@ $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
    不擋角色與對話泡泡。狀態掛在面板 class 上，render 重寫 body 不影響；
    面板關閉（hidden）時自動重置，下次開啟回到小面板預設。 */
 const SCENE_PANELS=["concertPanel","fishPanel","postPanel","carPanel","tripPanel",
-  "hikePanel","bakePanel","campPanel","storyPanel","calPanel","diaryPanel"];
+  "hikePanel","bakePanel","campPanel","storyPanel","calPanel","diaryPanel","guaguaPanel"];
 function syncPanelTools(panel){
   const fold=panel.querySelector(".panelFoldBtn"),info=panel.querySelector(".panelInfoBtn");
   if(fold){const f=panel.classList.contains("folded");
@@ -7956,7 +8391,7 @@ function queuePhotoCard(id,delay){
 }
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v36",GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v37",GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},calAct,acceptCalInvite,declineCalInvite,leaveCal,get calScene(){return calScene},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
@@ -7975,7 +8410,7 @@ window.__game={get mode(){return mode},get connected(){return connected},get war
   CAR,nearCar,car,openCar,closeCar,acceptCarInvite,declineCarInvite,leaveCar,tryCarDoor,tryBackSeat,driveCar,holdCake,
   sitCopassenger,nextCarRide,carCount,carTotal,resetCar,
   get carOpen(){return carOpen},get carScene(){return carScene},partnerCarCount:()=>partnerCarCount,
-  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,tripAct,acceptTripInvite,declineTripInvite,leaveTrip,get tripScene(){return tripScene},boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,hikeAct,acceptHikeInvite,declineHikeInvite,leaveHike,get hikeScene(){return hikeScene},eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,bakeAct,BAKE_STEPS,openBake,closeBake,acceptBakeInvite,declineBakeInvite,leaveBake,get bakeScene(){return bakeScene},prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,STORY,nearStory,story,STORY_ATTACKS,STORY_CARDS,storyAct,openStory,closeStory,acceptStoryInvite,declineStoryInvite,leaveStory,get storyScene(){return storyScene},pickStoryCard,catchStory,nextStory,storyCount,storyTotal,resetStory,get storyOpen(){return storyOpen},partnerStoryCount:()=>partnerStoryCount,storyTurn,storyCatcher,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair,SCENE_PANELS,togglePanelFold,togglePanelInfo,openSummitPhoto,closeSummitPhoto,get summitPhotoOpen(){return summitPhotoOpen},toggleTitleHelp,get titleHelpOpen(){return titleHelpOpen},get unlocked(){return unlocked},albumCount:()=>albumPhotos.length,openAlbum,closeAlbum,get albumOpen(){return albumOpen},showPhotoCard,closePhotoCard,get photoCardIdx(){return photoCardIdx},photoIds:()=>albumPhotos.map(p=>p.id),vaultInfo:()=>({kdf:PHOTO_VAULT.kdf,iter:PHOTO_VAULT.iter,count:PHOTO_VAULT.count}),fitWorldView,get worldView(){return worldView}};
+  setCarMarker:v=>{car.marker=Math.max(0,Math.min(100,+v||0));},TRAIN,nearTrain,trip,TRIP_STOPS,openTrip,closeTrip,tripAct,acceptTripInvite,declineTripInvite,leaveTrip,get tripScene(){return tripScene},boardTrip,extraDayTrip,twiceTrip,leadTrip,walkTrip,actTrip,shutterTrip,stealOyster,nextTrip,tripCount,tripTotal,resetTrip,get tripOpen(){return tripOpen},partnerTripCount:()=>partnerTripCount,MOUNT,nearMount,hike,HIKE_STOPS,openHike,closeHike,hikeAct,acceptHikeInvite,declineHikeInvite,leaveHike,get hikeScene(){return hikeScene},eatHike,trailOnlyHike,youTooHike,stepHike,photoHike,iceHike,helpDownHike,dinnerHike,nextHike,hikeCount,hikeTotal,resetHike,get hikeOpen(){return hikeOpen},partnerHikeCount:()=>partnerHikeCount,BAKE,nearBake,bake,bakeAct,BAKE_STEPS,openBake,closeBake,acceptBakeInvite,declineBakeInvite,leaveBake,get bakeScene(){return bakeScene},prepBake,eatOnlyBake,holdBake,stirBake,tasteBake,frostBake,turnBake,doubtBake,boxBake,cleanBake,nextBake,bakeCount,bakeTotal,resetBake,get bakeOpen(){return bakeOpen},partnerBakeCount:()=>partnerBakeCount,CAMP,nearCamp,STORY,nearStory,story,STORY_ATTACKS,STORY_CARDS,storyAct,openStory,closeStory,acceptStoryInvite,declineStoryInvite,leaveStory,get storyScene(){return storyScene},pickStoryCard,catchStory,nextStory,storyCount,storyTotal,resetStory,get storyOpen(){return storyOpen},partnerStoryCount:()=>partnerStoryCount,storyTurn,storyCatcher,camp,CAMP_SITES,openCamp,closeCamp,acceptCampInvite,declineCampInvite,campVote,campRevote,campLetHerDecide,campHomework,campFun,campNext,leaveCamp,campCount,campTotal,resetCamp,get campOpen(){return campOpen},get campScene(){return campScene},partnerCampCount:()=>partnerCampCount,WORLD,VIEW,LAKE,cam,snapCam,stagePair,SCENE_PANELS,togglePanelFold,togglePanelInfo,openSummitPhoto,closeSummitPhoto,get summitPhotoOpen(){return summitPhotoOpen},toggleTitleHelp,get titleHelpOpen(){return titleHelpOpen},get unlocked(){return unlocked},albumCount:()=>albumPhotos.length,openAlbum,closeAlbum,get albumOpen(){return albumOpen},showPhotoCard,closePhotoCard,get photoCardIdx(){return photoCardIdx},photoIds:()=>albumPhotos.map(p=>p.id),vaultInfo:()=>({kdf:PHOTO_VAULT.kdf,iter:PHOTO_VAULT.iter,count:PHOTO_VAULT.count}),GUAGUA,nearGuagua,guagua,GUAGUA_STOPS,openGuagua,closeGuagua,guaguaAct,acceptGuaguaInvite,declineGuaguaInvite,leaveGuagua,get guaguaScene(){return guaguaScene},get guaguaOpen(){return guaguaOpen},pressGuaguaUmbrella,pressGuaguaGuide,pressGuaguaJudge,nextGuagua,guaguaCount,guaguaTotal,resetGuagua,partnerGuaguaCount:()=>partnerGuaguaCount,fitWorldView,get worldView(){return worldView}};
 updateFishHud();
 resize();
 </script>
