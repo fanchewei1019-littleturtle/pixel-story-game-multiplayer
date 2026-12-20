@@ -68,11 +68,24 @@
   #wardrobeNote{font-size:12px;opacity:.75;margin:10px 0 0;line-height:1.5}
   /* v5 演唱會 */
   #btnConcert{background:#e8a51c;box-shadow:0 4px 0 #b57d10;font-size:24px}
-  #officialLink{position:absolute;bottom:calc(158px + env(safe-area-inset-bottom));right:12px;z-index:27;background:#e8a51c;color:#241a3a;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #b57d10}
   #concertHud{position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;background:rgba(20,28,51,.94);border:2px solid #f6c453;border-radius:18px;padding:10px 18px;font-size:15px;font-weight:700;text-align:center;max-width:92vw;line-height:1.55;pointer-events:none;white-space:pre-line}
   #btnBeat{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));z-index:27;min-width:0;width:118px;height:118px;border-radius:50%;padding:0;font-size:19px;background:#f6c453;color:#5a3a08;box-shadow:0 6px 0 #b57d10;touch-action:none;user-select:none;-webkit-touch-callout:none}
   #btnBeat:active{transform:translateX(-50%) translateY(3px);box-shadow:0 3px 0 #b57d10}
   #btnBeat.pulse{animation:fishPulse .3s infinite alternate}
+  /* v23 演唱會邀請面板＋YouTube 背景播放列（小、靠邊，不蓋角色與泡泡） */
+  #concertPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:46dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #f6c453;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #concertPanel h2{margin:0 0 6px;font-size:17px}
+  #concertStatus{font-size:14px;line-height:1.6;margin:0 0 8px;white-space:pre-line}
+  .concertGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .concertBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f}
+  .concertBtn.main{background:#e8a51c;color:#241a3a;box-shadow:0 3px 0 #b57d10}
+  #ytBar{position:absolute;left:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:26;width:122px;background:rgba(20,28,51,.9);border:1.5px solid #f6c453;border-radius:14px;padding:6px;text-align:center}
+  #ytFrame{width:110px;height:62px;border:0;border-radius:9px;background:#000;display:block}
+  #ytLabel{font-size:11px;color:#ffe9c9;margin:4px 0 2px;line-height:1.35}
+  #ytControls{display:flex;align-items:center;gap:6px}
+  #btnYtToggle{min-width:0;flex:0 0 auto;padding:6px 8px;font-size:12px;background:#e8a51c;color:#241a3a;box-shadow:0 2px 0 #b57d10}
+  #ytVol{flex:1;min-width:0;accent-color:#f6c453}
+  #btnConcertLeave{position:absolute;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:27;min-width:0;padding:11px 16px;font-size:14px;background:rgba(20,28,51,.88);box-shadow:none;border:1.5px solid #f6c453}
   /* v6 回憶收集牆 */
   #btnWall{background:#8a5aa8;box-shadow:0 4px 0 #5f3d78;font-size:24px}
   #wallPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:82dvh;overflow-y:auto;background:rgba(20,28,51,.96);border:2px solid #f6c453;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:left}
@@ -232,7 +245,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v22 · 副駕實景</div>
+    <div class="verpill">v23 · 演唱會邀請＋真歌</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -269,7 +282,21 @@
   <div id="concertHud" class="hidden"></div>
   <div id="meteorHud" class="hidden"></div>
   <button id="btnBeat" class="hidden">買票！</button>
-  <a id="officialLink" class="hidden" href="https://www.youtube.com/embed/0ZovJQwB8l0?feature=oembed" target="_blank" rel="noopener">▶ 去 YouTube 聽真歌</a>
+  <!-- v23 演唱會邀請面板（小、靠下） -->
+  <div id="concertPanel" class="hidden" role="dialog" aria-label="邀請一起聽演唱會">
+    <h2>🥭🎶 芒果醬演唱會</h2>
+    <div id="concertBody"></div>
+  </div>
+  <!-- v23 YouTube 官方歌曲背景播放列：小畫面靠左下，附暫停／音量，不蓋角色與泡泡 -->
+  <div id="ytBar" class="hidden">
+    <iframe id="ytFrame" title="芒果醬官方歌曲" allow="autoplay; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div id="ytLabel">🎶 官方真歌背景播放</div>
+    <div id="ytControls">
+      <button id="btnYtToggle" aria-label="播放或暫停官方歌曲">🔊 開聲音</button>
+      <input id="ytVol" type="range" min="0" max="100" value="70" aria-label="歌曲音量">
+    </div>
+  </div>
+  <button id="btnConcertLeave" class="hidden">離開演唱會</button>
   <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
 
   <!-- 衣櫃（v2 換衣服） -->
@@ -362,11 +389,11 @@
   <!-- 標題 -->
   <div class="screen" id="scrTitle">
     <h1>哲瑋 ♥ 咪嚕</h1>
-    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會現場化：Q版樂團、燈光掃射、觀眾人海揮毛巾，兩人台下一起揮（原創合成伴奏，真歌散場後外連聽）<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置</p>
+    <p class="sub">連線小天地<br>地圖變大了（1920×1280）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口；走到活動點旁按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：他是嘉義通帶路、她決定節奏，兩天塞滿、兩個胃，蚵仔她自己一盤<br>⛰️ 金面山：先吃泰雅軒快樂三個月，她想只帶到登山口——不行，你也要爬，爬一半也行<br>🎂 一起做蛋糕：她跟朋友做蛋糕他吃醋說我也想要做——這次他扶碗、她抹面，做完自己的殘局自己收<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置</p>
     <button id="btnSingle">單人模式</button>
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
-    <div class="verpill">v22 · 🚗 這次坐副駕 · 邀請＋實景坐車</div>
+    <div class="verpill">v23 · 🥭 演唱會邀請＋換場景 · 官方真歌背景播放</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -629,14 +656,70 @@ function posterStep(now){
   if(near&&!wasNearPoster&&concert.phase==="idle"){
     me.bubble=me.who==="ml"?"下一場一起聽！🥭🎶":"這次不要再隔著牆聽了 😂";
     me.bubbleUntil=now+3000;
-    addFloat("🥭🎶 按 🎶 開演：隔著牆一起聽",POSTER.x,POSTER.y-64,3000);
+    addFloat("🥭🎶 按 🎶 邀請一起聽演唱會：隔著牆也要一起聽",POSTER.x,POSTER.y-64,3000);
   }
   wasNearPoster=near;
 }
 const BEATS=16,BEAT_GAP=1100,WALL_DELAY=450,HIT_WIN=300;
 const concert={phase:"idle",ticket:0,myHold:false,partnerHold:false,beatsStart:0,
   myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",
-  signStart:0,signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1};
+  signStart:0,signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1,
+  inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,pendingReturn:null,note:"",doneTimer:null};
+let concertScene=false;
+/* v23 真歌：YouTube 官方嵌入背景播放（音檔不進 public repo）。
+   進場景先靜音自動播放預載（瀏覽器允許），搶到票開演時兩邊同步
+   seek 回開頭＋開聲音；若瀏覽器擋自動出聲，左下「🔊 開聲音」一按就出聲。 */
+const YT_VIDEO="0ZovJQwB8l0";
+const ytState={loaded:false,playing:false,audible:false,volume:70,started:false};
+function ytCmd(func,args){
+  const f=$("ytFrame");
+  if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"https://www.youtube.com");
+}
+function ytSyncLabel(){
+  $("btnYtToggle").textContent=!ytState.audible?"🔊 開聲音":(ytState.playing?"⏸ 暫停":"▶ 播放");
+}
+function ytLoad(){
+  const f=$("ytFrame");
+  ytState.loaded=false;ytState.playing=true;ytState.audible=false;ytState.started=false;
+  f.onload=()=>{ytState.loaded=true;};
+  f.src="https://www.youtube.com/embed/"+YT_VIDEO+"?enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0";
+  $("ytBar").classList.remove("hidden");
+  $("btnConcertLeave").classList.remove("hidden");
+  ytSyncLabel();
+}
+function ytStop(){
+  ytCmd("stopVideo");
+  const f=$("ytFrame");f.onload=null;f.removeAttribute("src");
+  ytState.loaded=false;ytState.playing=false;ytState.audible=false;ytState.started=false;
+  $("ytBar").classList.add("hidden");
+  $("btnConcertLeave").classList.add("hidden");
+}
+function ytStartSong(){
+  // 開演：兩邊同時從頭播官方真歌（收到對方 yt play 也走這裡，冪等）
+  if(ytState.started&&ytState.audible&&ytState.playing)return;
+  ytState.started=true;ytState.playing=true;ytState.audible=true;
+  ytCmd("seekTo",[0,true]);ytCmd("unMute");ytCmd("setVolume",[ytState.volume]);ytCmd("playVideo");
+  ytSyncLabel();
+}
+function ytApply(action){
+  if(action==="play"){ytStartSong();}
+  else if(action==="pause"){ytState.playing=false;ytCmd("pauseVideo");ytSyncLabel();}
+  else if(action==="resume"){ytState.playing=true;ytState.audible=true;ytCmd("unMute");ytCmd("playVideo");ytSyncLabel();}
+}
+function ytToggle(){
+  if(!ytState.audible){ // 使用者點擊手勢：保證出聲
+    ytState.audible=true;ytState.playing=true;ytState.started=true;
+    ytCmd("unMute");ytCmd("setVolume",[ytState.volume]);ytCmd("playVideo");
+    send({t:"concert",phase:"yt",action:"resume"});
+  }else if(ytState.playing){
+    ytState.playing=false;ytCmd("pauseVideo");
+    send({t:"concert",phase:"yt",action:"pause"});
+  }else{
+    ytState.playing=true;ytCmd("playVideo");
+    send({t:"concert",phase:"yt",action:"resume"});
+  }
+  ytSyncLabel();
+}
 let audioCtx=null;
 function beep(freq,dur,type,gain){
   try{
@@ -662,29 +745,114 @@ function concertHudText(){
   return "";
 }
 function syncConcertUi(){
-  const on=concert.phase!=="idle";
+  const on=concertScene; // 邀請階段還在大世界，只有進場景才換畫面
   $("concertHud").classList.toggle("hidden",!on);
   if(mode)$("controls").classList.toggle("hidden",on);
   $("btnBeat").classList.toggle("hidden",!on);
   if(on)$("concertHud").textContent=concertHudText();
   $("btnBeat").textContent=concert.phase==="ticket"?"買票！🎟️":concert.phase==="sign"?"要簽名！✍️":concert.phase==="done"?"♥":"🧣 揮毛巾按拍";
   $("btnBeat").classList.toggle("pulse",concert.phase==="sign");
-  $("officialLink").classList.toggle("hidden",concert.phase!=="done");
+  if(concert.phase==="invite")renderConcertPanel();
 }
-function startConcert(fromRemote){
-  if(!mode||wardrobeOpen||concert.phase!=="idle")return false;
-  if(!fromRemote&&!nearPoster(me)){
+function renderConcertPanel(){
+  const body=$("concertBody");
+  if(concert.phase!=="invite"){$("concertPanel").classList.add("hidden");return;}
+  $("concertPanel").classList.remove("hidden");
+  if(concert.inviteFrom===me.who){
+    body.innerHTML='<p id="concertStatus">邀請已送出，等'+partner.name+'接受…\n兩人都同意才一起進演唱會場景，拒絕不硬拉 🥭</p>'+
+      '<div class="concertGrid"><button class="concertBtn" id="btnConcertCancel">取消邀請</button></div>';
+    $("btnConcertCancel").onclick=()=>declineConcertInvite(true);
+  }else{
+    body.innerHTML='<p id="concertStatus">'+partner.name+'邀請你一起聽芒果醬演唱會 🥭🎶\n接受就一起進舞台場景：搶票、隔著牆一起聽、官方真歌背景播放。</p>'+
+      '<div class="concertGrid"><button class="concertBtn main" id="btnConcertAccept">接受，一起聽 ♥</button>'+
+      '<button class="concertBtn" id="btnConcertDecline">先不要</button></div>';
+    $("btnConcertAccept").onclick=()=>acceptConcertInvite(true);
+    $("btnConcertDecline").onclick=()=>declineConcertInvite(true);
+  }
+}
+function enterConcertScene(){
+  concert.returnMe=concert.pendingReturn||{x:me.x,y:me.y};
+  concert.pendingReturn=null;
+  concert.returnPartner={x:partner.x,y:partner.y};
+  concertScene=true;
+  Object.assign(concert,{phase:"ticket",ticket:0,myHold:false,partnerHold:mode==="single",
+    myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1,inviteFrom:"",inviteUntil:0,note:""});
+  me.fish=null;floats=[];
+  $("concertPanel").classList.add("hidden");
+  charOf("ml").bubble="快起床！要買票了！⏰";charOf("ml").bubbleUntil=performance.now()+2800;
+  charOf("zw").bubble="鬧鐘設好了，一起去！";charOf("zw").bubbleUntil=performance.now()+2800;
+  ytLoad(); // 靜音預載官方真歌，開演同步出聲
+  syncConcertUi();
+  return true;
+}
+function exitConcertScene(){
+  if(concert.doneTimer){clearTimeout(concert.doneTimer);concert.doneTimer=null;}
+  if(concertScene){
+    if(concert.returnMe){me.x=concert.returnMe.x;me.y=concert.returnMe.y;}
+    if(mode==="single"&&concert.returnPartner){partner.x=concert.returnPartner.x;partner.y=concert.returnPartner.y;}
+    snapCam();sendPos(true);
+  }
+  concertScene=false;
+  concert.phase="idle";concert.myHold=false;concert.partnerHold=false;
+  concert.inviteFrom="";concert.inviteUntil=0;
+  ytStop();
+  $("concertPanel").classList.add("hidden");
+  syncConcertUi();
+  if(mode)$("controls").classList.remove("hidden");
+}
+function openConcert(){
+  if(!mode||wardrobeOpen||campScene||carScene)return false;
+  if(concertScene)return true;
+  if(concert.phase==="invite"){renderConcertPanel();return true;}
+  if(concert.phase!=="idle")return false;
+  if(!nearPoster(me)){
     me.bubble="走到演唱會海報牆旁按 🎶";me.bubbleUntil=performance.now()+2600;
     addFloat("🥭 海報牆在左上（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  Object.assign(concert,{phase:"ticket",ticket:0,myHold:false,partnerHold:mode==="single",
-    myHits:{},partnerHits:{},judged:0,happy:0,combo:0,bestCombo:0,lastJudge:"",signDone:false,drop:"",blockedShown:false,myWaveUntil:0,partnerWaveUntil:0,waveCount:0,partnerWaveCount:0,backingPlayed:-1});
-  me.fish=null;floats=[];
-  charOf("ml").bubble="快起床！要買票了！⏰";charOf("ml").bubbleUntil=performance.now()+2800;
-  charOf("zw").bubble="鬧鐘設好了，一起去！";charOf("zw").bubbleUntil=performance.now()+2800;
-  if(!fromRemote)send({t:"concert",phase:"start"});
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();
+  concert.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
+  stagePair(POSTER.x,POSTER.y+10,"🥭");
+  if(mode==="single"){
+    partner.bubble="好啦，一起聽！下一場不要隔著牆 🥭♥";partner.bubbleUntil=performance.now()+3200;
+    return enterConcertScene();
+  }
+  concert.phase="invite";concert.inviteFrom=me.who;concert.inviteUntil=performance.now()+30000;concert.note="";
+  me.bubble="一起聽演唱會嘛 🥭🎶";me.bubbleUntil=performance.now()+3200;
+  renderConcertPanel();
+  send({t:"concert",phase:"invite"});
+  return true;
+}
+function startConcert(fromRemote){ // 舊版相容：收到舊版 start 當邀請，不硬拉
+  if(fromRemote){
+    if(concert.phase!=="idle"||concertScene)return false;
+    concert.phase="invite";concert.inviteFrom=partner.who;concert.inviteUntil=performance.now()+30000;
+    renderConcertPanel();
+    return true;
+  }
+  return openConcert();
+}
+function acceptConcertInvite(mine){
+  if(concert.phase!=="invite")return false;
+  if(mine)send({t:"concert",phase:"accept"});
+  return enterConcertScene();
+}
+function declineConcertInvite(mine){
+  if(concert.phase!=="invite")return false;
+  if(mine)send({t:"concert",phase:"decline"});
+  const wasInviter=concert.inviteFrom===me.who;
+  concert.phase="idle";concert.inviteFrom="";concert.inviteUntil=0;concert.pendingReturn=null;
+  $("concertPanel").classList.add("hidden");
+  addFloat(wasInviter?"🥭 對方先不要，不硬拉，改天再一起聽":"🥭 好，改天再一起聽",me.x,me.y-128,3000);
   syncConcertUi();
+  return true;
+}
+function leaveConcert(mine){
+  if(concert.phase==="invite")return declineConcertInvite(mine);
+  if(!concertScene)return false;
+  if(mine)send({t:"concert",phase:"leave"});
+  exitConcertScene();
+  addFloat("🎶 回到大世界原位置",me.x,me.y-128,2600);
   return true;
 }
 function beatTime(i,who){return concert.beatsStart+i*BEAT_GAP+(who==="zw"?WALL_DELAY:0);}
@@ -734,11 +902,12 @@ function finishConcert(signOk){
   spawnHearts(me);spawnHearts(partner);
   if(drop)sendCollection();
   syncConcertUi();
-  setTimeout(()=>{if(concert.phase==="done"){concert.phase="idle";syncConcertUi();}},5200);
+  // 散場後真歌繼續背景播，25 秒後自動回大世界（也可按「離開演唱會」）
+  if(concert.doneTimer)clearTimeout(concert.doneTimer);
+  concert.doneTimer=setTimeout(()=>{if(concert.phase==="done")leaveConcert(true);},25000);
 }
 function resetConcert(){
-  concert.phase="idle";concert.myHold=false;concert.partnerHold=false;
-  syncConcertUi();
+  exitConcertScene();
 }
 /* v15 原創合成伴奏＋人聲感哼唱（不冒充真歌聲、無歌詞）：
    每拍一組原創和弦進行＋低音＋哼唱旋律，穿牆到後台時自動變悶的判定音不變。 */
@@ -754,7 +923,15 @@ function playBacking(i){
   beep(HUM[i%16]*2,.3,"sine",.012);                     // 泛音，讓哼唱更像人聲
 }
 function concertStep(now,dt){
-  if(concert.phase==="idle")return;
+  if(concert.phase==="invite"&&now>concert.inviteUntil){
+    const wasInviter=concert.inviteFrom===me.who;
+    concert.phase="idle";concert.inviteFrom="";concert.inviteUntil=0;concert.pendingReturn=null;
+    $("concertPanel").classList.add("hidden");
+    if(wasInviter)addFloat("🥭 邀請逾時，不硬拉人",me.x,me.y-128,2800);
+    syncConcertUi();
+    return;
+  }
+  if(concert.phase==="idle"||concert.phase==="invite")return;
   if(concert.phase==="ticket"){
     const both=concert.myHold&&(mode==="single"||concert.partnerHold);
     if(both)concert.ticket=Math.min(1,concert.ticket+dt/2000);
@@ -764,12 +941,16 @@ function concertStep(now,dt){
       charOf("ml").bubble="買到了！進場囉 🎟️";charOf("ml").bubbleUntil=now+2400;
       charOf("zw").bubble="我…好像走到後台了 😂";charOf("zw").bubbleUntil=now+2400;
       beep(880,.2,"sine",.12);
+      ytStartSong(); // 開演！官方真歌自動背景播放
+      send({t:"concert",phase:"yt",action:"play"}); // 兩邊同步開始
     }
     syncConcertUi();return;
   }
   if(concert.phase==="beats"){
-    for(let i=0;i<BEATS;i++)
-      if(concert.backingPlayed<i&&now>=beatTime(i,"ml"))playBacking(i);
+    // 真歌有出聲就不疊原創伴奏；YouTube 載不到／被擋才用原創伴奏墊底
+    if(!ytState.loaded||!ytState.audible)
+      for(let i=0;i<BEATS;i++)
+        if(concert.backingPlayed<i&&now>=beatTime(i,"ml"))playBacking(i);
     // 單人：咪嚕 NPC 大多按得中（她的場內拍）
     if(mode==="single"){
       for(let i=0;i<BEATS;i++){
@@ -846,7 +1027,7 @@ function drawConcert(now){
   ctx.font="bold 27px sans-serif";ctx.fillStyle="#fff";
   ctx.fillText("芒果醬 LIVE 🎶",230,172);
   ctx.font="bold 14px sans-serif";ctx.fillStyle="#ffe9c9";
-  ctx.fillText("原創伴奏 · 一起揮毛巾 🧣",230,198);
+  ctx.fillText(ytState.audible?"官方真歌背景播放 · 一起揮毛巾 🧣":"原創伴奏 · 一起揮毛巾 🧣",230,198);
   // ===== 燈光掃射（舞台兩側＋上方，掃過觀眾與後台門）=====
   [[52,44,-.5],[408,44,.5],[230,40,0]].forEach((L,i)=>{
     const ang=L[2]+Math.sin(now/620+i*2.1)*.55;
@@ -4268,7 +4449,7 @@ function drawScene(now){
     });
     ctx.restore();return;
   }
-  if(concert.phase!=="idle"){
+  if(concertScene){
     drawConcert(now);
     hearts=hearts.filter(h=>now<h.until);
     hearts.forEach(h=>{
@@ -4778,8 +4959,17 @@ function onData(d){
   }else if(d.t==="fishmiss"){
     if(partner.fish)missFish(partner,"跑掉了…",false);
   }else if(d.t==="concert"){
-    if(d.phase==="start")startConcert(true);
-    else if(d.phase==="hold")concert.partnerHold=!!d.holding;
+    if(d.phase==="invite"&&concert.phase==="idle"&&!concertScene&&!campScene&&!carScene){
+      concert.phase="invite";concert.inviteFrom=partner.who;concert.inviteUntil=performance.now()+30000;concert.note="";
+      renderConcertPanel();
+      partner.bubble="一起聽演唱會嘛 🥭🎶";partner.bubbleUntil=performance.now()+3200;
+    }
+    else if(d.phase==="accept"&&concert.phase==="invite"&&concert.inviteFrom===me.who)acceptConcertInvite(false);
+    else if(d.phase==="decline"&&concert.phase==="invite")declineConcertInvite(false);
+    else if(d.phase==="leave"&&concertScene)leaveConcert(false);
+    else if(d.phase==="yt"&&concertScene&&["play","pause","resume"].includes(d.action))ytApply(d.action);
+    else if(d.phase==="start")startConcert(true);
+    else if(d.phase==="hold"&&concertScene)concert.partnerHold=!!d.holding;
     else if(d.phase==="wave"&&concert.phase==="beats"){
       concert.partnerWaveUntil=performance.now()+900;concert.partnerWaveCount++;
     }
@@ -4787,7 +4977,7 @@ function onData(d){
       concert.signDone=true;finishConcert(!!d.ok);
     }
   }else if(d.t==="beat"){
-    if(Number.isInteger(d.i)&&d.i>=0&&d.i<BEATS){concert.partnerHits[d.i]=true;concert.partnerWaveUntil=performance.now()+900;}
+    if(concert.phase==="beats"&&Number.isInteger(d.i)&&d.i>=0&&d.i<BEATS){concert.partnerHits[d.i]=true;concert.partnerWaveUntil=performance.now()+900;}
   }else if(d.t==="calendar"){
     if(d.phase==="pages"){
       partnerCalPages=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
@@ -5069,17 +5259,20 @@ $("btnTitleWardrobe").onclick=()=>openWardrobe("zw");
 $("btnWardrobeClose").onclick=closeWardrobe;
 $("tabZW").onclick=()=>{if(canDress("zw")){wardrobeWho="zw";renderWardrobe();}};
 $("tabML").onclick=()=>{if(canDress("ml")){wardrobeWho="ml";renderWardrobe();}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)leaveCar(true);if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();if(campOpen)leaveCamp(true);}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(wardrobeOpen)closeWardrobe();if(wallOpen)closeWall();if(calOpen)closeCalendar();if(diaryOpen)closeDiary();if(postOpen)closePostcard();if(carOpen)leaveCar(true);if(tripOpen)closeTrip();if(hikeOpen)closeHike();if(bakeOpen)closeBake();if(campOpen)leaveCamp(true);if(concertScene||concert.phase==="invite")leaveConcert(true);}});
 $("btnFish").onclick=()=>tryFish();
 $("btnWall").onclick=()=>wallOpen?closeWall():openWall();
 $("btnWallClose").onclick=closeWall;
 $("btnWallOk").onclick=closeWall;
 $("btnWallConcert").onclick=()=>{
   closeWall();
-  me.bubble="海報牆在左邊長椅旁，走過去按 🎶";me.bubbleUntil=performance.now()+3000;
-  addFloat("🥭 海報牆在左邊長椅旁",me.x,me.y-128,3000);
+  me.bubble="海報牆在左上，走過去按 🎶 邀請一起聽";me.bubbleUntil=performance.now()+3000;
+  addFloat("🥭 海報牆在左上（看右上小地圖）",me.x,me.y-128,3000);
 };
-$("btnConcert").onclick=()=>startConcert(false);
+$("btnConcert").onclick=()=>openConcert();
+$("btnConcertLeave").onclick=()=>leaveConcert(true);
+$("btnYtToggle").onclick=()=>ytToggle();
+$("ytVol").addEventListener("input",e=>{ytState.volume=Math.max(0,Math.min(100,+e.target.value||0));ytCmd("setVolume",[ytState.volume]);if(ytState.volume>0&&!ytState.audible){ytState.audible=true;ytCmd("unMute");ytCmd("playVideo");ytSyncLabel();}});
 $("btnCal").onclick=()=>calOpen?closeCalendar():openCalendar();
 $("btnMeteor").onclick=()=>pressMeteor();
 $("btnCalClose").onclick=closeCalendar;
@@ -5150,7 +5343,7 @@ $("btnSend").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v22",POSTER,nearPoster,concert,startConcert,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,version:"v23",POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
