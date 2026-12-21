@@ -393,6 +393,23 @@
   .shrineWide{width:100%;margin-bottom:10px}
   .shrineWide.main{background:#c94f3d;box-shadow:0 4px 0 #8a3b2e}
   #shrineNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v51 天時地利人和才吃得到把餔：邀請＋小車場景，面板小而靠下 */
+  #btnBapu{background:#ff8fb3;box-shadow:0 4px 0 #c95a82;font-size:24px}
+  #bapuPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,28,51,.93);border:2px solid #ffd9e6;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #bapuPanel h2{margin:0 34px 8px 0;font-size:17px}
+  #btnBapuClose{position:absolute;top:8px;right:8px;min-width:0;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:#3d4f8a;box-shadow:none}
+  .bapuBoard{background:linear-gradient(180deg,#c95a82,#ff8fb3);color:#fff3f8;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.65;font-size:14px}
+  .bapuBoard .stop{display:inline-block;margin:2px 3px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px}
+  .bapuBoard .stop.done{background:#8a3b5e;color:#fff;font-weight:700}
+  .bapuBoard .stop.now{background:#ffd166;color:#5a3a08;font-weight:800;outline:2px solid #c95a82}
+  #bapuStatus{font-size:14.5px;line-height:1.65;margin:0 0 10px;white-space:pre-line}
+  .bapuGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .bapuGrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+  .bapuBtn{min-width:0;padding:11px 6px;font-size:15px;background:#3d4f8a;box-shadow:0 3px 0 #28355f;line-height:1.4}
+  .bapuBtn.main{background:#ff8fb3;box-shadow:0 3px 0 #c95a82}
+  .bapuWide{width:100%;margin-bottom:10px}
+  .bapuWide.main{background:#ff8fb3;box-shadow:0 4px 0 #c95a82}
+  #bapuNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
   /* 體驗修正二：所有活動面板一併縮小靠下、半透明，角色與泡泡看得到 */
   #wardrobe,#wallPanel,#calPanel,#diaryPanel{max-height:52dvh;background:rgba(20,28,51,.94)}
 
@@ -413,7 +430,7 @@
   .scenePanel:not(.showInfo) .calPage,.scenePanel:not(.showInfo) .diaryPage,.scenePanel:not(.showInfo) .diaryExtra{display:none!important}
   .scenePanel:not(.showInfo) .hikeBoard,.scenePanel:not(.showInfo) .tripBoard,
   .scenePanel:not(.showInfo) .bakeBoard,.scenePanel:not(.showInfo) .storyBoard,
-  .scenePanel:not(.showInfo) .carView,.scenePanel:not(.showInfo) .postCard,.scenePanel:not(.showInfo) .guaguaBoard,.scenePanel:not(.showInfo) .giftBoard,.scenePanel:not(.showInfo) .keelungBoard,.scenePanel:not(.showInfo) .nightBoard,.scenePanel:not(.showInfo) .flowerBoard,.scenePanel:not(.showInfo) .shrineBoard,
+  .scenePanel:not(.showInfo) .carView,.scenePanel:not(.showInfo) .postCard,.scenePanel:not(.showInfo) .guaguaBoard,.scenePanel:not(.showInfo) .giftBoard,.scenePanel:not(.showInfo) .keelungBoard,.scenePanel:not(.showInfo) .nightBoard,.scenePanel:not(.showInfo) .flowerBoard,.scenePanel:not(.showInfo) .shrineBoard,.scenePanel:not(.showInfo) .bapuBoard,
   .scenePanel:not(.showInfo) [id$="Note"]{display:none!important}
   /* v31 山頂拍照框：像素剪刀石場景＋本機選照片預覽（不上傳不同步），右上 ✖ 關 */
   #summitPhoto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(400px,92vw);max-height:88dvh;overflow-y:auto;background:rgba(20,28,51,.97);border:2px solid #5fd6a5;border-radius:20px;padding:14px 16px 16px;box-shadow:0 14px 50px rgba(0,0,0,.6);text-align:center}
@@ -506,7 +523,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v50 · 🍦 天時地利人和才吃得到把餔</div>
+    <div class="verpill">v51 · 🍦 天時地利人和才吃得到把餔</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -517,6 +534,7 @@
     </div>
     <div id="actionWrap">
     <div id="actions" class="collapsed">
+      <button class="abtn" id="btnBapu" aria-label="天時地利人和才吃得到把餔">🍦</button>
       <button class="abtn" id="btnShrine" aria-label="上上籤的一年">🎋</button>
       <button class="abtn" id="btnFlower" aria-label="花花陪你兩年">💐</button>
       <button class="abtn" id="btnNight" aria-label="給你看夜市">🏮</button>
@@ -715,6 +733,13 @@
     <div id="shrineBody"></div>
   </div>
 
+  <!-- 天時地利人和才吃得到把餔（v51 邀請＋小車場景：等阿北、四球、玉米、冰淇淋合輯） -->
+  <div id="bapuPanel" class="hidden" role="dialog" aria-label="天時地利人和才吃得到把餔">
+    <h2>🍦 天時地利人和</h2>
+    <button id="btnBapuClose" aria-label="離開把餔小車">✖</button>
+    <div id="bapuBody"></div>
+  </div>
+
   <!-- 山頂拍照框（v31：像素場景＋本機選照片預覽，右上 ✖） -->
   <div id="summitPhoto" class="hidden" role="dialog" aria-label="剪刀石山頂拍照框">
     <h2>📸 剪刀石頂 · 一起拍照</h2>
@@ -744,7 +769,7 @@
       maxlength="12" placeholder="密碼" aria-label="密碼">
     <button id="btnUnlock">🔓 開門</button>
     <div class="msg" id="lockMsg"></div>
-    <div class="verpill">v50 · 🍦 天時地利人和才吃得到把餔</div>
+    <div class="verpill">v51 · 🍦 天時地利人和才吃得到把餔</div>
   </div>
 
   <!-- v33 兩人相簿（解密後才有照片，點圖看大圖） -->
@@ -776,9 +801,9 @@
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
     <button id="btnTitleAlbum" class="secondary">📸 兩人相簿</button>
-    <div class="verpill">v50 · 🍦 天時地利人和才吃得到把餔</div>
+    <div class="verpill">v51 · 🍦 天時地利人和才吃得到把餔</div>
     <button id="btnTitleHelp" class="secondary" aria-expanded="false">玩法說明▸</button>
-    <div id="titleHelp" class="hidden">連線小天地<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>地圖又變大了（2880×1920）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪；走到灰灰的車旁按 🚙 上車，用方向鍵開車繞地圖（咪嚕坐副駕），右下大按鈕停車下車<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山 · 灰灰的車東邊🎁第一次見面小桌 · 左邊🍗基隆小攤 · 右下🏮夜市街口 · 右邊💐4號倉庫 · 左邊🎋上上籤小神社 · 右邊🍦把餔小車（研究版預告）；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎁 先換一下禮物就好：灰灰的車東邊第一次見面小桌按 🎁 邀請對方，兩人都同意一起進雨天第一次見面場景——他從 2023 年 12 月就一直喊要交換禮物、她說不要頭痛；約了又延三幕（機場不同航廈換不成、她總評沒空、餅乾快過期逼出期限），每幕兩人都按再約一次；她說先換一下禮物就好，2024-10-07 下著雨第一次見面，她猜卡片（以為是日本風景），兩人同時按住交換——他的餅乾今天還沒過期、茉莉精油、小天狼星卡片，她親手做的蛋糕，拿一下就走但多站了一會兒，結束回原位置<br>🍗 遠離喧囂：左邊基隆小攤按 🍗 邀請對方，兩人都同意一起進開車場景——2025-02-09 喬日子他喊小孩子才做選擇、堅持一起去不要會合，她開車載他、他排暖暖→十分→平溪；沿路 4 站兩人各記得一半（龍鳳腿排隊／恐龍公園與包包裡的礦票／石頭火鍋／五顆星冰與散步），兩半都拼上才前進，結尾她載他回家、約下次去沒有人的地方，結束回原位置<br>🏮 給你看夜市：右下夜市街口按 🏮 邀請對方，兩人都同意一起進夜市街場景——2023-10-31 她傳「給你看夜市」、他猜中中壢喊我也要逛；沿街 4 攤慢慢走（金沙臭豆腐／烤玉米挑不硬的／東山鴨頭今天沒開／鳥蛋），她選攤、他慢慢走陪她看，催太快散步值不加，逛夜市是散步不是吃東西，結束回原位置<br>💐 花花陪你兩年：右邊 4 號倉庫按 💐 邀請對方，兩人都同意一起進畢業展場景——2025-06-07 她顧櫃檯約他下午兩三點，他 11 點就出門喊太早也要去、先去附近等；下午雨超大她叫他躲雨，他說已經出了來不及，淋雨走進倉庫看展等她下班；她顧櫃檯、他看展，兩邊都好才下班；花放桌上陪她兩年、碩士畢業還可以用（放包包會被追問拿出來了沒），結束回原位置<br>🎋 上上籤的一年：左邊小神社按 🎋 邀請對方，兩人都同意一起進神社場景——2026-10-12 他抽到大大吉（朋友大吉／中吉），她笑他切忌驕傲、明明前幾天才說他飄了；他搖籤、她讀籤，他要選內斂不驕傲，兩人把大大吉＞大吉＞中吉排好（她說沒有不吉的喔）；10-19 00:00 她準時祝生日，說會是上上籤的一年，彩蛋請吃大的／餅乾忘記／第一張名片只給妳一張，結束回原位置<br>🍦 天時地利人和才吃得到把餔（v50 研究版預告）：右邊把餔小車——2023-10-26 她坐在教室吃把餔、平常都買四球；12-07 他翻出她好久以前吃冰的照片喊冰淇淋合輯，說我都有記得你喜歡吃的東西（冰淇淋跟玉米）；12-11 她買完阿北就收攤、他笑她是冰淇淋人，她說我是阿北腦殘粉；2024-04-16 她說要天時地利人和才吃得到把餔，10-09 阿北去冬眠了。走近小車聽兩人對話，下一版再一起等阿北出現<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——右下大按鈕拋竿、咬餌❗再按拉竿，先三隻，小小隻到底算嗎？她說算，三隻都算 ♥<br>☄️ 流星：躺毯子後流星會在頭頂明顯劃過，右下大按鈕喊「有流星！」，兩人都喊到才算一起看到</div>
+    <div id="titleHelp" class="hidden">連線小天地<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>地圖又變大了（2880×1920）：鏡頭跟著你走，右上小地圖看兩人在哪、活動在哪；走到灰灰的車旁按 🚙 上車，用方向鍵開車繞地圖（咪嚕坐副駕），右下大按鈕停車下車<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山 · 灰灰的車東邊🎁第一次見面小桌 · 左邊🍗基隆小攤 · 右下🏮夜市街口 · 右邊💐4號倉庫 · 左邊🎋上上籤小神社 · 右邊🍦把餔小車；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——Q版樂團、燈光掃射、觀眾人海揮毛巾，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎁 先換一下禮物就好：灰灰的車東邊第一次見面小桌按 🎁 邀請對方，兩人都同意一起進雨天第一次見面場景——他從 2023 年 12 月就一直喊要交換禮物、她說不要頭痛；約了又延三幕（機場不同航廈換不成、她總評沒空、餅乾快過期逼出期限），每幕兩人都按再約一次；她說先換一下禮物就好，2024-10-07 下著雨第一次見面，她猜卡片（以為是日本風景），兩人同時按住交換——他的餅乾今天還沒過期、茉莉精油、小天狼星卡片，她親手做的蛋糕，拿一下就走但多站了一會兒，結束回原位置<br>🍗 遠離喧囂：左邊基隆小攤按 🍗 邀請對方，兩人都同意一起進開車場景——2025-02-09 喬日子他喊小孩子才做選擇、堅持一起去不要會合，她開車載他、他排暖暖→十分→平溪；沿路 4 站兩人各記得一半（龍鳳腿排隊／恐龍公園與包包裡的礦票／石頭火鍋／五顆星冰與散步），兩半都拼上才前進，結尾她載他回家、約下次去沒有人的地方，結束回原位置<br>🏮 給你看夜市：右下夜市街口按 🏮 邀請對方，兩人都同意一起進夜市街場景——2023-10-31 她傳「給你看夜市」、他猜中中壢喊我也要逛；沿街 4 攤慢慢走（金沙臭豆腐／烤玉米挑不硬的／東山鴨頭今天沒開／鳥蛋），她選攤、他慢慢走陪她看，催太快散步值不加，逛夜市是散步不是吃東西，結束回原位置<br>💐 花花陪你兩年：右邊 4 號倉庫按 💐 邀請對方，兩人都同意一起進畢業展場景——2025-06-07 她顧櫃檯約他下午兩三點，他 11 點就出門喊太早也要去、先去附近等；下午雨超大她叫他躲雨，他說已經出了來不及，淋雨走進倉庫看展等她下班；她顧櫃檯、他看展，兩邊都好才下班；花放桌上陪她兩年、碩士畢業還可以用（放包包會被追問拿出來了沒），結束回原位置<br>🎋 上上籤的一年：左邊小神社按 🎋 邀請對方，兩人都同意一起進神社場景——2026-10-12 他抽到大大吉（朋友大吉／中吉），她笑他切忌驕傲、明明前幾天才說他飄了；他搖籤、她讀籤，他要選內斂不驕傲，兩人把大大吉＞大吉＞中吉排好（她說沒有不吉的喔）；10-19 00:00 她準時祝生日，說會是上上籤的一年，彩蛋請吃大的／餅乾忘記／第一張名片只給妳一張，結束回原位置<br>🍦 天時地利人和才吃得到把餔：右邊把餔小車按 🍦 邀請對方，兩人都同意一起進小車場景——2023-10-26 她坐在教室吃把餔、平常都買四球；12-07 他翻出她吃冰的照片喊冰淇淋合輯，說我都有記得你喜歡吃的東西（冰淇淋跟玉米）；她判定天時地利人和等阿北出現（太冷阿北冬眠、太熱融超快），他選四球加玉米，12-11 她買完阿北就收攤、給她好大一隻，收進冰淇淋合輯，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——右下大按鈕拋竿、咬餌❗再按拉竿，先三隻，小小隻到底算嗎？她說算，三隻都算 ♥<br>☄️ 流星：躺毯子後流星會在頭頂明顯劃過，右下大按鈕喊「有流星！」，兩人都喊到才算一起看到</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -1018,7 +1043,7 @@ function tryFish(){
     addFloat("🎣 小湖在地圖下方，站在湖邊按 🎣 邀請對方一起釣（看右上小地圖）",me.x,me.y-128,3000);
     return;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   fishAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(LAKE.x,LAKE.y-LAKE.ry-76,"🎣");
   if(mode==="single"){
@@ -1391,7 +1416,7 @@ function openConcert(){
     addFloat("🥭 海報牆在左上（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   concert.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(POSTER.x,POSTER.y+10,"🥭");
   if(mode==="single"){
@@ -1853,14 +1878,17 @@ function renderWall(){
       "2025-06-07 她畢業展顧櫃檯，他太早出門、淋著大雨也要去看展。去右邊 4 號倉庫按 💐 邀請對方，兩人同意進倉庫場景，太早到、淋雨、她顧櫃檯他看展，花放桌上就蓋章。")+
     item("🎋","上上籤的一年章",shrineTotal(),
       "蓋到章了！大大吉最好的欸——但切忌驕傲，她說會是上上籤的一年，沒有不吉的喔 ♥",
-      "2026-10-12 他抽到大大吉，她笑他切忌驕傲；10-19 00:00 她準時祝生日。去左邊上上籤小神社按 🎋 邀請對方，兩人同意進神社場景，搖籤、內斂不驕傲、排好籤運就蓋章。");
+      "2026-10-12 他抽到大大吉，她笑他切忌驕傲；10-19 00:00 她準時祝生日。去左邊上上籤小神社按 🎋 邀請對方，兩人同意進神社場景，搖籤、內斂不驕傲、排好籤運就蓋章。")+
+    item("🍦","天時地利人和章",bapuTotal(),
+      "蓋到章了！天時地利人和才吃得到把餔，這次的收進冰淇淋合輯了——她是阿北腦殘粉，他都有記得 ♥",
+      "2023-10-26 她平常都買四球，12-07 他說冰淇淋跟玉米我都有記得，12-11 她買完阿北就收攤。去右邊把餔小車按 🍦 邀請對方，兩人同意進小車場景，等阿北、選四球加玉米、收進合輯就蓋章。");
   $("wallNote").textContent=(mode==="host"||mode==="guest")
     ?"雙人連線：牆上顯示兩人收集的較多者（你這邊海報 ×"+m.poster+"、毛巾 ×"+m.towel+"；對方海報 ×"+partnerCollection.poster+"、毛巾 ×"+partnerCollection.towel+"）♥"
     :"收集存在這台裝置；雙人連線時會跟對方同步牆上的數量 ♥";
 }
 function openWall(){
-  if(concert.phase!=="idle"||storyScene||postScene||postAct.phase==="invite"||calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite"||giftScene||giftAct.phase==="invite"||keelungScene||keelungAct.phase==="invite"||nightScene||nightAct.phase==="invite"||flowerScene||flowerAct.phase==="invite"||shrineScene||shrineAct.phase==="invite")return;
-  closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  if(concert.phase!=="idle"||storyScene||postScene||postAct.phase==="invite"||calScene||calAct.phase==="invite"||diaryScene||diaryAct.phase==="invite"||bakeScene||bakeAct.phase==="invite"||giftScene||giftAct.phase==="invite"||keelungScene||keelungAct.phase==="invite"||nightScene||nightAct.phase==="invite"||flowerScene||flowerAct.phase==="invite"||shrineScene||shrineAct.phase==="invite"||bapuScene||bapuAct.phase==="invite")return;
+  closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   stagePair(WALL.x,WALL.y+10,"🖼️");
   wallOpen=true;renderWall();
   $("wallPanel").classList.remove("hidden");
@@ -2008,7 +2036,7 @@ function openCalendar(){
     addFloat("📅 日曆架在左邊（看右上小地圖），站在架旁按 📅 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   calAct.pendingReturn={x:me.x,y:me.y};
   stagePair(CAL.x,CAL.y+20,"📅");
   if(mode==="single"){
@@ -2025,7 +2053,7 @@ function openCalendar(){
   return true;
 }
 function enterCalScene(){
-  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   ensureCalDate();
   calAct.returnMe=calAct.pendingReturn||{x:me.x,y:me.y};
   calAct.pendingReturn=null;
@@ -2704,7 +2732,7 @@ function openDiary(){
     addFloat("📓 日記本在中央長椅旁（看右上小地圖），站在旁邊按 📓 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   diaryAct.pendingReturn={x:me.x,y:me.y};
   stagePair(DIARY.x,DIARY.y,"📓");
   if(mode==="single"){
@@ -2721,7 +2749,7 @@ function openDiary(){
   return true;
 }
 function enterDiaryScene(){
-  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   diaryAct.returnMe=diaryAct.pendingReturn||{x:me.x,y:me.y};
   diaryAct.pendingReturn=null;
   diaryAct.returnPartner={x:partner.x,y:partner.y};
@@ -3280,7 +3308,7 @@ function openPostcard(){
     addFloat("📮 郵筒在左下（看右上小地圖），站在郵筒旁按 📮 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   postAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(MAILBOX.x,MAILBOX.y,"📮");
   if(mode==="single"){
@@ -3296,7 +3324,7 @@ function openPostcard(){
   return true;
 }
 function enterPostScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   postAct.returnMe=postAct.pendingReturn||{x:me.x,y:me.y};
   postAct.pendingReturn=null;
   postAct.returnPartner={x:partner.x,y:partner.y};
@@ -3906,7 +3934,7 @@ function openCar(){
     addFloat("🚗 灰灰的車在上方（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   stagePair(CAR.x,CAR.y+30,"🚗");
   if(mode==="single"){
     partner.bubble="好啦，這次坐副駕 🚗♥";partner.bubbleUntil=performance.now()+3200;
@@ -4116,7 +4144,7 @@ function renderCar(){
    咪嚕坐副駕（單人 NPC 跟車；雙人對方按 🚙 上車當乘客），車位／方向雙人同步，
    右下大按鈕停車下車，活動點旁停車就能下車玩。依據仍是兩人的車：她開車載他、
    副駕是他的位置、遠離喧囂去沒有人的地方（v40 查證）。 */
-function driveBusy(){return flowerScene||shrineScene||nightScene||keelungScene||fishScene||fishAct.phase==="invite"||meteor.on||concert.phase!=="idle"||carScene||campScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene;}
+function driveBusy(){return flowerScene||shrineScene||bapuScene||nightScene||keelungScene||fishScene||fishAct.phase==="invite"||meteor.on||concert.phase!=="idle"||carScene||campScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene;}
 function syncDriveUi(){
   $("btnMenu").classList.toggle("hidden",drive.on||drive.passenger||fishScene);
   if(drive.on||drive.passenger)setMenu(false);
@@ -4327,7 +4355,7 @@ function openTrip(){
     addFloat("🚂 嘉義火車站在右下（看右上小地圖），站在站前按 🚂 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   tripAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(TRAIN.x,TRAIN.y+6,"🚂");
   if(mode==="single"){
@@ -4344,7 +4372,7 @@ function openTrip(){
   return true;
 }
 function enterTripScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   tripAct.returnMe=tripAct.pendingReturn||{x:me.x,y:me.y};
   tripAct.pendingReturn=null;
   tripAct.returnPartner={x:partner.x,y:partner.y};
@@ -4732,7 +4760,7 @@ function openHike(){
     addFloat("⛰️ 金面山登山口在左上內側（看右上小地圖），站在登山口按 ⛰️ 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   hikeAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(MOUNT.x,MOUNT.y+10,"⛰️");
   if(mode==="single"){
@@ -4749,7 +4777,7 @@ function openHike(){
   return true;
 }
 function enterHikeScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   hikeAct.returnMe=hikeAct.pendingReturn||{x:me.x,y:me.y};
   hikeAct.pendingReturn=null;
   hikeAct.returnPartner={x:partner.x,y:partner.y};
@@ -5258,7 +5286,7 @@ function openBake(){
     addFloat("🎂 做蛋糕桌在左下內側（看右上小地圖），站在桌旁按 🎂 邀請對方",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   bakeAct.pendingReturn={x:me.x,y:me.y}; // 結束回邀請前原位置（不是站位後）
   stagePair(BAKE.x,BAKE.y+10,"🎂");
   if(mode==="single"){
@@ -5274,7 +5302,7 @@ function openBake(){
   return true;
 }
 function enterBakeScene(){
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   bakeAct.returnMe=bakeAct.pendingReturn||{x:me.x,y:me.y};
   bakeAct.pendingReturn=null;
   bakeAct.returnPartner={x:partner.x,y:partner.y};
@@ -5836,7 +5864,7 @@ function openCamp(){
     addFloat("⛺ 投票露營帳篷在右下內側（看右上小地圖）",me.x,me.y-128,2800);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   stagePair(CAMP.x,CAMP.y+10,"⛺");
   if(mode==="single"){
     partner.bubble="好啦，一起去露營 ⛺♥";partner.bubbleUntil=performance.now()+3200;
@@ -7578,7 +7606,7 @@ function openGuagua(){
     addFloat("🐸 呱呱山在中央廣場南邊（看右上小地圖 🐸），站在小丘旁按 🐸 邀請對方",me.x,me.y-128,3000);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   guaguaAct.pendingReturn={x:me.x,y:me.y};
   stagePair(GUAGUA.x,GUAGUA.y,"🐸");
   if(mode==="single"){
@@ -8504,7 +8532,7 @@ function openNight(){
     addFloat("🏮 夜市街口在右下（看右上小地圖 🏮），站在街口旁按 🏮 邀請對方一起慢慢逛",me.x,me.y-128,3000);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   nightAct.pendingReturn={x:me.x,y:me.y};
   stagePair(NIGHTMARKET.x,NIGHTMARKET.y,"🏮");
   if(mode==="single"){
@@ -9011,13 +9039,23 @@ const BAPU={x:2280,y:820};
 function nearBapu(c){return Math.hypot(c.x-BAPU.x,c.y-(BAPU.y+40))<140;}
 let wasNearBapu=false;
 function bapuStep(now){
+  if(bapuAct.phase==="invite"&&now>bapuAct.inviteUntil){
+    const wasInviter=bapuAct.inviteFrom===me.who;
+    bapuAct.phase="idle";bapuAct.inviteFrom="";bapuAct.inviteUntil=0;bapuAct.pendingReturn=null;
+    bapuOpen=false;$("bapuPanel").classList.add("hidden");
+    if(wasInviter)addFloat("🍦 邀請逾時，不硬拉人——改天再一起等阿北",me.x,me.y-128,2800);
+  }
   const near=nearBapu(me);
-  if(near&&!wasNearBapu&&concert.phase==="idle"&&!meteor.on&&!shrineScene&&shrineAct.phase==="idle"&&!flowerScene&&flowerAct.phase==="idle"&&!nightScene&&!keelungScene&&!guaguaScene&&!giftScene&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene){
+  if(near&&!wasNearBapu&&concert.phase==="idle"&&!meteor.on&&!bapuScene&&bapuAct.phase==="idle"&&!shrineScene&&shrineAct.phase==="idle"&&!flowerScene&&flowerAct.phase==="idle"&&!nightScene&&!keelungScene&&!guaguaScene&&!giftScene&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene){
     if(mode==="single"){partner.bubble="天時地利人和才吃得到把餔！阿北今天有來嗎 🍦♥";partner.bubbleUntil=now+3800;}
     else{me.bubble=me.who==="ml"?"我是阿北腦殘粉！平常都買四球 🍦":"你是冰淇淋人——冰淇淋跟玉米，我都有記得 🍦♥";me.bubbleUntil=now+3800;}
-    addFloat("🍦 把餔小車預告：下一版一起等阿北出現",BAPU.x,BAPU.y-128,4400);
+    addFloat("🍦 按 🍦 邀請等阿北：一起進小車場景（已蓋 "+bapuTotal()+" 次章）",BAPU.x,BAPU.y-128,4400);
   }
   wasNearBapu=near;
+  // 單人：等太久咪嚕 NPC 自己判定天時地利人和（玩家也可先選）
+  if(mode==="single"&&bapuScene&&bapuOpen&&now>=bapu.npcNextAt&&bapu.phase==="weather"){
+    bapu.npcNextAt=now+999999;applyBapuWeather(1,false);
+  }
 }
 function drawBapu(now){
   const x=BAPU.x,y=BAPU.y;
@@ -9058,7 +9096,7 @@ function drawBapu(now){
   ctx.fillText("冰淇淋合輯",x+128,y+2);
   ctx.font="bold 11px sans-serif";ctx.fillStyle="#ffd9e6";
   ctx.fillText("天時地利人和",x-128,y-6);ctx.fillText("才吃得到",x-128,y+10);
-  const label="🍦 把餔小車 · 研究版預告";
+  const label="🍦 把餔小車 · 按 🍦 等阿北（已蓋 "+bapuTotal()+" 次）";
   ctx.font="bold 12.5px sans-serif";ctx.textAlign="center";
   const w=ctx.measureText(label).width+18;
   ctx.fillStyle="rgba(20,28,51,.82)";
@@ -9092,13 +9130,13 @@ function flowerFloatXY(){return [480,120];}
 function openFlower(){
   if(!mode)return false;
   if(flowerScene||flowerAct.phase==="invite"||shrineScene||shrineAct.phase==="invite"){flowerOpen=true;$("flowerPanel").classList.remove("hidden");renderFlower();return true;}
-  if(concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||calScene||diaryScene||bakeScene||guaguaScene||giftScene||keelungScene||nightScene||shrineScene)return false;
+  if(concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||calScene||diaryScene||bakeScene||guaguaScene||giftScene||keelungScene||nightScene||shrineScene||bapuScene)return false;
   if(!nearWarehouse(me)){
     me.bubble="4 號倉庫在右邊 💐";me.bubbleUntil=performance.now()+2800;
     addFloat("💐 4 號倉庫在右邊（看右上小地圖 💐），站在倉庫旁按 💐 邀請對方一起進畢業展",me.x,me.y-128,3000);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   flowerAct.pendingReturn={x:me.x,y:me.y};
   stagePair(WAREHOUSE.x,WAREHOUSE.y,"💐");
   if(mode==="single"){
@@ -9478,7 +9516,7 @@ function openShrine(){
     addFloat("🎋 上上籤小神社在左邊（看右上小地圖 🎋），站在神社旁按 🎋 邀請對方一起搖籤",me.x,me.y-128,3000);
     return false;
   }
-  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
   shrineAct.pendingReturn={x:me.x,y:me.y};
   stagePair(SHRINE.x,SHRINE.y,"🎋");
   if(mode==="single"){
@@ -9822,8 +9860,410 @@ function drawShrineScene(now){
   ctx.fillStyle="rgba(20,28,51,.88)";ctx.beginPath();ctx.roundRect(480-tw/2,36,tw,30,15);ctx.fill();
   ctx.fillStyle="#ffe9d6";ctx.fillText(label,480,57);
 }
+/* v51 實作「天時地利人和才吃得到把餔」邀請＋小車場景
+   （v50 研究版設計）：等阿北（咪嚕判定天時地利人和，
+   選錯他笑阿北在土城／去冬眠了，她說再等等；湊齊阿北
+   推車出現）→ 他記得她要四球（哲瑋選球數，選少她說
+   我平常都買四球重選）→ 玉米彩蛋（他記得她最愛冰淇淋
+   跟玉米）→ 買完阿北收攤、給她好大一隻 → 收進冰淇淋
+   合輯蓋「天時地利人和」章。核心不是買冰淇淋，是阿北
+   出不出現全看天時地利人和，而他把她愛吃什麼都記得。 */
+let bapuScene=false,bapuOpen=false,partnerBapuCount=0;
+const bapuAct={phase:"idle",inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,pendingReturn:null};
+const bapu={phase:"weather",scoops:0,corn:-1,npcNextAt:0,doneAt:0,counted:false};
+function bapuCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-bapu-count"),10)||0));}catch(e){return 0;}}
+function bapuTotal(){return Math.max(bapuCount(),partnerBapuCount);}
+function sendBapuCount(){send({t:"bapu",phase:"count",count:bapuCount()});}
+function resetBapuRound(){
+  Object.assign(bapu,{phase:"weather",scoops:0,corn:-1,
+    npcNextAt:performance.now()+20000,doneAt:0,counted:false});
+}
+function resetBapu(){
+  exitBapuScene();
+  bapuAct.phase="idle";bapuAct.inviteFrom="";bapuAct.inviteUntil=0;bapuAct.pendingReturn=null;
+  resetBapuRound();partnerBapuCount=0;
+}
+function bapuFloatXY(){return [480,120];}
+function openBapu(){
+  if(!mode)return false;
+  if(bapuScene||bapuAct.phase==="invite"){bapuOpen=true;$("bapuPanel").classList.remove("hidden");renderBapu();return true;}
+  if(concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||calScene||diaryScene||bakeScene||guaguaScene||giftScene||keelungScene||nightScene||flowerScene||shrineScene)return false;
+  if(!nearBapu(me)){
+    me.bubble="把餔小車在右邊 🍦";me.bubbleUntil=performance.now()+2800;
+    addFloat("🍦 把餔小車在右邊（看右上小地圖 🍦），站在小車旁按 🍦 邀請對方一起等阿北",me.x,me.y-128,3000);
+    return false;
+  }
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
+  bapuAct.pendingReturn={x:me.x,y:me.y};
+  stagePair(BAPU.x,BAPU.y,"🍦");
+  if(mode==="single"){
+    partner.bubble="天時地利人和才吃得到把餔！阿北今天有來嗎 🍦♥";partner.bubbleUntil=performance.now()+3200;
+    return enterBapuScene();
+  }
+  bapuAct.phase="invite";bapuAct.inviteFrom=me.who;bapuAct.inviteUntil=performance.now()+30000;
+  bapuOpen=true;
+  me.bubble=me.who==="ml"?"我是阿北腦殘粉！平常都買四球 🍦":"冰淇淋跟玉米，我都有記得 🍦♥";
+  me.bubbleUntil=performance.now()+3400;
+  $("bapuPanel").classList.remove("hidden");
+  renderBapu();
+  send({t:"bapu",phase:"invite"});
+  return true;
+}
+function enterBapuScene(){
+  closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+  bapuAct.returnMe=bapuAct.pendingReturn||{x:me.x,y:me.y};
+  bapuAct.pendingReturn=null;
+  bapuAct.returnPartner={x:partner.x,y:partner.y};
+  bapuScene=true;bapuAct.phase="scene";bapuAct.inviteFrom="";bapuAct.inviteUntil=0;
+  bapuOpen=true;floats=[];resetBapuRound();
+  charOf("ml").bubble="阿北還沒來…要天時地利人和才吃得到 🍦";charOf("ml").bubbleUntil=performance.now()+3800;
+  charOf("zw").bubble="我陪妳等。阿北今天會來嗎？";charOf("zw").bubbleUntil=performance.now()+3800;
+  spawnHearts(me);spawnHearts(partner);
+  if(mode)$("controls").classList.add("hidden");
+  $("bapuPanel").classList.remove("hidden");
+  renderBapu();
+  return true;
+}
+function exitBapuScene(){
+  if(bapuScene){
+    if(bapuAct.returnMe){me.x=bapuAct.returnMe.x;me.y=bapuAct.returnMe.y;}
+    if(mode==="single"&&bapuAct.returnPartner){partner.x=bapuAct.returnPartner.x;partner.y=bapuAct.returnPartner.y;}
+    snapCam();sendPos(true);
+  }
+  bapuScene=false;bapuOpen=false;
+  if(bapuAct.phase==="scene")bapuAct.phase="idle";
+  bapuAct.returnMe=null;bapuAct.returnPartner=null;
+  const p=$("bapuPanel");if(p)p.classList.add("hidden");
+  if(mode)$("controls").classList.remove("hidden");
+}
+function acceptBapuInvite(mine){
+  if(bapuAct.phase!=="invite")return false;
+  if(mine)send({t:"bapu",phase:"accept"});
+  return enterBapuScene();
+}
+function declineBapuInvite(mine){
+  if(bapuAct.phase!=="invite")return false;
+  if(mine)send({t:"bapu",phase:"decline"});
+  const wasInviter=bapuAct.inviteFrom===me.who;
+  bapuAct.phase="idle";bapuAct.inviteFrom="";bapuAct.inviteUntil=0;bapuAct.pendingReturn=null;
+  bapuOpen=false;$("bapuPanel").classList.add("hidden");
+  addFloat(wasInviter?"🍦 對方先不要，不硬拉——改天再一起等阿北":"🍦 好，改天再一起去把餔小車",me.x,me.y-128,3000);
+  return true;
+}
+function leaveBapu(mine){
+  if(bapuAct.phase==="invite")return declineBapuInvite(mine);
+  if(!bapuScene)return false;
+  if(mine)send({t:"bapu",phase:"leave"});
+  exitBapuScene();
+  addFloat("🍦 回到大世界原位置 · 天時地利人和才吃得到 ♥",me.x,me.y-128,2600);
+  return true;
+}
+function closeBapu(){
+  if(bapuAct.phase==="invite"&&bapuAct.inviteFrom===me.who)send({t:"bapu",phase:"decline"});
+  else if(bapuScene)send({t:"bapu",phase:"leave"});
+  if(bapuAct.phase==="invite"){bapuAct.phase="idle";bapuAct.inviteFrom="";bapuAct.inviteUntil=0;bapuAct.pendingReturn=null;}
+  exitBapuScene();
+}
+function pressBapuWeather(choice){
+  if(!bapuScene||bapu.phase!=="weather")return false;
+  if(mode!=="single"&&me.who!=="ml")return false;
+  return applyBapuWeather(choice,true);
+}
+function applyBapuWeather(choice,mine){
+  if(bapu.phase!=="weather"||!Number.isInteger(choice)||choice<0||choice>2)return false;
+  const now=performance.now();
+  if(mine)send({t:"bapu",phase:"weather",choice:choice});
+  if(choice!==1){
+    if(choice===0){
+      charOf("ml").bubble="這麼冷才不會有把餔…阿北去冬眠了 🥶";charOf("ml").bubbleUntil=now+3400;
+      charOf("zw").bubble="阿北在土城啦 😂 再等等";charOf("zw").bubbleUntil=now+3200;
+      addFloat("🍦 太冷阿北冬眠了——再判斷一次天時地利人和",...bapuFloatXY(),3200);
+    }else{
+      charOf("ml").bubble="太熱了，把餔融超快啦 🫠";charOf("ml").bubbleUntil=now+3400;
+      charOf("zw").bubble="放肚子就好了，肚子是冰箱 😂 再等等";charOf("zw").bubbleUntil=now+3200;
+      addFloat("🍦 太熱冰融超快——再判斷一次天時地利人和",...bapuFloatXY(),3200);
+    }
+    bapu.npcNextAt=now+20000;
+    if(bapuOpen)renderBapu();
+    return true;
+  }
+  bapu.phase="scoops";
+  charOf("ml").bubble="今天又是有可愛阿北把餔的一天！🍦♥";charOf("ml").bubbleUntil=now+4000;
+  charOf("zw").bubble="阿北來了！天時地利人和到了 ♥";charOf("zw").bubbleUntil=now+3800;
+  addFloat("🍦 阿北推車出現了！她是阿北腦殘粉——要幾球？",...bapuFloatXY(),4000);
+  spawnHearts(me);spawnHearts(partner);
+  if(bapuOpen)renderBapu();
+  return true;
+}
+function pressBapuScoops(choice){
+  if(!bapuScene||bapu.phase!=="scoops")return false;
+  if(mode!=="single"&&me.who!=="zw")return false;
+  return applyBapuScoops(choice,true);
+}
+function applyBapuScoops(choice,mine){
+  if(bapu.phase!=="scoops"||!Number.isInteger(choice)||choice<2||choice>4)return false;
+  const now=performance.now();
+  if(mine)send({t:"bapu",phase:"scoops",choice:choice});
+  bapu.scoops=choice;
+  if(choice!==4){
+    charOf("zw").bubble=choice+"球？這樣夠嗎…";charOf("zw").bubbleUntil=now+3200;
+    charOf("ml").bubble="我平常都買四球啦！🍦";charOf("ml").bubbleUntil=now+3400;
+    addFloat("🍦 她平常都買四球——他應該記得的，再選一次",...bapuFloatXY(),3200);
+    if(bapuOpen)renderBapu();
+    return true;
+  }
+  bapu.phase="corn";
+  charOf("zw").bubble="四球！我都有記得妳喜歡吃的東西 ♥";charOf("zw").bubbleUntil=now+4000;
+  charOf("ml").bubble="你記得！我的把餔沒熱量 🍦♥";charOf("ml").bubbleUntil=now+3800;
+  addFloat("🍦 四球過關——他記得：冰淇淋跟玉米。還要加什麼？",...bapuFloatXY(),4000);
+  spawnHearts(me);spawnHearts(partner);
+  if(bapuOpen)renderBapu();
+  return true;
+}
+function pressBapuCorn(choice){
+  if(!bapuScene||bapu.phase!=="corn")return false;
+  if(mode!=="single"&&me.who!=="zw")return false;
+  return applyBapuCorn(choice,true);
+}
+function applyBapuCorn(choice,mine){
+  if(bapu.phase!=="corn"||(choice!==0&&choice!==1))return false;
+  const now=performance.now();
+  if(mine)send({t:"bapu",phase:"corn",choice:choice});
+  if(choice===1){
+    charOf("zw").bubble="就四球，不加別的了？";charOf("zw").bubbleUntil=now+3200;
+    charOf("ml").bubble="你不是說記得我最愛什麼嗎 😏";charOf("ml").bubbleUntil=now+3400;
+    addFloat("🍦 她最愛冰淇淋跟玉米——他記得的，再選一次",...bapuFloatXY(),3200);
+    if(bapuOpen)renderBapu();
+    return true;
+  }
+  bapu.corn=0;bapu.phase="album";
+  charOf("zw").bubble="再加玉米！妳最愛冰淇淋跟玉米 🌽♥";charOf("zw").bubbleUntil=now+4000;
+  charOf("ml").bubble="好大一隻！阿北給我好大一隻 🍦♥";charOf("ml").bubbleUntil=now+4000;
+  addFloat("🍦 買完了，阿北就收攤——他就為了賣給妳才來擺攤",...bapuFloatXY(),4400);
+  spawnHearts(me);spawnHearts(partner);
+  if(bapuOpen)renderBapu();
+  return true;
+}
+function pressBapuAlbum(){
+  if(!bapuScene||bapu.phase!=="album")return false;
+  return applyBapuAlbum(true);
+}
+function applyBapuAlbum(mine){
+  if(bapu.phase!=="album")return false;
+  if(mine)send({t:"bapu",phase:"album"});
+  finishBapu();
+  return true;
+}
+function finishBapu(){
+  bapu.phase="done";bapu.doneAt=performance.now();
+  if(!bapu.counted){
+    bapu.counted=true;
+    try{localStorage.setItem("zwml-bapu-count",String(bapuCount()+1));}catch(e){}
+  }
+  const now=performance.now();
+  addFloat("🍦 天時地利人和章蓋好了！收進冰淇淋合輯（共 "+bapuTotal()+" 次）",...bapuFloatXY(),4500);
+  charOf("ml").bubble="收進冰淇淋合輯！我是阿北腦殘粉 🍦♥";charOf("ml").bubbleUntil=now+4200;
+  charOf("zw").bubble="妳是冰淇淋人——我都有記得 ♥";charOf("zw").bubbleUntil=now+4200;
+  spawnHearts(me);spawnHearts(partner);
+  sendBapuCount();
+  if(bapuOpen)renderBapu();
+}
+function nextBapu(){
+  if(bapu.phase!=="done")return false;
+  if(performance.now()-bapu.doneAt<800)return false;
+  resetBapuRound();
+  charOf("ml").bubble="再等一次阿北！天時地利人和 🍦";charOf("ml").bubbleUntil=performance.now()+3200;
+  charOf("zw").bubble="四球加玉米，我記得 ♥";charOf("zw").bubbleUntil=performance.now()+3200;
+  send({t:"bapu",phase:"new"});
+  if(bapuOpen)renderBapu();
+  return true;
+}
+function renderBapu(){
+  const body=$("bapuBody");
+  if(bapuAct.phase==="invite"){
+    if(bapuAct.inviteFrom===me.who){
+      body.innerHTML='<p id="bapuStatus">邀請已送出，等'+partner.name+'接受…\n兩人都同意才一起去把餔小車等阿北，拒絕不硬拉 🍦</p>'+
+        '<button class="bapuWide" id="btnBapuCancel">取消邀請</button>';
+      $("btnBapuCancel").onclick=()=>declineBapuInvite(true);
+    }else{
+      body.innerHTML='<p id="bapuStatus">'+partner.name+'邀請你去把餔小車 🍦\n接受就一起等阿北：她判定天時地利人和、他記得她要四球加玉米，買完收攤收進冰淇淋合輯。</p>'+
+        '<div class="bapuGrid"><button class="bapuBtn main" id="btnBapuAccept">接受，一起等阿北 ♥</button>'+
+        '<button class="bapuBtn" id="btnBapuDecline">先不要</button></div>';
+      $("btnBapuAccept").onclick=()=>acceptBapuInvite(true);
+      $("btnBapuDecline").onclick=()=>declineBapuInvite(true);
+    }
+    return;
+  }
+  const stops=[["weather","🍦 等阿北"],["scoops","🍨 他記得四球"],["corn","🌽 玉米彩蛋"],["album","📒 冰淇淋合輯"],["done","♥ 天時地利人和"]];
+  const order=stops.map(s=>s[0]),cur=order.indexOf(bapu.phase);
+  const board='<div class="bapuBoard">'+stops.map((s,i)=>
+    '<span class="stop '+(i<cur||bapu.phase==="done"?"done":i===cur?"now":"")+'">'+s[1]+"</span>").join("")+"</div>";
+  let status="",html=board;
+  if(bapu.phase==="done"){
+    status="天時地利人和章蓋好了 🍦♥（共 "+bapuTotal()+" 次）\n這次的把餔收進冰淇淋合輯了——她是阿北腦殘粉，他都有記得。";
+    html+='<button id="btnBapuNext" class="bapuWide main">再等一次阿北 🍦</button>';
+  }else if(bapu.phase==="weather"){
+    status="🍦 阿北還沒來，要天時地利人和才吃得到把餔。\n咪嚕判定：今天是什麼天氣？";
+    if(me.who==="ml"||mode==="single")html+='<div class="bapuGrid3"><button class="bapuBtn" data-bweather="0">太冷 🥶</button>'+
+      '<button class="bapuBtn main" data-bweather="1">剛剛好 ☀️</button>'+
+      '<button class="bapuBtn" data-bweather="2">太熱 🫠</button></div>';
+    else html+='<p id="bapuStatus2">陪她等——她說再等等，你笑阿北在土城 🍦</p>';
+  }else if(bapu.phase==="scoops"){
+    status="🍨 阿北來了！今天又是有可愛阿北把餔的一天。\n阿北問要幾球——哲瑋記得她平常買幾球嗎？";
+    if(me.who==="zw"||mode==="single")html+='<div class="bapuGrid3"><button class="bapuBtn" data-bscoops="2">兩球</button>'+
+      '<button class="bapuBtn" data-bscoops="3">三球</button>'+
+      '<button class="bapuBtn main" data-bscoops="4">四球 🍦</button></div>';
+    else html+='<p id="bapuStatus2">看他記不記得——你平常都買四球 😏</p>';
+  }else if(bapu.phase==="corn"){
+    status="🌽 四球！她喊沒熱量，他吐槽三球肥。\n他記得她最愛冰淇淋跟玉米——還要加什麼？";
+    if(me.who==="zw"||mode==="single")html+='<div class="bapuGrid"><button class="bapuBtn main" data-bcorn="0">加玉米 🌽</button>'+
+      '<button class="bapuBtn" data-bcorn="1">不加了</button></div>';
+    else html+='<p id="bapuStatus2">等他想起來你最愛什麼 😏</p>';
+  }else if(bapu.phase==="album"){
+    status="📒 她買完阿北就收攤，給她好大一隻。\n他就為了賣給妳才來擺攤——收進合輯吧。";
+    html+='<button class="bapuWide main" id="btnBapuAlbum">收進冰淇淋合輯 📒♥</button>';
+  }
+  if(bapuScene)html+='<button id="btnBapuLeave" class="bapuWide secondary">離開，回大世界</button>';
+  html='<p id="bapuStatus"></p>'+html+
+    '<p id="bapuNote">2023-10-26 她坐在教室吃把餔、平常都買四球；12-07 他翻出她吃冰的照片喊冰淇淋合輯，說你最愛冰淇淋跟玉米、我都有記得；12-11 她買完阿北就收攤、給她好大一隻，她說我是阿北腦殘粉；2024-04-16 要天時地利人和才吃得到把餔，10-09 阿北去冬眠了。已蓋 '+bapuTotal()+' 次天時地利人和章 🍦</p>';
+  body.innerHTML=html;
+  $("bapuStatus").textContent=status;
+  document.querySelectorAll("[data-bweather]").forEach(b=>b.onclick=()=>pressBapuWeather(+b.dataset.bweather));
+  document.querySelectorAll("[data-bscoops]").forEach(b=>b.onclick=()=>pressBapuScoops(+b.dataset.bscoops));
+  document.querySelectorAll("[data-bcorn]").forEach(b=>b.onclick=()=>pressBapuCorn(+b.dataset.bcorn));
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
+  bind("btnBapuAlbum",pressBapuAlbum);
+  bind("btnBapuNext",nextBapu);
+  bind("btnBapuLeave",()=>leaveBapu(true));
+}
+function drawBapuScene(now){
+  // 把餔小車場景：遮陽傘、冰櫃四球、阿北（等到才出現）、合輯小牌
+  const sunny=bapu.phase!=="weather";
+  const sky=ctx.createLinearGradient(0,0,0,640);
+  if(sunny){sky.addColorStop(0,"#8fd0ff");sky.addColorStop(.6,"#cdeaff");sky.addColorStop(1,"#fff3d6");}
+  else{sky.addColorStop(0,"#9fb4c8");sky.addColorStop(.6,"#c4d2de");sky.addColorStop(1,"#e8e2d4");}
+  ctx.fillStyle=sky;ctx.fillRect(0,0,960,640);
+  if(sunny){
+    ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(856,74,30,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(255,209,102,.7)";ctx.lineWidth=4;
+    for(let i=0;i<8;i++){const a=i/8*6.28+now/2400;
+      ctx.beginPath();ctx.moveTo(856+Math.cos(a)*40,74+Math.sin(a)*40);
+      ctx.lineTo(856+Math.cos(a)*52,74+Math.sin(a)*52);ctx.stroke();}
+  }else{
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    [[150,80],[300,58],[700,66]].forEach(c=>{
+      ctx.beginPath();ctx.ellipse(c[0],c[1],64,24,0,0,7);ctx.fill();
+      ctx.beginPath();ctx.ellipse(c[0]+44,c[1]+8,48,20,0,0,7);ctx.fill();});
+    ctx.font="bold 15px sans-serif";ctx.textAlign="center";ctx.fillStyle="#5a6a7a";
+    ctx.fillText("阿北今天有來嗎…",480,96);
+  }
+  // 天時地利人和三塊小牌
+  [["天時",300],["地利",480],["人和",660]].forEach((b,i)=>{
+    const lit=sunny;
+    ctx.fillStyle=lit?"#fff3d6":"#e8e2d4";ctx.beginPath();ctx.roundRect(b[1]-52,132,104,52,10);ctx.fill();
+    ctx.strokeStyle=lit?"#ff8fb3":"#9aa4ae";ctx.lineWidth=lit?4:3;ctx.stroke();
+    ctx.font="bold 24px sans-serif";ctx.textAlign="center";ctx.fillStyle=lit?"#8a3b5e":"#7a848e";
+    ctx.fillText(b[0]+(lit?" ✓":" ？"),b[1],167);
+  });
+  // 地面
+  ctx.fillStyle="#a8d8a8";ctx.fillRect(0,480,960,160);
+  ctx.fillStyle="#8fc98f";ctx.fillRect(0,480,960,10);
+  ctx.fillStyle="#e8dcc0";ctx.beginPath();ctx.ellipse(480,540,330,52,0,0,7);ctx.fill();
+  // 阿北（天時地利人和湊齊才推車出現）
+  if(sunny){
+    const bobA=Math.sin(now/460)*2,ax=398;
+    ctx.fillStyle="#f2c49b";ctx.beginPath();ctx.arc(ax,330+bobA,26,0,7);ctx.fill();
+    ctx.fillStyle="#5a93c9";ctx.beginPath();ctx.arc(ax,318+bobA,27,3.4,6.0);ctx.fill();
+    ctx.fillRect(ax-28,312+bobA,56,8);
+    ctx.fillStyle="#3a3a4a";
+    ctx.beginPath();ctx.arc(ax-10,332+bobA,3,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(ax+10,332+bobA,3,0,7);ctx.fill();
+    ctx.strokeStyle="#8a5a3a";ctx.lineWidth=3;ctx.beginPath();
+    ctx.arc(ax,340+bobA,10,.3,2.8);ctx.stroke();
+    ctx.fillStyle="#fff8e6";ctx.beginPath();ctx.roundRect(ax-34,358+bobA,68,48,10);ctx.fill();
+    ctx.font="bold 13px sans-serif";ctx.fillStyle="#8a3b5e";ctx.textAlign="center";
+    ctx.fillText("阿北",ax,388+bobA);
+  }
+  // 遮陽傘＋冰櫃小車
+  ctx.fillStyle="#5a4230";ctx.fillRect(476,206,8,220);
+  ctx.fillStyle="#ff8fb3";ctx.beginPath();
+  ctx.moveTo(300,268);ctx.quadraticCurveTo(480,168,660,268);
+  ctx.quadraticCurveTo(570,244,480,268);ctx.quadraticCurveTo(390,244,300,268);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="#fff3d6";ctx.beginPath();
+  ctx.moveTo(390,240);ctx.quadraticCurveTo(480,192,570,240);
+  ctx.quadraticCurveTo(525,226,480,240);ctx.quadraticCurveTo(435,226,390,240);
+  ctx.closePath();ctx.fill();
+  ctx.font="bold 19px sans-serif";ctx.textAlign="center";ctx.fillStyle="#8a3b5e";
+  ctx.fillText("把餔小車",480,240);
+  ctx.fillStyle="#bfe3ff";ctx.beginPath();ctx.roundRect(348,398,264,96,12);ctx.fill();
+  ctx.strokeStyle="#5a93c9";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle="#e8f6ff";ctx.fillRect(348,398,264,20);
+  const bob=Math.sin(now/520)*2;
+  [["#ffb3d1",402],["#fff3d6",452],["#b8e6c9",502],["#c9b8ff",552]].forEach((b,i)=>{
+    const got=bapu.phase==="corn"||bapu.phase==="album"||bapu.phase==="done"||(bapu.phase==="scoops"&&bapu.scoops>i);
+    ctx.globalAlpha=sunny?1:.45;
+    ctx.fillStyle=b[0];ctx.beginPath();ctx.arc(b[1],452+bob,got?24:20,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(90,66,48,.35)";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.globalAlpha=1;
+  });
+  ctx.font="bold 13px sans-serif";ctx.fillStyle="#3a5a7a";
+  ctx.fillText("平常都買四球",416,486);ctx.fillText("沒熱量！",548,486);
+  ctx.fillStyle="#3a3a4a";
+  ctx.beginPath();ctx.arc(396,508,19,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(564,508,19,0,7);ctx.fill();
+  if(bapu.phase==="album"||bapu.phase==="done"){
+    ctx.save();ctx.translate(480,446);ctx.rotate(-.06);
+    ctx.fillStyle="#fff8e6";ctx.beginPath();ctx.roundRect(-64,-24,128,48,8);ctx.fill();
+    ctx.strokeStyle="#d9a05a";ctx.lineWidth=3;ctx.stroke();
+    ctx.font="bold 19px sans-serif";ctx.fillStyle="#8a5a2e";ctx.textAlign="center";
+    ctx.fillText("收攤啦 🍦",0,7);ctx.restore();
+  }
+  // 冰淇淋合輯小牌
+  ctx.fillStyle="#fff8e6";ctx.beginPath();ctx.roundRect(688,392,108,84,8);ctx.fill();
+  ctx.strokeStyle="#d9a05a";ctx.lineWidth=2.5;ctx.stroke();
+  ctx.font="20px sans-serif";ctx.textAlign="center";ctx.fillText("🍦🍦🍦",742,424);
+  ctx.font="bold 14px sans-serif";ctx.fillStyle="#8a5a2e";
+  ctx.fillText("冰淇淋合輯",742,450);
+  ctx.font="bold 12px sans-serif";ctx.fillText("已收 "+bapuTotal()+" 次",742,468);
+  if(bapu.corn===0){ctx.font="30px sans-serif";ctx.fillText("🌽",196,452+bob);}
+  const zw=charOf("zw"),ml=charOf("ml");
+  const bobC=Math.sin(now/420)*3;
+  drawChar(Object.assign({},zw,{x:262,y:574+bobC,dir:"right",moving:false}),now);
+  drawChar(Object.assign({},ml,{x:698,y:574-bobC,dir:"left",moving:false}),now);
+  if(bapu.phase==="album"||bapu.phase==="done"){
+    // 好大一隻（阿北給她的）
+    const gx=640,gy=512-bobC;
+    ctx.fillStyle="#d9a05a";ctx.beginPath();
+    ctx.moveTo(gx-22,gy+18);ctx.lineTo(gx+22,gy+18);ctx.lineTo(gx,gy+66);ctx.closePath();ctx.fill();
+    [["#ffb3d1",-18,-8],["#fff3d6",18,-8],["#b8e6c9",-10,-34],["#c9b8ff",12,-36]].forEach(b=>{
+      ctx.fillStyle=b[0];ctx.beginPath();ctx.arc(gx+b[1],gy+b[2],21,0,7);ctx.fill();
+      ctx.strokeStyle="rgba(90,66,48,.35)";ctx.lineWidth=1.6;ctx.stroke();});
+    ctx.font="bold 13px sans-serif";ctx.fillStyle="#8a3b5e";ctx.textAlign="center";
+    ctx.fillText("好大一隻！",gx,gy-66);
+  }
+  ctx.font="22px sans-serif";ctx.fillStyle="#ff7aa8";ctx.textAlign="center";
+  ctx.fillText("♥",480,556+Math.sin(now/500)*4);
+  if(bapu.phase==="done"){
+    ctx.save();ctx.translate(480,250);ctx.rotate(-.08);
+    ctx.strokeStyle="#ff8fb3";ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,74,0,7);ctx.stroke();
+    ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,63,0,7);ctx.stroke();
+    ctx.font="40px sans-serif";ctx.textAlign="center";ctx.fillText("🍦",0,-4);
+    ctx.font="bold 15px sans-serif";ctx.fillStyle="#8a3b5e";ctx.fillText("天時地利人和",0,32);
+    ctx.restore();
+  }
+  const label=bapu.phase==="done"?"🍦 天時地利人和章蓋好了 · 收進冰淇淋合輯 ♥":
+    bapu.phase==="weather"?"🍦 等阿北：天時地利人和才吃得到":
+    bapu.phase==="scoops"?"🍨 阿北來了！他記得她要幾球？":
+    bapu.phase==="corn"?"🌽 四球過關——她最愛的還有玉米":
+    "📒 買完阿北收攤，好大一隻！";
+  ctx.font="bold 16px sans-serif";ctx.textAlign="center";
+  const tw=ctx.measureText(label).width+28;
+  ctx.fillStyle="rgba(20,28,51,.88)";ctx.beginPath();ctx.roundRect(480-tw/2,36,tw,30,15);ctx.fill();
+  ctx.fillStyle="#ffe9d6";ctx.fillText(label,480,57);
+}
 function drawMinimap(W,H){
-  if(!mode||concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene||keelungScene||nightScene||flowerScene||shrineScene)return;
+  if(!mode||concert.phase!=="idle"||campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene||keelungScene||nightScene||flowerScene||shrineScene||bapuScene)return;
   const mw=Math.min(190,W*0.36),mh=mw*WORLD.h/WORLD.w,x=W-mw-10,y=Math.max(96,H*0.085);
   ctx.fillStyle="rgba(20,28,51,.78)";
   ctx.beginPath();ctx.roundRect(x-4,y-4,mw+8,mh+8,10);ctx.fill();
@@ -9841,15 +10281,15 @@ function drawMinimap(W,H){
 }
 function drawScene(now){
   const W=canvas.width,H=canvas.height;
-  const inScene=campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene||keelungScene||nightScene||flowerScene||shrineScene||concertScene;
+  const inScene=campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene||keelungScene||nightScene||flowerScene||shrineScene||bapuScene||concertScene;
   const scale=inScene?Math.min(W/VIEW.w,H/VIEW.h):Math.max(W/worldView.w,H/worldView.h);
   const ox=inScene?(W-VIEW.w*scale)/2:(W-worldView.w*scale)/2;
   /* 直式場景置中在面板上方區域，不留一大片黑空 */
   const oy=inScene?(H>W?Math.max(48,(H*0.70-VIEW.h*scale)/2):(H-VIEW.h*scale)/2):(H-worldView.h*scale)/2;
   const bgG=ctx.createLinearGradient(0,0,0,H);bgG.addColorStop(0,"#1b2440");bgG.addColorStop(.55,"#22355c");bgG.addColorStop(1,"#1d3a2e");ctx.fillStyle=bgG;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
-  if(campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene||keelungScene||nightScene||flowerScene||shrineScene){
-    if(carScene)drawCarScene(now);else if(fishScene)drawFishScene(now);else if(tripScene)drawTripScene(now);else if(hikeScene)drawHikeScene(now);else if(storyScene)drawStoryScene(now);else if(postScene)drawPostScene(now);else if(bakeScene)drawBakeScene(now);else if(calScene)drawCalScene(now);else if(diaryScene)drawDiaryScene(now);else if(guaguaScene)drawGuaguaScene(now);else if(giftScene)drawGiftScene(now);else if(keelungScene)drawKeelungScene(now);else if(nightScene)drawNightScene(now);else if(flowerScene)drawFlowerScene(now);else if(shrineScene)drawShrineScene(now);else drawCampScene(now);
+  if(campScene||carScene||fishScene||tripScene||hikeScene||storyScene||postScene||bakeScene||calScene||diaryScene||guaguaScene||giftScene||keelungScene||nightScene||flowerScene||shrineScene||bapuScene){
+    if(carScene)drawCarScene(now);else if(fishScene)drawFishScene(now);else if(tripScene)drawTripScene(now);else if(hikeScene)drawHikeScene(now);else if(storyScene)drawStoryScene(now);else if(postScene)drawPostScene(now);else if(bakeScene)drawBakeScene(now);else if(calScene)drawCalScene(now);else if(diaryScene)drawDiaryScene(now);else if(guaguaScene)drawGuaguaScene(now);else if(giftScene)drawGiftScene(now);else if(keelungScene)drawKeelungScene(now);else if(nightScene)drawNightScene(now);else if(flowerScene)drawFlowerScene(now);else if(shrineScene)drawShrineScene(now);else if(bapuScene)drawBapuScene(now);else drawCampScene(now);
     floats=floats.filter(f=>now<f.until);
     floats.forEach(f=>{
       ctx.font="bold 16px sans-serif";ctx.textAlign="center";
@@ -10215,7 +10655,7 @@ function loop(now){
   bapuStep(now);
     fishStep(now);
     concertStep(now,dt);
-    if(mode==="single"&&!drive.on&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene&&!guaguaScene&&!giftScene&&!keelungScene&&!nightScene&&!flowerScene&&!shrineScene)npcStep(now,dt);
+    if(mode==="single"&&!drive.on&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&!tripScene&&!hikeScene&&!storyScene&&!postScene&&!bakeScene&&!calScene&&!diaryScene&&!guaguaScene&&!giftScene&&!keelungScene&&!nightScene&&!flowerScene&&!shrineScene&&!bapuScene)npcStep(now,dt);
     if(conn&&connected)maybeSendPos(now);
   }
   drawScene(now);
@@ -10293,7 +10733,7 @@ function drawPreview(){
 }
 let previewTimer=null;
 function openWardrobe(who){
-  if(mode){closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();}
+  if(mode){closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();}
   wardrobeWho=canDress(who||me.who)?(who||me.who):me.who;
   wardrobeOpen=true;
   $("wardrobe").classList.remove("hidden");
@@ -10333,16 +10773,16 @@ function setupConn(c,isHost){
     }
     me.y=partner.y=WORLD.h/2;
     snapCam();
-    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();resetDrive();
+    resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();resetBapu();resetDrive();
     enterGame(isHost?"雙人 ♥ 房間 "+myCode:"雙人 ♥ 已加入");
-    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();sendCampCounts();sendStoryCount();sendGiftCount();sendGuaguaCount();sendKeelungCount();sendNightCount();sendFlowerCount();sendShrineCount();
+    send({t:"hello",outfit:me.outfit,fishCount:me.fishCount});sendCollection();sendCalPages();sendMeteorCounts();sendDiaryBooks();sendPostCounts();sendCarCounts();sendTripCounts();sendHikeCounts();sendBakeCounts();sendCampCounts();sendStoryCount();sendGiftCount();sendGuaguaCount();sendKeelungCount();sendNightCount();sendFlowerCount();sendShrineCount();sendBapuCount();
     sendPos(true);
     toast(isHost?"咪嚕加入了！一起走走吧 ♥":"連上了！哲瑋在等你 ♥");
   });
   c.on("data",onData);
   c.on("close",()=>{
     if(leaving)return;
-    connected=false;resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();resetDrive();
+    connected=false;resetFishing();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();resetBapu();resetDrive();
     toast("對方離開了或連線中斷了。","回到標題",backToTitle);
   });
   c.on("error",err=>{
@@ -10458,7 +10898,7 @@ function onData(d){
   }else if(d.t==="diary"){
     const pageOk=Number.isInteger(d.page)&&d.page===diary.page;
     if(d.phase==="invite"&&diaryAct.phase==="idle"&&!diaryScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       diaryAct.phase="invite";diaryAct.inviteFrom=partner.who;diaryAct.inviteUntil=performance.now()+30000;
       diaryAct.pendingReturn={x:me.x,y:me.y};
       diaryOpen=true;$("diaryPanel").classList.remove("hidden");renderDiary();
@@ -10521,7 +10961,7 @@ function onData(d){
     }
   }else if(d.t==="guagua"){
     if(d.phase==="invite"&&guaguaAct.phase==="idle"&&!guaguaScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!diaryScene&&diaryAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"&&!giftScene&&giftAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       guaguaAct.phase="invite";guaguaAct.inviteFrom=partner.who;guaguaAct.inviteUntil=performance.now()+30000;
       guaguaAct.pendingReturn={x:me.x,y:me.y};
       guaguaOpen=true;$("guaguaPanel").classList.remove("hidden");renderGuagua();
@@ -10575,7 +11015,7 @@ function onData(d){
     }
   }else if(d.t==="night"){
     if(d.phase==="invite"&&nightAct.phase==="idle"&&!nightScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!diaryScene&&diaryAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"&&!guaguaScene&&guaguaAct.phase==="idle"&&!giftScene&&giftAct.phase==="idle"&&!keelungScene&&keelungAct.phase==="idle"&&!flowerScene&&flowerAct.phase==="idle"&&!shrineScene&&shrineAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       nightAct.phase="invite";nightAct.inviteFrom=partner.who;nightAct.inviteUntil=performance.now()+30000;
       nightAct.pendingReturn={x:me.x,y:me.y};
       nightOpen=true;$("nightPanel").classList.remove("hidden");renderNight();
@@ -10599,7 +11039,7 @@ function onData(d){
     }
   }else if(d.t==="flower"){
     if(d.phase==="invite"&&flowerAct.phase==="idle"&&!flowerScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!diaryScene&&diaryAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"&&!guaguaScene&&guaguaAct.phase==="idle"&&!giftScene&&giftAct.phase==="idle"&&!keelungScene&&keelungAct.phase==="idle"&&!nightScene&&nightAct.phase==="idle"&&!shrineScene&&shrineAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       flowerAct.phase="invite";flowerAct.inviteFrom=partner.who;flowerAct.inviteUntil=performance.now()+30000;
       flowerAct.pendingReturn={x:me.x,y:me.y};
       flowerOpen=true;$("flowerPanel").classList.remove("hidden");renderFlower();
@@ -10624,8 +11064,8 @@ function onData(d){
       resetFlowerRound();if(flowerOpen)renderFlower();
     }
   }else if(d.t==="shrine"){
-    if(d.phase==="invite"&&shrineAct.phase==="idle"&&!shrineScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!diaryScene&&diaryAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"&&!guaguaScene&&guaguaAct.phase==="idle"&&!giftScene&&giftAct.phase==="idle"&&!keelungScene&&keelungAct.phase==="idle"&&!nightScene&&nightAct.phase==="idle"&&!flowerScene&&flowerAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();
+    if(d.phase==="invite"&&shrineAct.phase==="idle"&&!shrineScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!diaryScene&&diaryAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"&&!guaguaScene&&guaguaAct.phase==="idle"&&!giftScene&&giftAct.phase==="idle"&&!keelungScene&&keelungAct.phase==="idle"&&!nightScene&&nightAct.phase==="idle"&&!flowerScene&&flowerAct.phase==="idle"&&!bapuScene&&bapuAct.phase==="idle"){
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeBapu();
       shrineAct.phase="invite";shrineAct.inviteFrom=partner.who;shrineAct.inviteUntil=performance.now()+30000;
       shrineAct.pendingReturn={x:me.x,y:me.y};
       shrineOpen=true;$("shrinePanel").classList.remove("hidden");renderShrine();
@@ -10651,9 +11091,35 @@ function onData(d){
     }else if(d.phase==="new"&&shrineScene&&shrine.phase==="done"){
       resetShrineRound();if(shrineOpen)renderShrine();
     }
+  }else if(d.t==="bapu"){
+    if(d.phase==="invite"&&bapuAct.phase==="idle"&&!bapuScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!diaryScene&&diaryAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"&&!guaguaScene&&guaguaAct.phase==="idle"&&!giftScene&&giftAct.phase==="idle"&&!keelungScene&&keelungAct.phase==="idle"&&!nightScene&&nightAct.phase==="idle"&&!flowerScene&&flowerAct.phase==="idle"&&!shrineScene&&shrineAct.phase==="idle"){
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      bapuAct.phase="invite";bapuAct.inviteFrom=partner.who;bapuAct.inviteUntil=performance.now()+30000;
+      bapuAct.pendingReturn={x:me.x,y:me.y};
+      bapuOpen=true;$("bapuPanel").classList.remove("hidden");renderBapu();
+      partner.bubble=partner.who==="ml"?"我是阿北腦殘粉！平常都買四球 🍦":"冰淇淋跟玉米，我都有記得 🍦♥";
+      partner.bubbleUntil=performance.now()+3400;
+      addFloat("🍦 "+partner.name+"邀請你去把餔小車等阿北",me.x,me.y-128,3600);
+    }else if(d.phase==="accept"&&bapuAct.phase==="invite"&&bapuAct.inviteFrom===me.who){acceptBapuInvite(false);}
+    else if(d.phase==="decline"&&bapuAct.phase==="invite"){declineBapuInvite(false);}
+    else if(d.phase==="leave"&&bapuScene){leaveBapu(false);}
+    else if(d.phase==="count"){
+      partnerBapuCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
+      if(bapuOpen)renderBapu();if(wallOpen)renderWall();
+    }else if(d.phase==="weather"&&bapuScene&&partner.who==="ml"&&bapu.phase==="weather"&&Number.isInteger(d.choice)&&d.choice>=0&&d.choice<=2){
+      applyBapuWeather(d.choice,false);
+    }else if(d.phase==="scoops"&&bapuScene&&partner.who==="zw"&&bapu.phase==="scoops"&&Number.isInteger(d.choice)&&d.choice>=2&&d.choice<=4){
+      applyBapuScoops(d.choice,false);
+    }else if(d.phase==="corn"&&bapuScene&&partner.who==="zw"&&bapu.phase==="corn"&&(d.choice===0||d.choice===1)){
+      applyBapuCorn(d.choice,false);
+    }else if(d.phase==="album"&&bapuScene&&bapu.phase==="album"){
+      applyBapuAlbum(false);
+    }else if(d.phase==="new"&&bapuScene&&bapu.phase==="done"){
+      resetBapuRound();if(bapuOpen)renderBapu();
+    }
   }else if(d.t==="postcard"){
     if(d.phase==="invite"&&postAct.phase==="idle"&&!postScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closeCar();closeTrip();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       postAct.phase="invite";postAct.inviteFrom=partner.who;postAct.inviteUntil=performance.now()+30000;
       postAct.pendingReturn={x:me.x,y:me.y};
       postOpen=true;$("postPanel").classList.remove("hidden");renderPostcard();
@@ -10702,7 +11168,7 @@ function onData(d){
       partnerCarCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(carOpen)renderCar();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&car.phase==="idle"&&!carScene&&concert.phase==="idle"&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeTrip();closeHike();closeBake();closeCamp();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       car.phase="invite";car.inviteFrom=partner.who;car.inviteUntil=performance.now()+30000;car.note="";
       carOpen=true;$("carPanel").classList.remove("hidden");renderCar();
       partner.bubble="一起坐副駕嘛 🚗";partner.bubbleUntil=performance.now()+3600;
@@ -10731,7 +11197,7 @@ function onData(d){
       partnerTripCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(tripOpen&&tripAct.phase!=="invite")renderTrip();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&tripAct.phase==="idle"&&!tripScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeHike();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       tripAct.phase="invite";tripAct.inviteFrom=partner.who;tripAct.inviteUntil=performance.now()+30000;
       tripOpen=true;$("tripPanel").classList.remove("hidden");renderTrip();
       partner.bubble="我們去嘉義嘛 🚂 兩天塞滿！";partner.bubbleUntil=performance.now()+3600;
@@ -10762,7 +11228,7 @@ function onData(d){
       partnerHikeCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(hikeOpen)renderHike();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&hikeAct.phase==="idle"&&!hikeScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"&&!calScene&&calAct.phase==="idle"&&!bakeScene&&bakeAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeBake();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       hikeAct.phase="invite";hikeAct.inviteFrom=partner.who;hikeAct.inviteUntil=performance.now()+30000;
       hikeAct.pendingReturn={x:me.x,y:me.y};
       hikeOpen=true;$("hikePanel").classList.remove("hidden");renderHike();
@@ -10784,7 +11250,7 @@ function onData(d){
       partnerBakeCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(bakeOpen)renderBake();if(wallOpen)renderWall();
     }else if(d.phase==="invite"&&bakeAct.phase==="idle"&&!bakeScene&&concert.phase==="idle"&&!campScene&&!carScene&&!fishScene&&fishAct.phase==="idle"&&!tripScene&&tripAct.phase==="idle"&&!hikeScene&&hikeAct.phase==="idle"&&!storyScene&&storyAct.phase==="idle"&&!postScene&&postAct.phase==="idle"){
-      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();
+      closeWardrobe();closeWall();closeCalendar();closeDiary();closePostcard();closeCar();closeTrip();closeHike();closeCamp();closeFish();closeStory();closeGuagua();closeGift();closeKeelung();closeNight();closeFlower();closeShrine();closeBapu();
       bakeAct.phase="invite";bakeAct.inviteFrom=partner.who;bakeAct.inviteUntil=performance.now()+30000;
       bakeAct.pendingReturn={x:me.x,y:me.y};
       bakeOpen=true;$("bakePanel").classList.remove("hidden");renderBake();
@@ -10904,7 +11370,7 @@ function joinGame(){
   });
 }
 function backToTitle(){
-  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();
+  cleanupPeer();mode=null;closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();resetBapu();
   partnerCollection={poster:0,towel:0};
   $("hud").classList.add("hidden");$("controls").classList.add("hidden");$("chatbar").classList.add("hidden");
   setWho(me,"zw");setWho(partner,"ml");
@@ -10916,7 +11382,7 @@ function backToTitle(){
 
 /* ============ UI 事件 ============ */
 $("btnSingle").onclick=()=>{
-  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();
+  cleanupPeer();mode="single";closeWardrobe();closeWall();resetConcert();resetCalSession();resetMeteor();resetDiary();resetPostcard();resetCar();resetTrip();resetHike();resetBake();resetCamp();resetStory();resetGuagua();resetGift();resetKeelung();resetNight();resetFlower();resetShrine();resetBapu();
   partnerCollection={poster:0,towel:0};
   setWho(me,"zw");setWho(partner,"ml");
   resetFishing();snapCam();
@@ -10989,6 +11455,8 @@ $("btnFlower").onclick=()=>flowerOpen?closeFlower():openFlower();
 $("btnFlowerClose").onclick=()=>leaveFlower(true);
 $("btnShrine").onclick=()=>shrineOpen?closeShrine():openShrine();
 $("btnShrineClose").onclick=()=>leaveShrine(true);
+$("btnBapu").onclick=()=>bapuOpen?closeBapu():openBapu();
+$("btnBapuClose").onclick=()=>leaveBapu(true);
 $("btnGuaguaClose").onclick=()=>leaveGuagua(true);
 $("btnStoryClose").onclick=()=>leaveStory(true);
 $("btnCampClose").onclick=()=>leaveCamp(true);
@@ -11062,7 +11530,7 @@ $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
    不擋角色與對話泡泡。狀態掛在面板 class 上，render 重寫 body 不影響；
    面板關閉（hidden）時自動重置，下次開啟回到小面板預設。 */
 const SCENE_PANELS=["concertPanel","fishPanel","postPanel","carPanel","tripPanel",
-  "hikePanel","bakePanel","campPanel","storyPanel","calPanel","diaryPanel","guaguaPanel","giftPanel","keelungPanel","nightPanel","flowerPanel","shrinePanel"];
+  "hikePanel","bakePanel","campPanel","storyPanel","calPanel","diaryPanel","guaguaPanel","giftPanel","keelungPanel","nightPanel","flowerPanel","shrinePanel","bapuPanel"];
 function syncPanelTools(panel){
   const fold=panel.querySelector(".panelFoldBtn"),info=panel.querySelector(".panelInfoBtn");
   if(fold){const f=panel.classList.contains("folded");
@@ -11234,7 +11702,7 @@ function queuePhotoCard(id,delay){
 }
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v50",BAPU,nearBapu,KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,SHRINE,nearShrine,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,shrine,shrineAct,openShrine,closeShrine,acceptShrineInvite,declineShrineInvite,leaveShrine,get shrineScene(){return shrineScene},get shrineOpen(){return shrineOpen},pressShrineShake,pressShrineHumble,pressShrineRank,pressShrineBless,pressShrineGift,nextShrine,shrineCount,shrineTotal,resetShrine,partnerShrineCount:()=>partnerShrineCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v51",BAPU,nearBapu,KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,SHRINE,nearShrine,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,shrine,shrineAct,openShrine,closeShrine,acceptShrineInvite,declineShrineInvite,leaveShrine,get shrineScene(){return shrineScene},get shrineOpen(){return shrineOpen},pressShrineShake,pressShrineHumble,pressShrineRank,pressShrineBless,pressShrineGift,nextShrine,shrineCount,shrineTotal,resetShrine,partnerShrineCount:()=>partnerShrineCount,bapu,bapuAct,openBapu,closeBapu,acceptBapuInvite,declineBapuInvite,leaveBapu,get bapuScene(){return bapuScene},get bapuOpen(){return bapuOpen},pressBapuWeather,pressBapuScoops,pressBapuCorn,pressBapuAlbum,nextBapu,bapuCount,bapuTotal,resetBapu,partnerBapuCount:()=>partnerBapuCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},calAct,acceptCalInvite,declineCalInvite,leaveCal,get calScene(){return calScene},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
