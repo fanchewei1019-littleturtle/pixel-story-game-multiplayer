@@ -484,6 +484,15 @@
   .makkaWide{width:100%;margin-bottom:10px}
   .makkaWide.main{background:#c94f7c;box-shadow:0 4px 0 #8a3b5e}
   #makkaNote{font-size:12px;opacity:.75;margin:0;line-height:1.55}
+  /* v94 記憶接龍：序列槽依序亮起放大發光、配對卡四張一排 */
+  .makkaSeq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:5px}
+  .makkaSeqSlot{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13.5px;transition:transform .18s,background .18s}
+  .makkaSeqSlot.lit{background:#ffd166;color:#5a3a08;font-weight:800;transform:scale(1.22);box-shadow:0 0 16px #ffd166}
+  .makkaSeqSlot.done{background:#2e6b4f;color:#fff;font-weight:700}
+  .makkaSeqSlot.now{outline:2px solid #ffd166}
+  .makkaGrid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+  .makkaGrid4 .makkaBtn{padding:8px 2px;font-size:13.5px}
+  .makkaBtn.wrong{outline:3px solid #ff5a5a;background:#7a2e3e}
   /* v75 你又偷洗！：邀請＋兩間霧面淋浴間隔牆計時接力，面板小而靠下 */
   #btnBath{background:#2e6b8a;box-shadow:0 4px 0 #1d4a61;font-size:24px}
   #bathPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;width:min(430px,94vw);max-height:30dvh;overflow-y:auto;background:rgba(20,52,74,.94);border:2px solid #ffd166;border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -806,7 +815,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v93 · 🦆🍟 玩法不套模板</div>
+    <div class="verpill">v94 · 🌙 晚安暗號記憶接龍</div>
     <button id="btnTts" aria-label="對話語音開關" aria-pressed="true">🔊</button>
     <button id="btnLeave">離開</button>
   </div>
@@ -1189,7 +1198,7 @@
       maxlength="12" placeholder="密碼" aria-label="密碼">
     <button id="btnUnlock">🔓 開門</button>
     <div class="msg" id="lockMsg"></div>
-    <div class="verpill">v93 · 🦆🍟 玩法不套模板</div>
+    <div class="verpill">v94 · 🌙 晚安暗號記憶接龍</div>
   </div>
 
   <!-- v33 兩人相簿（解密後才有照片，點圖看大圖） -->
@@ -1221,9 +1230,9 @@
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
     <button id="btnTitleAlbum" class="secondary">📸 兩人相簿</button>
-    <div class="verpill">v93 · 🦆🍟 玩法不套模板</div>
+    <div class="verpill">v94 · 🌙 晚安暗號記憶接龍</div>
     <button id="btnTitleHelp" class="secondary" aria-expanded="false">玩法說明▸</button>
-    <div id="titleHelp" class="hidden">連線小天地<br>🦆🍟 v93 玩法不套模板：抓鴨子輪流嘎改節奏拍點（圈縮到鴨子身上才嘎、太早嘎會被擋）、刮刮樂改真的用手指刮開銀漆（刮夠才看得到獎）；對話有聲音：哲瑋/咪嚕泡泡會用中文語音讀出來（兩人音高不同，右上 🔊 可靜音、會記住偏好，離場即停）；既有真照片掛到更多對應活動（氣球/聖誕/第一次見面/交換日記/拍貼機/釣滿三隻/嘉義），不拿無關照片充數（☰ 選單共 42 項（36 個兩人活動＋🚙 開車繞地圖／🖼️ 收集牆／📸 相簿／👕 換衣服／♥ 傳愛心／💬 聊天），所有活動面板都能收合、說明預設收起不擋角色與泡泡，離開再回來開車狀態會重置<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程／氣球拱門／聖誕老公公／第一次見面／交換日記／拍貼機、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>🎣 湖邊釣魚升級：拋竿浮標飛出去落水、魚試探啄餌、咬餌縮圈消失前拉竿，釣到的魚會跳進中間魚桶；棧道點燈籠、計分牌看進度與上一隻<br>⛰️ 金面山升級：兩人一步一步真的走上山（小跳＋腳邊塵土）、走過的石階小路變金色、下一站有脈動圈，泰雅軒點燈籠、剪刀石有觀景平台與雲霧，輪到你的按鈕會跳動<br>大世界完整化（2880×1920）：分區地面各有顏色、主路有標線斑馬線與路燈、小湖有沙岸波紋、樹叢花草散佈各區，右上小地圖看得到路網與兩人位置；走路與開車都有加減速手感、鏡頭會往移動方向預判一點；走到灰灰的車旁按 🚙 上車，用方向鍵開車繞地圖（咪嚕坐副駕），右下大按鈕停車下車<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山 · 灰灰的車東邊🎁第一次見面小桌 · 左邊🍗基隆小攤 · 右下🏮夜市街口 · 右邊💐4號倉庫 · 左邊🎋上上籤小神社 · 右邊🍦把餔小車 · 中央左邊🛹傑尼的小滑板 · 南邊🍡冬至湯圓攤（按 🍡 一起擺攤） · 右邊內側♨️烏來足湯（按 ♨️ 一起泡腳） · 左下角🎄聖誕樹（按 🎄 一起藏禮物） · 右邊🎆跨年河堤（按 🎆 一起倒數） · 左上內側🔑打鑰匙小攤（按 🔑 一起打備用鑰匙） · 上方內側✨大安螢火蟲公園角（按 ✨ 一起看螢火蟲） · 上方內側🎞️拍貼機小攤（按 🎞️ 一起拍拍貼） · 小湖北邊🍟咪嚕老闆刮刮樂攤（按 🍟 跟老闆刮） · 小湖東南岸🦆鴨子池塘（按 🦆 一起抓鴨子） · 左邊🌙晚安暗號門（按 🌙 一起對暗號） · 右上🫧澡安淋浴間（按 🫧 一起戰鬥澡接力） · 左下內側🐰半夜餵兔小屋（按 🐰 一起半夜餵兔排隊） · 右下內側🪖備用安全帽停車格（按 🪖 一起放一頂在你家） · 中央偏左🐚貝殼麵小館（按 🐚 一起吃貝殼麵！！！） · 中央右邊🍪餅乾自由法庭（按 🍪 開庭爭餅乾自由） · 中央上方🎈氣球拱門（按 🎈 一起玩氣球）；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——桁架燈光、音響牆、Q版樂團、觀眾人海揮毛巾與螢光棒，後台走廊隔牆聽悶鼓點；判定圈有縮圈預判、按中分 PERFECT／GOOD 並爆圈，搶票與簽名窗都有進度可看，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），兩人會一步一步真的走上山、走過的路變金色，結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎁 先換一下禮物就好：灰灰的車東邊第一次見面小桌按 🎁 邀請對方，兩人都同意一起進雨天第一次見面場景——他從 2023 年 12 月就一直喊要交換禮物、她說不要頭痛；約了又延三幕（機場不同航廈換不成、她總評沒空、餅乾快過期逼出期限），每幕兩人都按再約一次；她說先換一下禮物就好，2024-10-07 下著雨第一次見面，她猜卡片（以為是日本風景），兩人同時按住交換——他的餅乾今天還沒過期、茉莉精油、小天狼星卡片，她親手做的蛋糕，拿一下就走但多站了一會兒，結束回原位置<br>🍗 遠離喧囂：左邊基隆小攤按 🍗 邀請對方，兩人都同意一起進開車場景——2025-02-09 喬日子他喊小孩子才做選擇、堅持一起去不要會合，她開車載他、他排暖暖→十分→平溪；沿路 4 站兩人各記得一半（龍鳳腿排隊／恐龍公園與包包裡的礦票／石頭火鍋／五顆星冰與散步），兩半都拼上才前進，結尾她載他回家、約下次去沒有人的地方，結束回原位置<br>🏮 給你看夜市：右下夜市街口按 🏮 邀請對方，兩人都同意一起進夜市街場景——2023-10-31 她傳「給你看夜市」、他猜中中壢喊我也要逛；沿街 4 攤慢慢走（金沙臭豆腐／烤玉米挑不硬的／東山鴨頭今天沒開／鳥蛋），她選攤、他慢慢走陪她看，催太快散步值不加，逛夜市是散步不是吃東西，結束回原位置<br>💐 花花陪你兩年：右邊 4 號倉庫按 💐 邀請對方，兩人都同意一起進畢業展場景——2025-06-07 她顧櫃檯約他下午兩三點，他 11 點就出門喊太早也要去、先去附近等；下午雨超大她叫他躲雨，他說已經出了來不及，淋雨走進倉庫看展等她下班；她顧櫃檯、他看展，兩邊都好才下班；花放桌上陪她兩年、碩士畢業還可以用（放包包會被追問拿出來了沒），結束回原位置<br>🎋 上上籤的一年：左邊小神社按 🎋 邀請對方，兩人都同意一起進神社場景——2026-10-12 他抽到大大吉（朋友大吉／中吉），她笑他切忌驕傲、明明前幾天才說他飄了；他搖籤、她讀籤，他要選內斂不驕傲，兩人把大大吉＞大吉＞中吉排好（她說沒有不吉的喔）；10-19 00:00 她準時祝生日，說會是上上籤的一年，彩蛋請吃大的／餅乾忘記／第一張名片只給妳一張，結束回原位置<br>🍦 天時地利人和才吃得到把餔：右邊把餔小車按 🍦 邀請對方，兩人都同意一起進小車場景——2023-10-26 她坐在教室吃把餔、平常都買四球；12-07 他翻出她吃冰的照片喊冰淇淋合輯，說我都有記得你喜歡吃的東西（冰淇淋跟玉米）；她判定天時地利人和等阿北出現（太冷阿北冬眠、太熱融超快），他選四球加玉米，12-11 她買完阿北就收攤、給她好大一隻，收進冰淇淋合輯，結束回原位置<br>🛹 好想遛烏龜：中央左邊傑尼的小滑板按 🛹 邀請對方，兩人都同意一起進遛傑尼場景——2024-03-24 她找到烏龜小滑板連結（運費比滑板貴）；04-19 她叫他剪紙箱片加寶特瓶蓋自己做，他買好了還買烏龜繩，她喊遛烏龜；05-10 傑尼對滑板不理不睬、站不穩，催太快會縮殼；他越獄爬進書桌縫縫、抓牆有聲音；06-12 半夜她說我真的想遛烏龜，他說你來關西我把傑尼交給你，她說我等他長大，結束回原位置<br>🍡 明年我們也去擺湯圓：南邊冬至湯圓攤按 🍡 邀請對方，兩人都同意一起進擺攤場景——2023-12-22 冬至他買四顆大湯圓一百塊（一顆 25、超狠、排隊變兩排），她從 65 猜到 100，他說賺爛了、明年我們也去擺湯圓；這次真的擺：她顧鹹鍋（鹹湯圓＋粉腸，鹹的獲勝）、他顧甜鍋（花生湯＋芝麻湯圓，仙草是她的），排隊變兩排輪流出餐、出錯鍋互吐槽、湯圓浮起來才算熟；賣完一人一碗不同口味，兩邊都說冬至快樂要快快樂樂，結束回原位置<br>♨️ 這次換你了：右邊內側烏來足湯按 ♨️ 邀請對方，兩人都同意一起進足湯場景——他超喜歡泡溫泉（2024-02-09）、一直想跟她去，2023-11-11 她說我們不是一起去泡溫泉的好朋友；2025-01-03 他約知本她嫌太遠，02-09 約烏來她叫他找朋友陪，他說不要、很久沒有一起、這次換你了；她小時候在北海道幾乎每天泡湯有陰影（2024-06-02），所以不泡全身、穿衣服只泡腳：選地點、她推給朋友、他堅持、折衷足湯、吃腳魚啄腳、猴子一起泡、並肩聊天，結束回原位置<br>🎄 我扮演的聖誕老公公：左下角聖誕樹按 🎄 邀請對方，兩人都同意一起進聖誕夜場景——2023-12-24 她小時候相信聖誕老公公到四五年級、掛襪子等禮物，他三年級逼問媽媽破滅、禮物都藏枕頭下還半夜驚醒檢查；2025-10-31 他提前預約聖誕節跟她出去玩，她笑聖誕節被預約走了，他堅持我成功；她掛襪子（放枕頭下？要怎麼放啦）、他扮演聖誕老公公把禮物放進襪子，她半夜驚醒檢查時要停住不動、不准撞見包禮物；冰箱只剩蛋，剩蛋快樂，禮物是聖誕老公公巧克力，結束回原位置<br>🎆 牛欄河看得到101嗎：右邊跨年河堤按 🎆 邀請對方，兩人都同意一起進河堤夜景場景——2023-12-31 他肚子痛在家跨年、她做作業，2024-01-01 00:00 他先喊新年快樂、她 00:11 才回，他笑她晚了；她說在河堤看煙火，他問牛欄河看得到101嗎，她說在桃園怎麼看101、牛欄河在關西更看不到；2024-12-31 她說有時候會去家附近的河堤看101。哲瑋選河堤（選牛欄河會被她打槍、要她帶路），倒數 00:00 那一刻兩邊準時喊新年快樂，結束回原位置<br>🔑 鑰匙放我這：左上內側打鑰匙小攤按 🔑 邀請對方，兩人都同意一起進小攤＋她家門口場景——2026-02-23 他去打她家的鑰匙（大門那把 400、另一把 60，她笑你那個鑰匙長超怪），隔天她就把鑰匙弄丟、回不了家，他笑那你只能住我家了、爬窗回去好了，又認真說你是不是應該把一個鑰匙放我這；她沿路找找不到、來找他拿鑰匙、成功潛入他家。哲瑋選打哪把（只打 60／藏信箱會被擋）、她判定、隔天弄丟先沿路找、兩邊交鑰匙蓋章，結束回原位置<br>✨ 看到你也很開心：上方內側大安螢火蟲公園角按 ✨ 邀請對方，兩人都同意一起進公園傍晚場景——2025-04-23 她主動邀他隔天晚上去大安森林公園看螢火蟲，他興奮連喊螢火蟲；04-24 傍晚天還亮、怕下雨（下雨沒有螢火蟲，備案改吃飯），兩人在公園哪個角互相定位找人，她還提議一小時不聯絡的躲貓貓比賽，他叫她快來集合、有導覽，她一度迷路最後會合；凌晨她補一句今天看到螢火蟲很開心，他回我今天看到你也很開心。找集合角、兩邊等天黑、一起看到三次蓋章（只看不抓），結束回原位置<br>🎞️ 你的話，我要！：上方內側拍貼機小攤按 🎞️ 邀請對方，兩人都同意一起擠進拍貼機場景——2024-09-16 她跟朋友拍拍貼，他約她去師大夜市拍；2025-05-29 他想拍 T1 拍貼機，她說我不要跟 T1 拍；2025-07-18 她講判斷男生喜不喜歡的方法是找他拍拍貼、連照片都不要就沒戲，他沒拍過、不懂照片有兩份，說男生不知道放哪只會收起來，她問那我跟你去的話你要一張嗎還是電子檔就好，他說你的話，我要！還約去嘉義穿畢業服整套拍、這是通知不是商量；2025-11-01 兩人真的拍了，她嫌數一數二醜、動作時間超級快來不及換、只有最上面那張好看，他說我看你的都可愛啊。判斷法他選、她判定，超快四格兩邊換動作（沒同步就來不及換、第一格最上面最好看），長長的拍貼條兩份一人一張收好蓋章，結束回原位置<br>🍟 二等獎是薯條：小湖北邊咪嚕老闆刮刮樂攤按 🍟 邀請對方，兩人都同意一起進老闆小攤場景（她站櫃台後當老闆、他站櫃台前當客人，拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2025-01-01 深夜她問你要不要玩刮刮樂、10元15元還是20元的，他選20元喊我是好野人，結果刮不開、找老闆兌獎是銘謝惠顧；老闆送他一張10塊的，刮到二等獎，她說合照一張——是跟二等獎合照、不是跟老闆，原來二等獎是薯條；他問一等獎是什麼，她說等你刮到就知道了，還說有二等獎不等於有一等獎。01-02 他加碼100元要刮五張，老闆分批出貨、五選二走鬼腳圖，兩人吵從上面還是下面出發、老闆畫錯，他刮到二月半日遊加飲料（咪嚕特調是白開水），想再刮第二個半日合成一日去台東，老闆說這個獎被你抽掉、絕版了，見好就收還退款。玩法：他選面額用手指真的刮開銀漆、她兌獎判定銘謝惠顧送10塊再刮開二等獎、合照糾正跟二等獎不是跟老闆、兩邊比耶兌換薯條、加碼五張她分批出貨、五選二走鬼腳圖走出二月半日遊加白開水特調、想合成一日去台東被絕版，兩邊見好就收蓋章，結束回原位置<br>🦆 抓鴨子！抓幾隻？：小湖東南岸鴨子池塘按 🦆 邀請對方，兩人都同意一起進池塘場景（拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2024-02-24 深夜她先提抓鴨子，他不會玩、她說這個是廢物遊戲；2026-01-01 她無聊喊陪我玩又提抓鴨子（他說去年玩刮刮樂欸），這次認真教一人一句：抓鴨子→抓幾隻→抓 N 隻→抓到了／沒抓到→輪流嘎。他答錯順序被重來，抓 1 隻多嘎被糾正一隻只要嘎一下、然後換你問；她訂規則抓 30 隻，他加碼 100／200 沒抓到、500 隻抓到了，輪流嘎到掉拍子、499 隻、他要是第 501 隻。玩法：一人一句接龍（答錯重來）、多嘎糾正、換人問、加碼判定、兩人輪流跟著拍子嘎（圈縮到鴨子身上再按、太早被擋、PERFECT/GOOD/掉拍）到 499，兩邊抱一下蓋第 501 隻章，結束回原位置<br>🌙 你沒有對上暗號：左邊晚安暗號門按 🌙 邀請對方，兩人都同意一起進兩間房隔牆場景——2024-01-16 深夜她先傳晚安馬卡巴卡，他回成巴卡巴卡，她教他烏西蒂西是好朋友；02-06 她分配角色，你要晚安屋洗地洗；2025-04-06 凌晨她只傳馬卡巴卡，他照抄同句，她判定錯了、你沒有對上暗號，他改接烏溪迪西，她才宣布輸入成功、可以睏叫了。正確答案不是複誦同一句，是接上配對的另一句；玩法：學暗號收變體卡、挑名牌分角色、照抄被判錯可重接、接對烏溪迪西兩邊說睏叫了、夜燈一起熄蓋輸入成功章，結束回原位置<br>🫧 你又偷洗！：右上澡安淋浴間按 🫧 邀請對方，兩人都同意一起進兩間霧面淋浴間隔牆計時接力——2023-10-23 深夜她已經洗好（16 分鐘，他說比我當兵還快、她說戰鬥澡），他喊你偷洗；10-25 她下令海軍陸戰隊三分鐘戰鬥澡計時開始，他偏要慢慢洗、被她笑你洗貴妃澡，他還說洗兩個小時；10-26 她說那我明天會跟你說澡安。2024-02-19 她拆解洗頭 2 分鐘、兩次、四分鐘，他說 10 分鐘真的很快；05-08 她吹頭髮沒回訊息，他自稱吹頭髮大師要幫她吹，她已經吹好了，他說那下次換我幫你。後來角色反轉：2026-02-18 他偷洗澡先洗好，11-28 她喊偷洗。洗澡在兩人聊天裡不是洗澡，是深夜誰先偷跑、誰拖延、誰等誰吹完頭髮的接力；玩法：她偷洗好他喊你又偷洗、三分鐘計時他偏要貴妃澡慢慢洗兩小時、拼洗頭 2 分鐘×2 時間軸、他自稱吹頭髮大師卻慢一步、最後角色反轉換他偷洗她喊偷洗，兩邊都說澡安蓋澡安章，結束回原位置<br>🐰 冒牌兔兔：左下內側半夜餵兔小屋按 🐰 邀請對方，兩人都同意一起進半夜餵兔排隊場景——2023-10-21 她介紹兩隻兔子酷酷跟麻吉；10-23 凌晨她在喂兔子，他喊我也要看、我要跟他當好朋友，我也是兔子、我屬兔，你喂我；11-11 她半夜餵他們因為他們餓、一天好幾餐，他說他們比我好、我也是兔子我也要吃；12-12 她說你才不會讀酷語，他堅持我也是兔子我會、你聽不懂；2024-01-01 她叫兔兔他問你在叫我嗎、因為我已經是兔兔了呀，她判定冒牌兔兔，他說我是正版的、我要圍巾不然去跟酷酷搶，她說恭喜你被酷酷討厭了；04-30 兔子站起來高高瘦瘦，她說你以為兔子只會扁扁的喔。玩法：他硬排第三個位置、讀酷語、她判定冒牌、搶圍巾沒搶成、站起來不扁，兩邊都說餵好了蓋冒牌兔兔章，結束回原位置<br>🪖 放一頂在你家（v79，v78 研究預告）：右下內側備用安全帽停車格按 🪖 邀請對方，兩人都同意一起進停車格場景——2025-09-15 她開車來、換他騎車載她，她說那我要帶安全帽去喔；2025-12-19 下雨他去載她，她提醒那你要記得安全帽ㄟ；2026-02-11 她忘記帶安全帽要走回去，他說我過去；2026-04-12 他想去火車站載她，她說你沒有安全帽啊，提議不然我再買一頂安全帽放你家（她台北那頂有 Hello Kitty、媽媽的有拉拉熊）；04-14 她真的買了新安全帽，半罩的、600 塊，他猜 800／880／560／650 全錯，他說我再給你錢，她說這是我要帶的。核心不是騎車，是他的家裡從此有一頂她的安全帽。玩法：沒帽卡關、她提議放你家、他猜價 800／880／560／650 全錯她公布 600、兩頂掛好（她那頂掛後照鏡、他那頂放坐墊）、下雨天出門前檢查兩邊都說帶了蓋放一頂章，結束回原位置<br>🐚 貝殼麵！！！（v81，v80 研究預告）：中央偏左貝殼麵小館按 🐚 邀請對方，兩人都同意一起進小館場景（紅白遮雨棚、櫃台兩盤冒熱氣貝殼麵、菜單板、地圖板關西沒有／中壢沒有／公館有）——2025-03-22 她說貝殼麵喔，他說我是海鮮貝殼麵；04-03 他在關西想吃貝殼麵，查了龍潭、關西都沒有，哀居然沒有貝殼麵、感受到鄉下的感覺了；04-06 他一來台北馬上去吃、還加麵說根本天堂，她說我也要去吃義大利麵，他糾正不是義大利麵、是貝殼麵！！！；04-12 半夜她說不可以是貝殼麵欸，他說我只想到貝殼麵、我們一起吃貝殼麵啦、明天 11 點超級好吃貝殼麵；2025-11-21 換她來吃貝殼麵做作業，說貝殼麵跟我也關係；2026-07-20 他懷念他的公館貝殼麵，說中壢都沒有貝殼麵；12-01 她說我吃到你心心念念的貝殼麵了喔，他喊啊啊啊啊我的貝殼麵。核心不是義大利麵，是他心心念念、她也吃進關係裡的那一盤。玩法：想吃買不到收鄉下卡、糾正不是義大利麵、一起吃、加麵天堂兩邊都說根本天堂、心心念念兩邊都說貝殼麵跟我也關係蓋貝殼麵章，結束回原位置<br>🍪 餅乾自由（v83，v82 研究預告）：中央右邊餅乾自由法庭按 🍪 邀請對方，兩人都同意一起進法庭場景（法官席她坐、律師席他站、證物櫃海鹽焦糖＋日本限定餅乾、判決板、訴求板）——2024-04-28 她從櫃子偷開一包海鹽焦糖、吃一口拿給媽媽被瞪，說我真的是21歲還沒有餅乾自由的人，他笑你都可以偷開欸，她判定那我半自由；她上訴說家裡的大法官沒有要理她、請不起律師宣告慘敗，他自告奮勇我當免費律師，她說我會扮演大法官，他辯論咪嚕小朋友已經20歲了、她要吃餅乾、請把餅乾給她，她演大法官回才剛吃飽就要開餅乾、不可以、下午再開，他主張餅乾是咪嚕早餐、一天要吃5餐，她突然變反方說不吃餅乾了，他傻眼你這個提告的人怎麼跟你的律師起衝突、沒救了。2024-09-21 他準備快過期的日本限定餅乾、10/7過期，10-03 她問所以餅乾又是你的重點了嗎，他說禮拜一帶那個餅乾給妳、到期當天要快點吃完——10/7 正是第一次見面交換禮物那天（🎁 第一次見面小桌：他的餅乾今天還沒過期）。2025-04-14 她早上親手做餅乾給他，他說你的餅乾是你的圖案欸、好好吃。核心不是吃餅乾，是她半自由、他當免費律師還被委託人倒戈，最後餅乾變成見面的期限。玩法：偷開被瞪收半自由卡、上訴收律師卡、辯論餅乾是早餐一天5餐、委託人倒戈收倒戈卡、過期倒數兩邊都說那就禮拜一見，蓋餅乾自由（半）章，結束回原位置<br>🎈 我玩氣球真的好開心（v85，v84 研究預告）：中央上方氣球拱門按 🎈 邀請對方，兩人都同意一起進拱門場景（紅／粉／白氣球拱門、氣球堆、雲朵氣球、左右兩板，兩人面對面）——2024-01-27 半夜她家滿屋氣球，他連問你到底哪裡來的氣球、幹嘛買這麼多，她說家裡在做會場佈置，他死不信、哪有人會場佈置完把氣球帶回家，她笑人與人最基本的信任都被你搞垮了；她玩氣球玩到說我玩氣球真的好開心啊啊啊啊、紅氣球喜氣欸、紅紅火火一萬年，還說我小時候都在氣球堆爬、打滾，橡膠味臭臭的但是熟悉的味道，比較會被爆掉嚇一跳。2025-05-24 她說叫他送我氣球花，他喊我也要氣球，她說我下次折給妳，他追問明天折給我嗎；隔天她秀我的氣球花，他說今天是折氣球日哦。08-24 她說灌氣球歡迎客人、玩得超開心，他吃醋喊我也想備氣球歡迎；11-23 她牽著雲朵氣球。核心不是佈置，是她從小在氣球堆長大、他先不信後來也想要一顆。玩法：滿屋氣球他連問哪來的、會場佈置信任被搞垮收信任卡、氣球堆相信卡＋突然蹦、氣球花下次折給你、備氣球歡迎兩邊都說紅紅火火一萬年，蓋氣球章，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——右下大按鈕拋竿、咬餌❗再按拉竿，先三隻，小小隻到底算嗎？她說算，三隻都算 ♥<br>☄️ 流星：躺毯子後流星會在頭頂明顯劃過，右下大按鈕喊「有流星！」，兩人都喊到才算一起看到</div>
+    <div id="titleHelp" class="hidden">連線小天地<br>🌙 v94 玩法不套模板：晚安暗號改記憶接龍配對（她依序亮暗號序列、他憑記憶依序點配對句接龍，照抄或順序錯就「你沒有對上暗號」重播該輪；馬卡巴卡→烏溪迪西、烏西蒂西→屋洗地洗，配對板在場景牆上可查）；抓鴨子輪流嘎是節奏拍點（圈縮到鴨子身上才嘎、太早嘎會被擋）、刮刮樂用手指刮開銀漆（刮夠才看得到獎）；所有活動面板加共用防穿透守衛（重繪後手指 click 不會誤觸新按鈕）；對話有聲音：哲瑋/咪嚕泡泡會用中文語音讀出來（兩人音高不同，右上 🔊 可靜音、會記住偏好，離場即停）；既有真照片掛到更多對應活動（氣球/聖誕/第一次見面/交換日記/拍貼機/釣滿三隻/嘉義），不拿無關照片充數（☰ 選單共 42 項（36 個兩人活動＋🚙 開車繞地圖／🖼️ 收集牆／📸 相簿／👕 換衣服／♥ 傳愛心／💬 聊天），所有活動面板都能收合、說明預設收起不擋角色與泡泡，離開再回來開車狀態會重置<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程／氣球拱門／聖誕老公公／第一次見面／交換日記／拍貼機、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>🎣 湖邊釣魚升級：拋竿浮標飛出去落水、魚試探啄餌、咬餌縮圈消失前拉竿，釣到的魚會跳進中間魚桶；棧道點燈籠、計分牌看進度與上一隻<br>⛰️ 金面山升級：兩人一步一步真的走上山（小跳＋腳邊塵土）、走過的石階小路變金色、下一站有脈動圈，泰雅軒點燈籠、剪刀石有觀景平台與雲霧，輪到你的按鈕會跳動<br>大世界完整化（2880×1920）：分區地面各有顏色、主路有標線斑馬線與路燈、小湖有沙岸波紋、樹叢花草散佈各區，右上小地圖看得到路網與兩人位置；走路與開車都有加減速手感、鏡頭會往移動方向預判一點；走到灰灰的車旁按 🚙 上車，用方向鍵開車繞地圖（咪嚕坐副駕），右下大按鈕停車下車<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山 · 灰灰的車東邊🎁第一次見面小桌 · 左邊🍗基隆小攤 · 右下🏮夜市街口 · 右邊💐4號倉庫 · 左邊🎋上上籤小神社 · 右邊🍦把餔小車 · 中央左邊🛹傑尼的小滑板 · 南邊🍡冬至湯圓攤（按 🍡 一起擺攤） · 右邊內側♨️烏來足湯（按 ♨️ 一起泡腳） · 左下角🎄聖誕樹（按 🎄 一起藏禮物） · 右邊🎆跨年河堤（按 🎆 一起倒數） · 左上內側🔑打鑰匙小攤（按 🔑 一起打備用鑰匙） · 上方內側✨大安螢火蟲公園角（按 ✨ 一起看螢火蟲） · 上方內側🎞️拍貼機小攤（按 🎞️ 一起拍拍貼） · 小湖北邊🍟咪嚕老闆刮刮樂攤（按 🍟 跟老闆刮） · 小湖東南岸🦆鴨子池塘（按 🦆 一起抓鴨子） · 左邊🌙晚安暗號門（按 🌙 一起對暗號） · 右上🫧澡安淋浴間（按 🫧 一起戰鬥澡接力） · 左下內側🐰半夜餵兔小屋（按 🐰 一起半夜餵兔排隊） · 右下內側🪖備用安全帽停車格（按 🪖 一起放一頂在你家） · 中央偏左🐚貝殼麵小館（按 🐚 一起吃貝殼麵！！！） · 中央右邊🍪餅乾自由法庭（按 🍪 開庭爭餅乾自由） · 中央上方🎈氣球拱門（按 🎈 一起玩氣球）；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——桁架燈光、音響牆、Q版樂團、觀眾人海揮毛巾與螢光棒，後台走廊隔牆聽悶鼓點；判定圈有縮圈預判、按中分 PERFECT／GOOD 並爆圈，搶票與簽名窗都有進度可看，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），兩人會一步一步真的走上山、走過的路變金色，結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎁 先換一下禮物就好：灰灰的車東邊第一次見面小桌按 🎁 邀請對方，兩人都同意一起進雨天第一次見面場景——他從 2023 年 12 月就一直喊要交換禮物、她說不要頭痛；約了又延三幕（機場不同航廈換不成、她總評沒空、餅乾快過期逼出期限），每幕兩人都按再約一次；她說先換一下禮物就好，2024-10-07 下著雨第一次見面，她猜卡片（以為是日本風景），兩人同時按住交換——他的餅乾今天還沒過期、茉莉精油、小天狼星卡片，她親手做的蛋糕，拿一下就走但多站了一會兒，結束回原位置<br>🍗 遠離喧囂：左邊基隆小攤按 🍗 邀請對方，兩人都同意一起進開車場景——2025-02-09 喬日子他喊小孩子才做選擇、堅持一起去不要會合，她開車載他、他排暖暖→十分→平溪；沿路 4 站兩人各記得一半（龍鳳腿排隊／恐龍公園與包包裡的礦票／石頭火鍋／五顆星冰與散步），兩半都拼上才前進，結尾她載他回家、約下次去沒有人的地方，結束回原位置<br>🏮 給你看夜市：右下夜市街口按 🏮 邀請對方，兩人都同意一起進夜市街場景——2023-10-31 她傳「給你看夜市」、他猜中中壢喊我也要逛；沿街 4 攤慢慢走（金沙臭豆腐／烤玉米挑不硬的／東山鴨頭今天沒開／鳥蛋），她選攤、他慢慢走陪她看，催太快散步值不加，逛夜市是散步不是吃東西，結束回原位置<br>💐 花花陪你兩年：右邊 4 號倉庫按 💐 邀請對方，兩人都同意一起進畢業展場景——2025-06-07 她顧櫃檯約他下午兩三點，他 11 點就出門喊太早也要去、先去附近等；下午雨超大她叫他躲雨，他說已經出了來不及，淋雨走進倉庫看展等她下班；她顧櫃檯、他看展，兩邊都好才下班；花放桌上陪她兩年、碩士畢業還可以用（放包包會被追問拿出來了沒），結束回原位置<br>🎋 上上籤的一年：左邊小神社按 🎋 邀請對方，兩人都同意一起進神社場景——2026-10-12 他抽到大大吉（朋友大吉／中吉），她笑他切忌驕傲、明明前幾天才說他飄了；他搖籤、她讀籤，他要選內斂不驕傲，兩人把大大吉＞大吉＞中吉排好（她說沒有不吉的喔）；10-19 00:00 她準時祝生日，說會是上上籤的一年，彩蛋請吃大的／餅乾忘記／第一張名片只給妳一張，結束回原位置<br>🍦 天時地利人和才吃得到把餔：右邊把餔小車按 🍦 邀請對方，兩人都同意一起進小車場景——2023-10-26 她坐在教室吃把餔、平常都買四球；12-07 他翻出她吃冰的照片喊冰淇淋合輯，說我都有記得你喜歡吃的東西（冰淇淋跟玉米）；她判定天時地利人和等阿北出現（太冷阿北冬眠、太熱融超快），他選四球加玉米，12-11 她買完阿北就收攤、給她好大一隻，收進冰淇淋合輯，結束回原位置<br>🛹 好想遛烏龜：中央左邊傑尼的小滑板按 🛹 邀請對方，兩人都同意一起進遛傑尼場景——2024-03-24 她找到烏龜小滑板連結（運費比滑板貴）；04-19 她叫他剪紙箱片加寶特瓶蓋自己做，他買好了還買烏龜繩，她喊遛烏龜；05-10 傑尼對滑板不理不睬、站不穩，催太快會縮殼；他越獄爬進書桌縫縫、抓牆有聲音；06-12 半夜她說我真的想遛烏龜，他說你來關西我把傑尼交給你，她說我等他長大，結束回原位置<br>🍡 明年我們也去擺湯圓：南邊冬至湯圓攤按 🍡 邀請對方，兩人都同意一起進擺攤場景——2023-12-22 冬至他買四顆大湯圓一百塊（一顆 25、超狠、排隊變兩排），她從 65 猜到 100，他說賺爛了、明年我們也去擺湯圓；這次真的擺：她顧鹹鍋（鹹湯圓＋粉腸，鹹的獲勝）、他顧甜鍋（花生湯＋芝麻湯圓，仙草是她的），排隊變兩排輪流出餐、出錯鍋互吐槽、湯圓浮起來才算熟；賣完一人一碗不同口味，兩邊都說冬至快樂要快快樂樂，結束回原位置<br>♨️ 這次換你了：右邊內側烏來足湯按 ♨️ 邀請對方，兩人都同意一起進足湯場景——他超喜歡泡溫泉（2024-02-09）、一直想跟她去，2023-11-11 她說我們不是一起去泡溫泉的好朋友；2025-01-03 他約知本她嫌太遠，02-09 約烏來她叫他找朋友陪，他說不要、很久沒有一起、這次換你了；她小時候在北海道幾乎每天泡湯有陰影（2024-06-02），所以不泡全身、穿衣服只泡腳：選地點、她推給朋友、他堅持、折衷足湯、吃腳魚啄腳、猴子一起泡、並肩聊天，結束回原位置<br>🎄 我扮演的聖誕老公公：左下角聖誕樹按 🎄 邀請對方，兩人都同意一起進聖誕夜場景——2023-12-24 她小時候相信聖誕老公公到四五年級、掛襪子等禮物，他三年級逼問媽媽破滅、禮物都藏枕頭下還半夜驚醒檢查；2025-10-31 他提前預約聖誕節跟她出去玩，她笑聖誕節被預約走了，他堅持我成功；她掛襪子（放枕頭下？要怎麼放啦）、他扮演聖誕老公公把禮物放進襪子，她半夜驚醒檢查時要停住不動、不准撞見包禮物；冰箱只剩蛋，剩蛋快樂，禮物是聖誕老公公巧克力，結束回原位置<br>🎆 牛欄河看得到101嗎：右邊跨年河堤按 🎆 邀請對方，兩人都同意一起進河堤夜景場景——2023-12-31 他肚子痛在家跨年、她做作業，2024-01-01 00:00 他先喊新年快樂、她 00:11 才回，他笑她晚了；她說在河堤看煙火，他問牛欄河看得到101嗎，她說在桃園怎麼看101、牛欄河在關西更看不到；2024-12-31 她說有時候會去家附近的河堤看101。哲瑋選河堤（選牛欄河會被她打槍、要她帶路），倒數 00:00 那一刻兩邊準時喊新年快樂，結束回原位置<br>🔑 鑰匙放我這：左上內側打鑰匙小攤按 🔑 邀請對方，兩人都同意一起進小攤＋她家門口場景——2026-02-23 他去打她家的鑰匙（大門那把 400、另一把 60，她笑你那個鑰匙長超怪），隔天她就把鑰匙弄丟、回不了家，他笑那你只能住我家了、爬窗回去好了，又認真說你是不是應該把一個鑰匙放我這；她沿路找找不到、來找他拿鑰匙、成功潛入他家。哲瑋選打哪把（只打 60／藏信箱會被擋）、她判定、隔天弄丟先沿路找、兩邊交鑰匙蓋章，結束回原位置<br>✨ 看到你也很開心：上方內側大安螢火蟲公園角按 ✨ 邀請對方，兩人都同意一起進公園傍晚場景——2025-04-23 她主動邀他隔天晚上去大安森林公園看螢火蟲，他興奮連喊螢火蟲；04-24 傍晚天還亮、怕下雨（下雨沒有螢火蟲，備案改吃飯），兩人在公園哪個角互相定位找人，她還提議一小時不聯絡的躲貓貓比賽，他叫她快來集合、有導覽，她一度迷路最後會合；凌晨她補一句今天看到螢火蟲很開心，他回我今天看到你也很開心。找集合角、兩邊等天黑、一起看到三次蓋章（只看不抓），結束回原位置<br>🎞️ 你的話，我要！：上方內側拍貼機小攤按 🎞️ 邀請對方，兩人都同意一起擠進拍貼機場景——2024-09-16 她跟朋友拍拍貼，他約她去師大夜市拍；2025-05-29 他想拍 T1 拍貼機，她說我不要跟 T1 拍；2025-07-18 她講判斷男生喜不喜歡的方法是找他拍拍貼、連照片都不要就沒戲，他沒拍過、不懂照片有兩份，說男生不知道放哪只會收起來，她問那我跟你去的話你要一張嗎還是電子檔就好，他說你的話，我要！還約去嘉義穿畢業服整套拍、這是通知不是商量；2025-11-01 兩人真的拍了，她嫌數一數二醜、動作時間超級快來不及換、只有最上面那張好看，他說我看你的都可愛啊。判斷法他選、她判定，超快四格兩邊換動作（沒同步就來不及換、第一格最上面最好看），長長的拍貼條兩份一人一張收好蓋章，結束回原位置<br>🍟 二等獎是薯條：小湖北邊咪嚕老闆刮刮樂攤按 🍟 邀請對方，兩人都同意一起進老闆小攤場景（她站櫃台後當老闆、他站櫃台前當客人，拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2025-01-01 深夜她問你要不要玩刮刮樂、10元15元還是20元的，他選20元喊我是好野人，結果刮不開、找老闆兌獎是銘謝惠顧；老闆送他一張10塊的，刮到二等獎，她說合照一張——是跟二等獎合照、不是跟老闆，原來二等獎是薯條；他問一等獎是什麼，她說等你刮到就知道了，還說有二等獎不等於有一等獎。01-02 他加碼100元要刮五張，老闆分批出貨、五選二走鬼腳圖，兩人吵從上面還是下面出發、老闆畫錯，他刮到二月半日遊加飲料（咪嚕特調是白開水），想再刮第二個半日合成一日去台東，老闆說這個獎被你抽掉、絕版了，見好就收還退款。玩法：他選面額用手指真的刮開銀漆、她兌獎判定銘謝惠顧送10塊再刮開二等獎、合照糾正跟二等獎不是跟老闆、兩邊比耶兌換薯條、加碼五張她分批出貨、五選二走鬼腳圖走出二月半日遊加白開水特調、想合成一日去台東被絕版，兩邊見好就收蓋章，結束回原位置<br>🦆 抓鴨子！抓幾隻？：小湖東南岸鴨子池塘按 🦆 邀請對方，兩人都同意一起進池塘場景（拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2024-02-24 深夜她先提抓鴨子，他不會玩、她說這個是廢物遊戲；2026-01-01 她無聊喊陪我玩又提抓鴨子（他說去年玩刮刮樂欸），這次認真教一人一句：抓鴨子→抓幾隻→抓 N 隻→抓到了／沒抓到→輪流嘎。他答錯順序被重來，抓 1 隻多嘎被糾正一隻只要嘎一下、然後換你問；她訂規則抓 30 隻，他加碼 100／200 沒抓到、500 隻抓到了，輪流嘎到掉拍子、499 隻、他要是第 501 隻。玩法：一人一句接龍（答錯重來）、多嘎糾正、換人問、加碼判定、兩人輪流跟著拍子嘎（圈縮到鴨子身上再按、太早被擋、PERFECT/GOOD/掉拍）到 499，兩邊抱一下蓋第 501 隻章，結束回原位置<br>🌙 你沒有對上暗號：左邊晚安暗號門按 🌙 邀請對方，兩人都同意一起進兩間房隔牆場景——2024-01-16 深夜她先傳晚安馬卡巴卡，他回成巴卡巴卡，她教他烏西蒂西是好朋友；02-06 她分配角色，你要晚安屋洗地洗；2025-04-06 凌晨她只傳馬卡巴卡，他照抄同句，她判定錯了、你沒有對上暗號，他改接烏溪迪西，她才宣布輸入成功、可以睏叫了。正確答案不是複誦同一句，是接上配對的另一句；玩法：學暗號收變體卡、挑名牌分角色，接著記憶接龍三輪（序列長度 2→3→4，她亮序列、他依序點配對句，照抄或順序錯被判「你沒有對上暗號」重播該輪不扣分），三輪接對她宣布輸入成功、兩邊說睏叫了、夜燈一起熄蓋章，結束回原位置<br>🫧 你又偷洗！：右上澡安淋浴間按 🫧 邀請對方，兩人都同意一起進兩間霧面淋浴間隔牆計時接力——2023-10-23 深夜她已經洗好（16 分鐘，他說比我當兵還快、她說戰鬥澡），他喊你偷洗；10-25 她下令海軍陸戰隊三分鐘戰鬥澡計時開始，他偏要慢慢洗、被她笑你洗貴妃澡，他還說洗兩個小時；10-26 她說那我明天會跟你說澡安。2024-02-19 她拆解洗頭 2 分鐘、兩次、四分鐘，他說 10 分鐘真的很快；05-08 她吹頭髮沒回訊息，他自稱吹頭髮大師要幫她吹，她已經吹好了，他說那下次換我幫你。後來角色反轉：2026-02-18 他偷洗澡先洗好，11-28 她喊偷洗。洗澡在兩人聊天裡不是洗澡，是深夜誰先偷跑、誰拖延、誰等誰吹完頭髮的接力；玩法：她偷洗好他喊你又偷洗、三分鐘計時他偏要貴妃澡慢慢洗兩小時、拼洗頭 2 分鐘×2 時間軸、他自稱吹頭髮大師卻慢一步、最後角色反轉換他偷洗她喊偷洗，兩邊都說澡安蓋澡安章，結束回原位置<br>🐰 冒牌兔兔：左下內側半夜餵兔小屋按 🐰 邀請對方，兩人都同意一起進半夜餵兔排隊場景——2023-10-21 她介紹兩隻兔子酷酷跟麻吉；10-23 凌晨她在喂兔子，他喊我也要看、我要跟他當好朋友，我也是兔子、我屬兔，你喂我；11-11 她半夜餵他們因為他們餓、一天好幾餐，他說他們比我好、我也是兔子我也要吃；12-12 她說你才不會讀酷語，他堅持我也是兔子我會、你聽不懂；2024-01-01 她叫兔兔他問你在叫我嗎、因為我已經是兔兔了呀，她判定冒牌兔兔，他說我是正版的、我要圍巾不然去跟酷酷搶，她說恭喜你被酷酷討厭了；04-30 兔子站起來高高瘦瘦，她說你以為兔子只會扁扁的喔。玩法：他硬排第三個位置、讀酷語、她判定冒牌、搶圍巾沒搶成、站起來不扁，兩邊都說餵好了蓋冒牌兔兔章，結束回原位置<br>🪖 放一頂在你家（v79，v78 研究預告）：右下內側備用安全帽停車格按 🪖 邀請對方，兩人都同意一起進停車格場景——2025-09-15 她開車來、換他騎車載她，她說那我要帶安全帽去喔；2025-12-19 下雨他去載她，她提醒那你要記得安全帽ㄟ；2026-02-11 她忘記帶安全帽要走回去，他說我過去；2026-04-12 他想去火車站載她，她說你沒有安全帽啊，提議不然我再買一頂安全帽放你家（她台北那頂有 Hello Kitty、媽媽的有拉拉熊）；04-14 她真的買了新安全帽，半罩的、600 塊，他猜 800／880／560／650 全錯，他說我再給你錢，她說這是我要帶的。核心不是騎車，是他的家裡從此有一頂她的安全帽。玩法：沒帽卡關、她提議放你家、他猜價 800／880／560／650 全錯她公布 600、兩頂掛好（她那頂掛後照鏡、他那頂放坐墊）、下雨天出門前檢查兩邊都說帶了蓋放一頂章，結束回原位置<br>🐚 貝殼麵！！！（v81，v80 研究預告）：中央偏左貝殼麵小館按 🐚 邀請對方，兩人都同意一起進小館場景（紅白遮雨棚、櫃台兩盤冒熱氣貝殼麵、菜單板、地圖板關西沒有／中壢沒有／公館有）——2025-03-22 她說貝殼麵喔，他說我是海鮮貝殼麵；04-03 他在關西想吃貝殼麵，查了龍潭、關西都沒有，哀居然沒有貝殼麵、感受到鄉下的感覺了；04-06 他一來台北馬上去吃、還加麵說根本天堂，她說我也要去吃義大利麵，他糾正不是義大利麵、是貝殼麵！！！；04-12 半夜她說不可以是貝殼麵欸，他說我只想到貝殼麵、我們一起吃貝殼麵啦、明天 11 點超級好吃貝殼麵；2025-11-21 換她來吃貝殼麵做作業，說貝殼麵跟我也關係；2026-07-20 他懷念他的公館貝殼麵，說中壢都沒有貝殼麵；12-01 她說我吃到你心心念念的貝殼麵了喔，他喊啊啊啊啊我的貝殼麵。核心不是義大利麵，是他心心念念、她也吃進關係裡的那一盤。玩法：想吃買不到收鄉下卡、糾正不是義大利麵、一起吃、加麵天堂兩邊都說根本天堂、心心念念兩邊都說貝殼麵跟我也關係蓋貝殼麵章，結束回原位置<br>🍪 餅乾自由（v83，v82 研究預告）：中央右邊餅乾自由法庭按 🍪 邀請對方，兩人都同意一起進法庭場景（法官席她坐、律師席他站、證物櫃海鹽焦糖＋日本限定餅乾、判決板、訴求板）——2024-04-28 她從櫃子偷開一包海鹽焦糖、吃一口拿給媽媽被瞪，說我真的是21歲還沒有餅乾自由的人，他笑你都可以偷開欸，她判定那我半自由；她上訴說家裡的大法官沒有要理她、請不起律師宣告慘敗，他自告奮勇我當免費律師，她說我會扮演大法官，他辯論咪嚕小朋友已經20歲了、她要吃餅乾、請把餅乾給她，她演大法官回才剛吃飽就要開餅乾、不可以、下午再開，他主張餅乾是咪嚕早餐、一天要吃5餐，她突然變反方說不吃餅乾了，他傻眼你這個提告的人怎麼跟你的律師起衝突、沒救了。2024-09-21 他準備快過期的日本限定餅乾、10/7過期，10-03 她問所以餅乾又是你的重點了嗎，他說禮拜一帶那個餅乾給妳、到期當天要快點吃完——10/7 正是第一次見面交換禮物那天（🎁 第一次見面小桌：他的餅乾今天還沒過期）。2025-04-14 她早上親手做餅乾給他，他說你的餅乾是你的圖案欸、好好吃。核心不是吃餅乾，是她半自由、他當免費律師還被委託人倒戈，最後餅乾變成見面的期限。玩法：偷開被瞪收半自由卡、上訴收律師卡、辯論餅乾是早餐一天5餐、委託人倒戈收倒戈卡、過期倒數兩邊都說那就禮拜一見，蓋餅乾自由（半）章，結束回原位置<br>🎈 我玩氣球真的好開心（v85，v84 研究預告）：中央上方氣球拱門按 🎈 邀請對方，兩人都同意一起進拱門場景（紅／粉／白氣球拱門、氣球堆、雲朵氣球、左右兩板，兩人面對面）——2024-01-27 半夜她家滿屋氣球，他連問你到底哪裡來的氣球、幹嘛買這麼多，她說家裡在做會場佈置，他死不信、哪有人會場佈置完把氣球帶回家，她笑人與人最基本的信任都被你搞垮了；她玩氣球玩到說我玩氣球真的好開心啊啊啊啊、紅氣球喜氣欸、紅紅火火一萬年，還說我小時候都在氣球堆爬、打滾，橡膠味臭臭的但是熟悉的味道，比較會被爆掉嚇一跳。2025-05-24 她說叫他送我氣球花，他喊我也要氣球，她說我下次折給妳，他追問明天折給我嗎；隔天她秀我的氣球花，他說今天是折氣球日哦。08-24 她說灌氣球歡迎客人、玩得超開心，他吃醋喊我也想備氣球歡迎；11-23 她牽著雲朵氣球。核心不是佈置，是她從小在氣球堆長大、他先不信後來也想要一顆。玩法：滿屋氣球他連問哪來的、會場佈置信任被搞垮收信任卡、氣球堆相信卡＋突然蹦、氣球花下次折給你、備氣球歡迎兩邊都說紅紅火火一萬年，蓋氣球章，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——右下大按鈕拋竿、咬餌❗再按拉竿，先三隻，小小隻到底算嗎？她說算，三隻都算 ♥<br>☄️ 流星：躺毯子後流星會在頭頂明顯劃過，右下大按鈕喊「有流星！」，兩人都喊到才算一起看到</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -11975,13 +11984,26 @@ function drawDuckScene(now){
 let makkaScene=false,makkaOpen=false,partnerMakkaCount=0;
 const makkaAct={phase:"idle",inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,pendingReturn:null};
 const makka={phase:"learnCall",wrongOnce:false,card1:false,card2:false,lightsOut:false,
-  cheers:{zw:false,ml:false},npcNextAt:0,doneAt:0,counted:false};
+  cheers:{zw:false,ml:false},npcNextAt:0,doneAt:0,counted:false,
+  round:1,seqPos:0,seqLit:-1,showing:false,lastWrong:-1};
+/* v94 記憶接龍配對：她亮的暗號（CALLS）要接配對的另一句（PAIR），
+   不是照抄同一句。配對句都是已查證的兩人說法（馬卡巴卡／烏西蒂西
+   好朋友／屋洗地洗分角色／烏溪迪西正式接法／巴卡巴卡舊拼法）；
+   序列固定三輪長度 2→3→4，雙人同步只需傳點了哪張卡（choice 夾制）。 */
+const MAKKA_CALLS=["馬卡巴卡","烏西蒂西"];
+const MAKKA_PAIR=["烏溪迪西","屋洗地洗"];
+const MAKKA_CARDS=["烏溪迪西！","屋洗地洗","馬卡巴卡","巴卡巴卡？"];
+const MAKKA_SEQS=[[0,1],[0,1,0],[1,0,1,0]];
+let makkaSeqTimers=[];
+function clearMakkaSeqTimers(){makkaSeqTimers.forEach(t=>clearTimeout(t));makkaSeqTimers=[];}
 function makkaCount(){try{return Math.max(0,Math.min(9999,parseInt(localStorage.getItem("zwml-makka-count"),10)||0));}catch(e){return 0;}}
 function makkaTotal(){return Math.max(makkaCount(),partnerMakkaCount);}
 function sendMakkaCount(){send({t:"makka",phase:"count",count:makkaCount()});}
 function resetMakkaRound(){
+  clearMakkaSeqTimers();
   Object.assign(makka,{phase:"learnCall",wrongOnce:false,card1:false,card2:false,lightsOut:false,
-    cheers:{zw:false,ml:false},npcNextAt:performance.now()+1800,doneAt:0,counted:false});
+    cheers:{zw:false,ml:false},npcNextAt:performance.now()+1800,doneAt:0,counted:false,
+    round:1,seqPos:0,seqLit:-1,showing:false,lastWrong:-1});
 }
 function resetMakka(){
   exitMakkaScene();
@@ -12030,6 +12052,7 @@ function enterMakkaScene(){
   return true;
 }
 function exitMakkaScene(){
+  clearMakkaSeqTimers();makka.showing=false;makka.seqLit=-1;
   if(makkaScene){
     if(makkaAct.returnMe){me.x=makkaAct.returnMe.x;me.y=makkaAct.returnMe.y;}
     if(mode==="single"&&makkaAct.returnPartner){partner.x=makkaAct.returnPartner.x;partner.y=makkaAct.returnPartner.y;}
@@ -12071,8 +12094,8 @@ function closeMakka(){
 }
 /* 每階段誰能說、能選什麼：出題與判定只收咪嚕、接暗號只收哲瑋 */
 const MAKKA_TURNS={learnCall:["ml",[0]],learnAnswer:["zw",[0,1,2]],teach:["ml",[0]],
-  roleCall:["ml",[0]],rolePick:["zw",[0,1]],formalCall:["ml",[0]],
-  formalAnswer:["zw",[0,1,2]],verdictWrong:["ml",[0]],verdictOk:["ml",[0]],cheers:["both",[0]]};
+  roleCall:["ml",[0]],rolePick:["zw",[0,1]],
+  seqShow:["ml",[0]],seqAnswer:["zw",[0,1,2,3]],verdictOk:["ml",[0]],cheers:["both",[0]]};
 function makkaTurnWho(){
   const t=MAKKA_TURNS[makka.phase];if(!t)return "";
   return t[0];
@@ -12120,27 +12143,66 @@ function applyMakka(who,choice,mine){
     say("zw","那我也要馬卡巴卡！");say("ml","不行，那是我的 🙅‍♀️ 你的是另一張");
     addFloat("🌙 名牌被推回去：馬卡巴卡是她的，他要挑屬於自己的那張",...makkaFloatXY(),3400);
   }else if(makka.phase==="rolePick"){
-    makka.phase="formalCall";makka.card2=true;makka.npcNextAt=now+1600;
+    makka.phase="seqShow";makka.card2=true;makka.round=1;makka.seqPos=0;makka.npcNextAt=now+1600;
     say("zw","好啦，我是屋洗地洗——你教我的啊 😂");say("ml","嗯哼，記好喔");
     addFloat("🌙 變體卡二收好：屋洗地洗（後來拼成屋西迪西、烏溪迪西）",...makkaFloatXY(),3800);
-  }else if(makka.phase==="formalCall"){
-    makka.phase="formalAnswer";say("ml","馬卡巴卡 🌙");say("zw","（凌晨 02:29……要接哪一句？）");
-    addFloat("🌙 2025-04-06 02:29 正式對暗號：她只傳馬卡巴卡",...makkaFloatXY(),3600);
-  }else if(makka.phase==="formalAnswer"&&choice===0){
-    makka.phase="verdictWrong";makka.wrongOnce=true;makka.npcNextAt=now+1600;
-    say("zw","馬卡巴卡");say("ml","欸——？🙅‍♀️");
-    addFloat("🌙 他照抄了同一句……裁判要判定了",...makkaFloatXY(),3200);
-  }else if(makka.phase==="verdictWrong"){
-    makka.phase="formalAnswer";
-    say("ml","錯了 🙅‍♀️ 你沒有對上暗號！");say("zw","啊——那要接哪一句？😂");
-    addFloat("🌙 你沒有對上暗號：照抄算錯，要接配對的另一句",...makkaFloatXY(),3800);
-  }else if(makka.phase==="formalAnswer"&&choice===2){
-    say("zw","巴卡巴卡？");say("ml","那是以前的拼法啦，現在進化了 😂");
-    addFloat("🌙 巴卡巴卡是 2024 年的拼法——現在要接進化後的那句",...makkaFloatXY(),3400);
-  }else if(makka.phase==="formalAnswer"){
-    makka.phase="verdictOk";makka.npcNextAt=now+1600;
-    say("zw","烏溪迪西！");say("ml","嗯——？🌙");
-    addFloat("🌙 他接上烏溪迪西了——等她判定",...makkaFloatXY(),3200);
+  }else if(makka.phase==="seqShow"){
+    /* v94 她出題：依序亮暗號序列（槽位放大發光＋她泡泡念出），
+       亮完換他憑記憶依序點配對句。雙人由咪嚕方按亮序列，同步只傳這一下。 */
+    if(makka.showing)return false;
+    makka.showing=true;makka.seqPos=0;makka.seqLit=-1;makka.lastWrong=-1;
+    const seq=MAKKA_SEQS[makka.round-1];
+    say("ml","看好喔——第 "+makka.round+" 輪暗號 🌙");say("zw","（記順序、接配對句，不照抄…）");
+    addFloat("🌙 2025-04-06 02:29 正式對暗號：第 "+makka.round+" 輪，她亮 "+seq.length+" 句序列",...makkaFloatXY(),3400);
+    clearMakkaSeqTimers();
+    seq.forEach((c,i)=>{
+      makkaSeqTimers.push(setTimeout(()=>{
+        if(!makkaScene||makka.phase!=="seqShow")return;
+        makka.seqLit=i;
+        charOf("ml").bubble=MAKKA_CALLS[c]+" 🌙";charOf("ml").bubbleUntil=performance.now()+900;
+        if(makkaOpen)renderMakka();
+      },600+i*1000));
+      makkaSeqTimers.push(setTimeout(()=>{
+        if(!makkaScene||makka.phase!=="seqShow")return;
+        if(makka.seqLit===i){makka.seqLit=-1;if(makkaOpen)renderMakka();}
+      },600+i*1000+720));
+    });
+    makkaSeqTimers.push(setTimeout(()=>{
+      if(!makkaScene||makka.phase!=="seqShow")return;
+      makka.showing=false;makka.seqLit=-1;makka.phase="seqAnswer";makka.seqPos=0;
+      charOf("ml").bubble="換你接——依序點配對句 🌙";charOf("ml").bubbleUntil=performance.now()+3400;
+      if(makkaOpen)renderMakka();
+    },600+seq.length*1000+250));
+  }else if(makka.phase==="seqAnswer"){
+    /* v94 他接龍：點的卡要等於該位置暗號的配對句（卡 0/1），
+       照抄（卡 2）或舊拼法（卡 3）或順序錯 → 你沒有對上暗號、重播該輪。 */
+    const seq=MAKKA_SEQS[makka.round-1];
+    const expect=seq[makka.seqPos];
+    if(choice!==expect){
+      makka.wrongOnce=true;makka.lastWrong=choice;makka.phase="seqShow";
+      makka.seqPos=0;makka.showing=false;makka.seqLit=-1;makka.npcNextAt=now+2200;
+      say("zw",MAKKA_CARDS[choice]);
+      say("ml",choice===2?"錯了 🙅‍♀️ 你沒有對上暗號！照抄算錯":
+        choice===3?"錯了 🙅‍♀️ 你沒有對上暗號！那是舊拼法":"錯了 🙅‍♀️ 你沒有對上暗號！順序不對");
+      addFloat("🌙 你沒有對上暗號：重播第 "+makka.round+" 輪序列，不扣分、再接一次",...makkaFloatXY(),3800);
+    }else{
+      makka.seqPos++;makka.lastWrong=-1;
+      say("zw",MAKKA_CARDS[choice]);
+      if(makka.seqPos>=seq.length){
+        if(makka.round<3){
+          makka.round++;makka.phase="seqShow";makka.seqPos=0;makka.npcNextAt=now+2000;
+          say("ml","這一輪接對了 ✅ 下一輪變長喔");
+          addFloat("🌙 第 "+(makka.round-1)+" 輪全接對——下一輪 "+MAKKA_SEQS[makka.round-1].length+" 句",...makkaFloatXY(),3600);
+        }else{
+          makka.phase="verdictOk";makka.npcNextAt=now+1600;
+          say("ml","嗯——？🌙");
+          addFloat("🌙 三輪都接對了——等她判定輸入成功",...makkaFloatXY(),3400);
+          spawnHearts(me);spawnHearts(partner);
+        }
+      }else{
+        say("ml","接上了…（"+makka.seqPos+" / "+seq.length+"）");
+      }
+    }
   }else if(makka.phase==="verdictOk"){
     makka.phase="cheers";makka.cheers={zw:false,ml:false};makka.npcNextAt=now+1800;
     say("ml","輸入成功 ✅ 可以睏叫了");say("zw","耶——對上暗號了 🌙♥");
@@ -12187,9 +12249,20 @@ function nextMakka(){
 function makkaStopIndex(){
   if(["learnCall","learnAnswer","teach"].indexOf(makka.phase)>=0)return 0;
   if(["roleCall","rolePick"].indexOf(makka.phase)>=0)return 1;
-  if(["formalCall","formalAnswer","verdictWrong"].indexOf(makka.phase)>=0)return 2;
+  if(["seqShow","seqAnswer"].indexOf(makka.phase)>=0)return 2;
   if(makka.phase==="verdictOk")return 3;
   return 4;
+}
+function makkaSeqHtml(){
+  const seq=MAKKA_SEQS[makka.round-1];
+  return '<div class="makkaSeq" id="makkaSeq">'+seq.map((c,i)=>{
+    let cls="makkaSeqSlot";
+    if(makka.phase==="seqShow"&&makka.seqLit===i)cls+=" lit";
+    if(makka.phase==="seqAnswer"&&i<makka.seqPos)cls+=" done";
+    if(makka.phase==="seqAnswer"&&i===makka.seqPos)cls+=" now";
+    const txt=makka.phase==="seqAnswer"&&i<makka.seqPos?"✓ "+MAKKA_PAIR[c]:MAKKA_CALLS[c];
+    return '<span class="'+cls+'" data-seqslot="'+i+'">'+txt+"</span>";
+  }).join("")+"</div>";
 }
 function renderMakka(){
   const body=$("makkaBody");
@@ -12207,7 +12280,7 @@ function renderMakka(){
     }
     return;
   }
-  const stops=["🌙 學暗號","🏷️ 分角色","🙅‍♀️ 照抄判錯","✅ 輸入成功","😴 睏叫了"];
+  const stops=["🌙 學暗號","🏷️ 分角色","🧠 記憶接龍","✅ 輸入成功","😴 睏叫了"];
   const cur=makkaStopIndex();
   const board='<div class="makkaBoard">'+stops.map((s,i)=>
     '<span class="stop '+(i<cur||makka.phase==="done"?"done":i===cur?"now":"")+'">'+s+"</span>").join("")+"</div>";
@@ -12236,20 +12309,22 @@ function renderMakka(){
     status="🏷️ 挑一張屬於自己的名牌。\n挑成她的會被推回去（只收哲瑋）。";
     html+=myTurn?'<div class="makkaGrid"><button class="makkaBtn" data-makka="0">馬卡巴卡名牌</button>'+
       '<button class="makkaBtn main" data-makka="1">屋洗地洗名牌</button></div>':'<p id="makkaStatus2">'+waitTxt+"</p>";
-  }else if(makka.phase==="formalCall"){
-    status="🌙 2025-04-06 凌晨 02:29，正式對暗號。\n她只傳一句（只收咪嚕）。";
-    html+=myTurn?'<button class="makkaWide main" data-makka="0">馬卡巴卡 🌙</button>':'<p id="makkaStatus2">'+waitTxt+"</p>";
-  }else if(makka.phase==="formalAnswer"){
-    status=makka.wrongOnce?"🙅‍♀️ 照抄被判錯了——改接配對的另一句。\n（接暗號只收哲瑋）":
-      "🌙 她只傳馬卡巴卡——要接哪一句？\n照抄算錯喔（只收哲瑋）。";
-    html+=myTurn?'<div class="makkaGrid3"><button class="makkaBtn" data-makka="0">馬卡巴卡</button>'+
-      '<button class="makkaBtn main" data-makka="1">烏溪迪西！</button>'+
-      '<button class="makkaBtn" data-makka="2">巴卡巴卡？</button></div>':'<p id="makkaStatus2">'+waitTxt+"</p>";
-  }else if(makka.phase==="verdictWrong"){
-    status="🙅‍♀️ 他照抄了同一句——裁判判定。\n（判定只收咪嚕）";
-    html+=myTurn?'<button class="makkaWide main" data-makka="0">錯了，你沒有對上暗號！</button>':'<p id="makkaStatus2">'+waitTxt+"</p>";
+  }else if(makka.phase==="seqShow"){
+    status=makka.showing?
+      "🌙 第 "+makka.round+" 輪：她在亮暗號序列，記住順序！\n配對板：馬卡巴卡→烏溪迪西、烏西蒂西→屋洗地洗":
+      (makka.wrongOnce&&makka.lastWrong>=0?
+        "🙅‍♀️ 你沒有對上暗號——重播第 "+makka.round+" 輪序列。\n配對板：馬卡巴卡→烏溪迪西、烏西蒂西→屋洗地洗":
+        "🌙 2025-04-06 02:29 正式對暗號：第 "+makka.round+" 輪 "+MAKKA_SEQS[makka.round-1].length+" 句。\n她亮序列、他憑記憶接配對句（出題只收咪嚕）。");
+    html+=makkaSeqHtml();
+    if(!makka.showing)html+=myTurn?'<button class="makkaWide main" data-makka="0">亮第 '+makka.round+' 輪暗號序列 🌙</button>':'<p id="makkaStatus2">'+waitTxt+"</p>";
+  }else if(makka.phase==="seqAnswer"){
+    status="🌙 第 "+makka.round+" 輪接龍：依序點配對句（已接 "+makka.seqPos+" / "+MAKKA_SEQS[makka.round-1].length+"）\n照抄算錯喔（接龍只收哲瑋）。";
+    html+=makkaSeqHtml();
+    html+=myTurn?'<div class="makkaGrid4">'+MAKKA_CARDS.map((c,i)=>
+      '<button class="makkaBtn'+(i<2?" main":"")+(makka.lastWrong===i?" wrong":"")+'" data-makka="'+i+'">'+c+"</button>").join("")+"</div>"
+      :'<p id="makkaStatus2">等他依序接配對句 🌙</p>';
   }else if(makka.phase==="verdictOk"){
-    status="🌙 他接上烏溪迪西了——裁判判定。\n（判定只收咪嚕）";
+    status="🌙 三輪接龍都接對了——裁判判定。\n（判定只收咪嚕）";
     html+=myTurn?'<button class="makkaWide main" data-makka="0">輸入成功 ✅</button>':'<p id="makkaStatus2">'+waitTxt+"</p>";
   }else if(makka.phase==="cheers"){
     status="😴 輸入成功——兩邊都說睏叫了，夜燈一起熄。"+
@@ -12285,9 +12360,9 @@ function drawMakkaScene(now){
   ctx.fillText(makka.phase==="learnCall"||makka.phase==="learnAnswer"?"2024-01-16 深夜：晚安，馬卡巴卡":
     makka.phase==="teach"?"烏西蒂西是馬卡巴卡的好朋友":
     makka.phase==="roleCall"||makka.phase==="rolePick"?"你要晚安屋洗地洗——分角色":
-    makka.phase==="formalCall"||makka.phase==="formalAnswer"?"2025-04-06 02:29：正式對暗號":
-    makka.phase==="verdictWrong"?"錯了 🙅‍♀️ 你沒有對上暗號":
-    makka.phase==="verdictOk"?"他接上烏溪迪西了…":
+    makka.phase==="seqShow"?"2025-04-06 02:29：第 "+makka.round+" 輪，她亮序列":
+    makka.phase==="seqAnswer"?"第 "+makka.round+" 輪接龍：依序點配對句":
+    makka.phase==="verdictOk"?"三輪都接對了…":
     makka.phase==="cheers"?"輸入成功 ✅ 可以睏叫了":"輸入成功章蓋好了 🌙♥",480,168);
   /* 兩間房：左她的房間、右他的房間，中間一道牆 */
   [[70,"#4a3a5e","她的房間 · 馬卡巴卡"],[530,"#3a4a6e","他的房間 · 烏溪迪西"]].forEach(r=>{
@@ -12312,18 +12387,16 @@ function drawMakkaScene(now){
   ctx.beginPath();ctx.moveTo(480,262);ctx.lineTo(480+4,262+24);ctx.stroke();
   ctx.font="bold 12px sans-serif";ctx.fillStyle="#3a3a6e";
   ctx.fillText("02:29",480,318);
-  /* 變體卡小板（左房牆上）：拼法演化 */
-  ctx.fillStyle="#fff8ec";ctx.beginPath();ctx.roundRect(268,248,130,112,10);ctx.fill();
+  /* 配對板（左房牆上，v94 記憶接龍可查）：暗號→配對句＋拼法演化 */
+  ctx.fillStyle="#fff8ec";ctx.beginPath();ctx.roundRect(258,248,150,112,10);ctx.fill();
   ctx.strokeStyle="#8a6a4a";ctx.lineWidth=2.6;ctx.stroke();
   ctx.font="bold 14px sans-serif";ctx.fillStyle="#6e3a1e";
-  ctx.fillText("拼法演化",333,274);
-  ctx.font="bold 13.5px sans-serif";
+  ctx.fillText("配對板（接另一句）",333,272);
+  ctx.font="bold 13.5px sans-serif";ctx.fillStyle="#2e6b4f";
+  ctx.fillText("馬卡巴卡 → 烏溪迪西",333,296);
+  ctx.fillText("烏西蒂西 → 屋洗地洗",333,320);
   ctx.fillStyle=makka.card1?"#2e6b4f":"#9a8a7a";
-  ctx.fillText((makka.card1?"✓ ":"")+ "巴卡巴卡？",333,300);
-  ctx.fillStyle=makka.card2?"#2e6b4f":"#9a8a7a";
-  ctx.fillText((makka.card2?"✓ ":"")+"屋洗地洗",333,326);
-  ctx.fillStyle=makka.phase==="done"||makka.phase==="cheers"||makka.phase==="verdictOk"?"#2e6b4f":"#9a8a7a";
-  ctx.fillText("烏溪迪西",333,352);
+  ctx.fillText((makka.card1?"✓ ":"")+"巴卡巴卡？舊拼法",333,344);
   /* 輸入成功牌（右房牆上） */
   const ok=makka.phase==="cheers"||makka.phase==="done";
   ctx.fillStyle=ok?"#2e6b4f":"#4a4a5e";ctx.beginPath();ctx.roundRect(562,248,130,112,10);ctx.fill();
@@ -12356,9 +12429,9 @@ function drawMakkaScene(now){
   /* 跨牆訊息泡泡：她喊、他接，泡泡飛過牆 */
   const fly=(now%2600)/2600;
   ctx.font="bold 14px sans-serif";
-  const msg=makka.phase==="verdictWrong"?"錯了 🙅‍♀️":
-    ["formalAnswer","verdictOk","cheers","done"].indexOf(makka.phase)>=0?"烏溪迪西！":"馬卡巴卡 🌙";
-  const fromLeft=["formalAnswer","verdictOk","cheers","done"].indexOf(makka.phase)<0;
+  const msg=makka.phase==="seqShow"&&makka.seqLit>=0?MAKKA_CALLS[MAKKA_SEQS[makka.round-1][makka.seqLit]]+" 🌙":
+    ["seqAnswer","verdictOk","cheers","done"].indexOf(makka.phase)>=0?"烏溪迪西！":"馬卡巴卡 🌙";
+  const fromLeft=["seqAnswer","verdictOk","cheers","done"].indexOf(makka.phase)<0;
   const bx=fromLeft?300+fly*360:660-fly*360;
   const by=392-Math.sin(fly*Math.PI)*36;
   const bw=ctx.measureText(msg).width+24;
@@ -12390,9 +12463,8 @@ function drawMakkaScene(now){
     makka.phase==="teach"?"🌙 她教他：好朋友各一句":
     makka.phase==="roleCall"?"🌙 她分配他的那句":
     makka.phase==="rolePick"?"🏷️ 挑屬於自己的名牌":
-    makka.phase==="formalCall"?"🌙 02:29 她只傳馬卡巴卡":
-    makka.phase==="formalAnswer"?(makka.wrongOnce?"🙅‍♀️ 照抄判錯，改接另一句":"🌙 接哪一句？照抄算錯"):
-    makka.phase==="verdictWrong"?"🙅‍♀️ 裁判判定中…":
+    makka.phase==="seqShow"?(makka.showing?"🌙 她在亮第 "+makka.round+" 輪序列…":"🌙 02:29 第 "+makka.round+" 輪暗號"):
+    makka.phase==="seqAnswer"?"🧠 依序接配對句（"+makka.seqPos+" / "+MAKKA_SEQS[makka.round-1].length+"）":
     makka.phase==="verdictOk"?"🌙 等她宣布輸入成功":"😴 兩邊都說睏叫了";
   ctx.font="bold 16px sans-serif";ctx.textAlign="center";
   const tw=ctx.measureText(label).width+28;
@@ -21853,7 +21925,7 @@ function onData(d){
     else if(d.phase==="count"){
       partnerMakkaCount=Number.isInteger(d.count)?Math.max(0,Math.min(9999,d.count)):0;
       if(makkaOpen)renderMakka();if(wallOpen)renderWall();
-    }else if(d.phase==="say"&&makkaScene&&Number.isInteger(d.choice)&&d.choice>=0&&d.choice<=2){
+    }else if(d.phase==="say"&&makkaScene&&Number.isInteger(d.choice)&&d.choice>=0&&d.choice<=3){
       applyMakka(partner.who,d.choice,false);
     }else if(d.phase==="new"&&makkaScene&&makka.phase==="done"){
       resetMakkaRound();if(makkaOpen)renderMakka();
@@ -22457,6 +22529,26 @@ function togglePanelFold(id){const p=$(id);if(!p)return false;
   p.classList.toggle("folded");syncPanelTools(p);return p.classList.contains("folded");}
 function togglePanelInfo(id){const p=$(id);if(!p)return false;
   p.classList.toggle("showInfo");syncPanelTools(p);return p.classList.contains("showInfo");}
+/* v94 共用防穿透守衛（v93 只在刮刮樂發現：面板重繪/換場景後，
+   手指的 click 會穿透到新畫面同位置按鈕誤觸離開/合照/下一輪）。
+   全面盤點後做成共用機制套所有活動面板：記住 pointerdown 的目標，
+   若 click 落在場景面板內、但目標已不是按下時那個（已被重繪移除，
+   或 700ms 內換成別的元素），就吞掉這次 click；正常 tap（按下與
+   放開同一顆按鈕）不受影響。刮刮樂原有 700ms 守衛保留雙保險。 */
+let panelPointerTarget=null,panelPointerAt=0;
+document.addEventListener("pointerdown",e=>{
+  panelPointerTarget=e.target;panelPointerAt=performance.now();
+},true);
+document.addEventListener("click",e=>{
+  const t=e.target,down=panelPointerTarget;
+  panelPointerTarget=null;
+  if(!down||t===down)return;
+  if(!t.closest||!t.closest(".scenePanel"))return;
+  if(down.contains&&down.contains(t))return;
+  if(!document.contains(down)||performance.now()-panelPointerAt<700){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  }
+},true);
 SCENE_PANELS.forEach(id=>{
   const panel=$(id);if(!panel)return;
   panel.classList.add("scenePanel");
@@ -22671,7 +22763,7 @@ function queuePhotoCard(id,delay){
 }
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={showPhotoCard,queuePhotoCard,photoCount:()=>albumPhotos.length,onData,tts:{get on(){return ttsOn},get last(){return ttsSpoken},speak:speakBubble,stop:stopTTS,step:ttsStep,clean:ttsClean,unlock:()=>{ttsUnlocked=true;}},get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},get fishFx(){return fishFx},get lastFishCatch(){return lastFishCatch},version:"v93",drive,boardCar,parkCar,get moveVel(){return moveVel},BAPU,nearBapu,JENNY,nearJenny,TANGYUAN,nearTangyuan,ONSEN,nearOnsen,XMAS,nearXmas,RIVER,nearRiver,KEYSHOP,nearKeyShop,FIREFLY,nearFirefly,PHOTOBOOTH,nearPhotoBooth,SCRATCH,nearScratch,DUCK,nearDuck,MAKKA,nearMakka,RABBIT,nearRabbit,HELMET,nearHelmet,CONCH,nearConch,COOKIE,nearCookie,BALLOON,nearBalloon,BATH,nearBath,duck,duckAct,openDuck,closeDuck,acceptDuckInvite,declineDuckInvite,leaveDuck,get duckScene(){return duckScene},get duckOpen(){return duckOpen},pressDuck,nextDuck,duckCount,duckTotal,resetDuck,partnerDuckCount:()=>partnerDuckCount,makka,makkaAct,openMakka,closeMakka,acceptMakkaInvite,declineMakkaInvite,leaveMakka,get makkaScene(){return makkaScene},get makkaOpen(){return makkaOpen},pressMakka,nextMakka,makkaCount,makkaTotal,resetMakka,partnerMakkaCount:()=>partnerMakkaCount,bath,bathAct,openBath,closeBath,acceptBathInvite,declineBathInvite,leaveBath,get bathScene(){return bathScene},get bathOpen(){return bathOpen},pressBath,nextBath,bathCount,bathTotal,resetBath,partnerBathCount:()=>partnerBathCount,rabbit,rabbitAct,openRabbit,closeRabbit,acceptRabbitInvite,declineRabbitInvite,leaveRabbit,get rabbitScene(){return rabbitScene},get rabbitOpen(){return rabbitOpen},pressRabbit,nextRabbit,rabbitCount,rabbitTotal,resetRabbit,partnerRabbitCount:()=>partnerRabbitCount,helmet,helmetAct,openHelmet,closeHelmet,acceptHelmetInvite,declineHelmetInvite,leaveHelmet,get helmetScene(){return helmetScene},get helmetOpen(){return helmetOpen},pressHelmet,nextHelmet,helmetCount,helmetTotal,resetHelmet,partnerHelmetCount:()=>partnerHelmetCount,conch,conchAct,openConch,closeConch,acceptConchInvite,declineConchInvite,leaveConch,get conchScene(){return conchScene},get conchOpen(){return conchOpen},pressConch,nextConch,conchCount,conchTotal,resetConch,partnerConchCount:()=>partnerConchCount,cookie,cookieAct,openCookie,closeCookie,acceptCookieInvite,declineCookieInvite,leaveCookie,get cookieScene(){return cookieScene},get cookieOpen(){return cookieOpen},pressCookie,nextCookie,cookieCount,cookieTotal,resetCookie,partnerCookieCount:()=>partnerCookieCount,balloon,balloonAct,openBalloon,closeBalloon,acceptBalloonInvite,declineBalloonInvite,leaveBalloon,get balloonScene(){return balloonScene},get balloonOpen(){return balloonOpen},pressBalloon,nextBalloon,balloonCount,balloonTotal,resetBalloon,partnerBalloonCount:()=>partnerBalloonCount,BATH,nearBath,KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,SHRINE,nearShrine,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,shrine,shrineAct,openShrine,closeShrine,acceptShrineInvite,declineShrineInvite,leaveShrine,get shrineScene(){return shrineScene},get shrineOpen(){return shrineOpen},pressShrineShake,pressShrineHumble,pressShrineRank,pressShrineBless,pressShrineGift,nextShrine,shrineCount,shrineTotal,resetShrine,partnerShrineCount:()=>partnerShrineCount,bapu,bapuAct,openBapu,closeBapu,acceptBapuInvite,declineBapuInvite,leaveBapu,get bapuScene(){return bapuScene},get bapuOpen(){return bapuOpen},pressBapuWeather,pressBapuScoops,pressBapuCorn,pressBapuAlbum,nextBapu,bapuCount,bapuTotal,resetBapu,partnerBapuCount:()=>partnerBapuCount,jenny,jennyAct,openJenny,closeJenny,acceptJennyInvite,declineJennyInvite,leaveJenny,get jennyScene(){return jennyScene},get jennyOpen(){return jennyOpen},pressJennyGear,pressJennyCoax,pressJennyEscape,pressJennyGrow,nextJenny,jennyCount,jennyTotal,resetJenny,partnerJennyCount:()=>partnerJennyCount,tangyuan,tangyuanAct,openTangyuan,closeTangyuan,acceptTangyuanInvite,declineTangyuanInvite,leaveTangyuan,get tangyuanScene(){return tangyuanScene},get tangyuanOpen(){return tangyuanOpen},pressTangyuanGuess,pressTangyuanPot,pressTangyuanServe,pressTangyuanCheers,nextTangyuan,tangyuanCount,tangyuanTotal,resetTangyuan,partnerTangyuanCount:()=>partnerTangyuanCount,onsen,onsenAct,openOnsen,closeOnsen,acceptOnsenInvite,declineOnsenInvite,leaveOnsen,get onsenScene(){return onsenScene},get onsenOpen(){return onsenOpen},pressOnsenPlace,pressOnsenPush,pressOnsenInsist,pressOnsenFootbath,pressOnsenChat,pressOnsenCheers,nextOnsen,onsenCount,onsenTotal,resetOnsen,partnerOnsenCount:()=>partnerOnsenCount,ONSEN_TOPICS,ONSEN_TURN,xmas,xmasAct,openXmas,closeXmas,acceptXmasInvite,declineXmasInvite,leaveXmas,get xmasScene(){return xmasScene},get xmasOpen(){return xmasOpen},pressXmasBook,pressXmasVerdict,pressXmasInsist,pressXmasSock,pressXmasHide,pressXmasCheers,nextXmas,xmasCount,xmasTotal,resetXmas,partnerXmasCount:()=>partnerXmasCount,river,riverAct,openRiver,closeRiver,acceptRiverInvite,declineRiverInvite,leaveRiver,get riverScene(){return riverScene},get riverOpen(){return riverOpen},pressRiverPlace,pressRiverVerdict,pressRiverCheers,nextRiver,riverCount,riverTotal,resetRiver,partnerRiverCount:()=>partnerRiverCount,key,keyAct,openKey,closeKey,acceptKeyInvite,declineKeyInvite,leaveKey,get keyScene(){return keyScene},get keyOpen(){return keyOpen},pressKeyCut,pressKeyVerdict,pressKeyLost,pressKeySearch,pressKeyHandoff,nextKey,keyCount,keyTotal,resetKey,partnerKeyCount:()=>partnerKeyCount,firefly,fireflyAct,openFirefly,closeFirefly,acceptFireflyInvite,declineFireflyInvite,leaveFirefly,get fireflyScene(){return fireflyScene},get fireflyOpen(){return fireflyOpen},pressFireflyPropose,pressFireflyMeet,pressFireflySky,pressFireflySeen,nextFirefly,fireflyCount,fireflyTotal,resetFirefly,partnerFireflyCount:()=>partnerFireflyCount,photobooth,photoboothAct,openPhotobooth,closePhotobooth,acceptPhotoboothInvite,declinePhotoboothInvite,leavePhotobooth,get photoboothScene(){return photoboothScene},get photoboothOpen(){return photoboothOpen},pressPhotoboothAnswer,pressPhotoboothVerdict,pressPhotoboothPose,pressPhotoboothKeep,nextPhotobooth,photoboothCount,photoboothTotal,resetPhotobooth,partnerPhotoboothCount:()=>partnerPhotoboothCount,scratch,scratchAct,openScratch,closeScratch,acceptScratchInvite,declineScratchInvite,leaveScratch,get scratchScene(){return scratchScene},get scratchOpen(){return scratchOpen},pressScratchBuy,pressScratchPad,applyScratchScratched,pressScratchRedeem,pressScratchPhoto,pressScratchPick,pressScratchWalk,pressScratchCheers,nextScratch,scratchCount,scratchTotal,resetScratch,partnerScratchCount:()=>partnerScratchCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={showPhotoCard,queuePhotoCard,photoCount:()=>albumPhotos.length,onData,tts:{get on(){return ttsOn},get last(){return ttsSpoken},speak:speakBubble,stop:stopTTS,step:ttsStep,clean:ttsClean,unlock:()=>{ttsUnlocked=true;}},get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},get fishFx(){return fishFx},get lastFishCatch(){return lastFishCatch},version:"v94",drive,boardCar,parkCar,get moveVel(){return moveVel},BAPU,nearBapu,JENNY,nearJenny,TANGYUAN,nearTangyuan,ONSEN,nearOnsen,XMAS,nearXmas,RIVER,nearRiver,KEYSHOP,nearKeyShop,FIREFLY,nearFirefly,PHOTOBOOTH,nearPhotoBooth,SCRATCH,nearScratch,DUCK,nearDuck,MAKKA,nearMakka,RABBIT,nearRabbit,HELMET,nearHelmet,CONCH,nearConch,COOKIE,nearCookie,BALLOON,nearBalloon,BATH,nearBath,duck,duckAct,openDuck,closeDuck,acceptDuckInvite,declineDuckInvite,leaveDuck,get duckScene(){return duckScene},get duckOpen(){return duckOpen},pressDuck,nextDuck,duckCount,duckTotal,resetDuck,partnerDuckCount:()=>partnerDuckCount,makka,makkaAct,openMakka,closeMakka,acceptMakkaInvite,declineMakkaInvite,leaveMakka,get makkaScene(){return makkaScene},get makkaOpen(){return makkaOpen},pressMakka,nextMakka,makkaCount,makkaTotal,resetMakka,partnerMakkaCount:()=>partnerMakkaCount,bath,bathAct,openBath,closeBath,acceptBathInvite,declineBathInvite,leaveBath,get bathScene(){return bathScene},get bathOpen(){return bathOpen},pressBath,nextBath,bathCount,bathTotal,resetBath,partnerBathCount:()=>partnerBathCount,rabbit,rabbitAct,openRabbit,closeRabbit,acceptRabbitInvite,declineRabbitInvite,leaveRabbit,get rabbitScene(){return rabbitScene},get rabbitOpen(){return rabbitOpen},pressRabbit,nextRabbit,rabbitCount,rabbitTotal,resetRabbit,partnerRabbitCount:()=>partnerRabbitCount,helmet,helmetAct,openHelmet,closeHelmet,acceptHelmetInvite,declineHelmetInvite,leaveHelmet,get helmetScene(){return helmetScene},get helmetOpen(){return helmetOpen},pressHelmet,nextHelmet,helmetCount,helmetTotal,resetHelmet,partnerHelmetCount:()=>partnerHelmetCount,conch,conchAct,openConch,closeConch,acceptConchInvite,declineConchInvite,leaveConch,get conchScene(){return conchScene},get conchOpen(){return conchOpen},pressConch,nextConch,conchCount,conchTotal,resetConch,partnerConchCount:()=>partnerConchCount,cookie,cookieAct,openCookie,closeCookie,acceptCookieInvite,declineCookieInvite,leaveCookie,get cookieScene(){return cookieScene},get cookieOpen(){return cookieOpen},pressCookie,nextCookie,cookieCount,cookieTotal,resetCookie,partnerCookieCount:()=>partnerCookieCount,balloon,balloonAct,openBalloon,closeBalloon,acceptBalloonInvite,declineBalloonInvite,leaveBalloon,get balloonScene(){return balloonScene},get balloonOpen(){return balloonOpen},pressBalloon,nextBalloon,balloonCount,balloonTotal,resetBalloon,partnerBalloonCount:()=>partnerBalloonCount,BATH,nearBath,KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,SHRINE,nearShrine,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,shrine,shrineAct,openShrine,closeShrine,acceptShrineInvite,declineShrineInvite,leaveShrine,get shrineScene(){return shrineScene},get shrineOpen(){return shrineOpen},pressShrineShake,pressShrineHumble,pressShrineRank,pressShrineBless,pressShrineGift,nextShrine,shrineCount,shrineTotal,resetShrine,partnerShrineCount:()=>partnerShrineCount,bapu,bapuAct,openBapu,closeBapu,acceptBapuInvite,declineBapuInvite,leaveBapu,get bapuScene(){return bapuScene},get bapuOpen(){return bapuOpen},pressBapuWeather,pressBapuScoops,pressBapuCorn,pressBapuAlbum,nextBapu,bapuCount,bapuTotal,resetBapu,partnerBapuCount:()=>partnerBapuCount,jenny,jennyAct,openJenny,closeJenny,acceptJennyInvite,declineJennyInvite,leaveJenny,get jennyScene(){return jennyScene},get jennyOpen(){return jennyOpen},pressJennyGear,pressJennyCoax,pressJennyEscape,pressJennyGrow,nextJenny,jennyCount,jennyTotal,resetJenny,partnerJennyCount:()=>partnerJennyCount,tangyuan,tangyuanAct,openTangyuan,closeTangyuan,acceptTangyuanInvite,declineTangyuanInvite,leaveTangyuan,get tangyuanScene(){return tangyuanScene},get tangyuanOpen(){return tangyuanOpen},pressTangyuanGuess,pressTangyuanPot,pressTangyuanServe,pressTangyuanCheers,nextTangyuan,tangyuanCount,tangyuanTotal,resetTangyuan,partnerTangyuanCount:()=>partnerTangyuanCount,onsen,onsenAct,openOnsen,closeOnsen,acceptOnsenInvite,declineOnsenInvite,leaveOnsen,get onsenScene(){return onsenScene},get onsenOpen(){return onsenOpen},pressOnsenPlace,pressOnsenPush,pressOnsenInsist,pressOnsenFootbath,pressOnsenChat,pressOnsenCheers,nextOnsen,onsenCount,onsenTotal,resetOnsen,partnerOnsenCount:()=>partnerOnsenCount,ONSEN_TOPICS,ONSEN_TURN,xmas,xmasAct,openXmas,closeXmas,acceptXmasInvite,declineXmasInvite,leaveXmas,get xmasScene(){return xmasScene},get xmasOpen(){return xmasOpen},pressXmasBook,pressXmasVerdict,pressXmasInsist,pressXmasSock,pressXmasHide,pressXmasCheers,nextXmas,xmasCount,xmasTotal,resetXmas,partnerXmasCount:()=>partnerXmasCount,river,riverAct,openRiver,closeRiver,acceptRiverInvite,declineRiverInvite,leaveRiver,get riverScene(){return riverScene},get riverOpen(){return riverOpen},pressRiverPlace,pressRiverVerdict,pressRiverCheers,nextRiver,riverCount,riverTotal,resetRiver,partnerRiverCount:()=>partnerRiverCount,key,keyAct,openKey,closeKey,acceptKeyInvite,declineKeyInvite,leaveKey,get keyScene(){return keyScene},get keyOpen(){return keyOpen},pressKeyCut,pressKeyVerdict,pressKeyLost,pressKeySearch,pressKeyHandoff,nextKey,keyCount,keyTotal,resetKey,partnerKeyCount:()=>partnerKeyCount,firefly,fireflyAct,openFirefly,closeFirefly,acceptFireflyInvite,declineFireflyInvite,leaveFirefly,get fireflyScene(){return fireflyScene},get fireflyOpen(){return fireflyOpen},pressFireflyPropose,pressFireflyMeet,pressFireflySky,pressFireflySeen,nextFirefly,fireflyCount,fireflyTotal,resetFirefly,partnerFireflyCount:()=>partnerFireflyCount,photobooth,photoboothAct,openPhotobooth,closePhotobooth,acceptPhotoboothInvite,declinePhotoboothInvite,leavePhotobooth,get photoboothScene(){return photoboothScene},get photoboothOpen(){return photoboothOpen},pressPhotoboothAnswer,pressPhotoboothVerdict,pressPhotoboothPose,pressPhotoboothKeep,nextPhotobooth,photoboothCount,photoboothTotal,resetPhotobooth,partnerPhotoboothCount:()=>partnerPhotoboothCount,scratch,scratchAct,openScratch,closeScratch,acceptScratchInvite,declineScratchInvite,leaveScratch,get scratchScene(){return scratchScene},get scratchOpen(){return scratchOpen},pressScratchBuy,pressScratchPad,applyScratchScratched,pressScratchRedeem,pressScratchPhoto,pressScratchPick,pressScratchWalk,pressScratchCheers,nextScratch,scratchCount,scratchTotal,resetScratch,partnerScratchCount:()=>partnerScratchCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},calAct,acceptCalInvite,declineCalInvite,leaveCal,get calScene(){return calScene},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
