@@ -799,7 +799,7 @@
   <div id="hud" class="hidden">
     <div class="pill" id="hudStatus">單人模式</div>
     <div class="pill" id="fishHud">🎣 先釣到三隻</div>
-    <div class="verpill">v87 · 🎶 演唱會現場升級</div>
+    <div class="verpill">v88 · 🎣 湖邊釣魚升級</div>
     <button id="btnLeave">離開</button>
   </div>
 
@@ -885,7 +885,7 @@
   <button id="btnConcertLeave" class="hidden">離開演唱會</button>
   <!-- v24 釣魚邀請面板（小、靠下）；場景內縮成靠左操作列，只留離開 -->
   <div id="fishPanel" class="hidden" role="dialog" aria-label="邀請一起釣魚">
-    <h2>🎣 一起釣魚 · 先三隻</h2>
+    <h2>🎣 一起釣魚</h2>
     <div id="fishBody"></div>
   </div>
   <div id="toast" class="hidden"><div id="toastText"></div><button id="toastBtn">好</button></div>
@@ -1181,7 +1181,7 @@
       maxlength="12" placeholder="密碼" aria-label="密碼">
     <button id="btnUnlock">🔓 開門</button>
     <div class="msg" id="lockMsg"></div>
-    <div class="verpill">v87 · 🎶 演唱會現場升級</div>
+    <div class="verpill">v88 · 🎣 湖邊釣魚升級</div>
   </div>
 
   <!-- v33 兩人相簿（解密後才有照片，點圖看大圖） -->
@@ -1213,9 +1213,9 @@
     <button id="btnMulti">雙人連線</button>
     <button id="btnTitleWardrobe" class="secondary">👕 先換衣服</button>
     <button id="btnTitleAlbum" class="secondary">📸 兩人相簿</button>
-    <div class="verpill">v87 · 🎶 演唱會現場升級</div>
+    <div class="verpill">v88 · 🎣 湖邊釣魚升級</div>
     <button id="btnTitleHelp" class="secondary" aria-expanded="false">玩法說明▸</button>
-    <div id="titleHelp" class="hidden">連線小天地<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>大世界完整化（2880×1920）：分區地面各有顏色、主路有標線斑馬線與路燈、小湖有沙岸波紋、樹叢花草散佈各區，右上小地圖看得到路網與兩人位置；走路與開車都有加減速手感、鏡頭會往移動方向預判一點；走到灰灰的車旁按 🚙 上車，用方向鍵開車繞地圖（咪嚕坐副駕），右下大按鈕停車下車<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山 · 灰灰的車東邊🎁第一次見面小桌 · 左邊🍗基隆小攤 · 右下🏮夜市街口 · 右邊💐4號倉庫 · 左邊🎋上上籤小神社 · 右邊🍦把餔小車 · 中央左邊🛹傑尼的小滑板 · 南邊🍡冬至湯圓攤（按 🍡 一起擺攤） · 右邊內側♨️烏來足湯（按 ♨️ 一起泡腳） · 左下角🎄聖誕樹（按 🎄 一起藏禮物） · 右邊🎆跨年河堤（按 🎆 一起倒數） · 左上內側🔑打鑰匙小攤（按 🔑 一起打備用鑰匙） · 上方內側✨大安螢火蟲公園角（按 ✨ 一起看螢火蟲） · 上方內側🎞️拍貼機小攤（按 🎞️ 一起拍拍貼） · 小湖北邊🍟咪嚕老闆刮刮樂攤（按 🍟 跟老闆刮） · 小湖東南岸🦆鴨子池塘（按 🦆 一起抓鴨子） · 左邊🌙晚安暗號門（按 🌙 一起對暗號） · 右上🫧澡安淋浴間（按 🫧 一起戰鬥澡接力） · 左下內側🐰半夜餵兔小屋（按 🐰 一起半夜餵兔排隊） · 右下內側🪖備用安全帽停車格（按 🪖 一起放一頂在你家） · 下方中央🐚貝殼麵小館（按 🐚 一起吃貝殼麵！！！） · 中央右邊🍪餅乾自由法庭（按 🍪 開庭爭餅乾自由） · 中央上方🎈氣球拱門（按 🎈 一起玩氣球）；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——桁架燈光、音響牆、Q版樂團、觀眾人海揮毛巾與螢光棒，後台走廊隔牆聽悶鼓點；判定圈有縮圈預判、按中分 PERFECT／GOOD 並爆圈，搶票與簽名窗都有進度可看，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎁 先換一下禮物就好：灰灰的車東邊第一次見面小桌按 🎁 邀請對方，兩人都同意一起進雨天第一次見面場景——他從 2023 年 12 月就一直喊要交換禮物、她說不要頭痛；約了又延三幕（機場不同航廈換不成、她總評沒空、餅乾快過期逼出期限），每幕兩人都按再約一次；她說先換一下禮物就好，2024-10-07 下著雨第一次見面，她猜卡片（以為是日本風景），兩人同時按住交換——他的餅乾今天還沒過期、茉莉精油、小天狼星卡片，她親手做的蛋糕，拿一下就走但多站了一會兒，結束回原位置<br>🍗 遠離喧囂：左邊基隆小攤按 🍗 邀請對方，兩人都同意一起進開車場景——2025-02-09 喬日子他喊小孩子才做選擇、堅持一起去不要會合，她開車載他、他排暖暖→十分→平溪；沿路 4 站兩人各記得一半（龍鳳腿排隊／恐龍公園與包包裡的礦票／石頭火鍋／五顆星冰與散步），兩半都拼上才前進，結尾她載他回家、約下次去沒有人的地方，結束回原位置<br>🏮 給你看夜市：右下夜市街口按 🏮 邀請對方，兩人都同意一起進夜市街場景——2023-10-31 她傳「給你看夜市」、他猜中中壢喊我也要逛；沿街 4 攤慢慢走（金沙臭豆腐／烤玉米挑不硬的／東山鴨頭今天沒開／鳥蛋），她選攤、他慢慢走陪她看，催太快散步值不加，逛夜市是散步不是吃東西，結束回原位置<br>💐 花花陪你兩年：右邊 4 號倉庫按 💐 邀請對方，兩人都同意一起進畢業展場景——2025-06-07 她顧櫃檯約他下午兩三點，他 11 點就出門喊太早也要去、先去附近等；下午雨超大她叫他躲雨，他說已經出了來不及，淋雨走進倉庫看展等她下班；她顧櫃檯、他看展，兩邊都好才下班；花放桌上陪她兩年、碩士畢業還可以用（放包包會被追問拿出來了沒），結束回原位置<br>🎋 上上籤的一年：左邊小神社按 🎋 邀請對方，兩人都同意一起進神社場景——2026-10-12 他抽到大大吉（朋友大吉／中吉），她笑他切忌驕傲、明明前幾天才說他飄了；他搖籤、她讀籤，他要選內斂不驕傲，兩人把大大吉＞大吉＞中吉排好（她說沒有不吉的喔）；10-19 00:00 她準時祝生日，說會是上上籤的一年，彩蛋請吃大的／餅乾忘記／第一張名片只給妳一張，結束回原位置<br>🍦 天時地利人和才吃得到把餔：右邊把餔小車按 🍦 邀請對方，兩人都同意一起進小車場景——2023-10-26 她坐在教室吃把餔、平常都買四球；12-07 他翻出她吃冰的照片喊冰淇淋合輯，說我都有記得你喜歡吃的東西（冰淇淋跟玉米）；她判定天時地利人和等阿北出現（太冷阿北冬眠、太熱融超快），他選四球加玉米，12-11 她買完阿北就收攤、給她好大一隻，收進冰淇淋合輯，結束回原位置<br>🛹 好想遛烏龜：中央左邊傑尼的小滑板按 🛹 邀請對方，兩人都同意一起進遛傑尼場景——2024-03-24 她找到烏龜小滑板連結（運費比滑板貴）；04-19 她叫他剪紙箱片加寶特瓶蓋自己做，他買好了還買烏龜繩，她喊遛烏龜；05-10 傑尼對滑板不理不睬、站不穩，催太快會縮殼；他越獄爬進書桌縫縫、抓牆有聲音；06-12 半夜她說我真的想遛烏龜，他說你來關西我把傑尼交給你，她說我等他長大，結束回原位置<br>🍡 明年我們也去擺湯圓：南邊冬至湯圓攤按 🍡 邀請對方，兩人都同意一起進擺攤場景——2023-12-22 冬至他買四顆大湯圓一百塊（一顆 25、超狠、排隊變兩排），她從 65 猜到 100，他說賺爛了、明年我們也去擺湯圓；這次真的擺：她顧鹹鍋（鹹湯圓＋粉腸，鹹的獲勝）、他顧甜鍋（花生湯＋芝麻湯圓，仙草是她的），排隊變兩排輪流出餐、出錯鍋互吐槽、湯圓浮起來才算熟；賣完一人一碗不同口味，兩邊都說冬至快樂要快快樂樂，結束回原位置<br>♨️ 這次換你了：右邊內側烏來足湯按 ♨️ 邀請對方，兩人都同意一起進足湯場景——他超喜歡泡溫泉（2024-02-09）、一直想跟她去，2023-11-11 她說我們不是一起去泡溫泉的好朋友；2025-01-03 他約知本她嫌太遠，02-09 約烏來她叫他找朋友陪，他說不要、很久沒有一起、這次換你了；她小時候在北海道幾乎每天泡湯有陰影（2024-06-02），所以不泡全身、穿衣服只泡腳：選地點、她推給朋友、他堅持、折衷足湯、吃腳魚啄腳、猴子一起泡、並肩聊天，結束回原位置<br>🎄 我扮演的聖誕老公公：左下角聖誕樹按 🎄 邀請對方，兩人都同意一起進聖誕夜場景——2023-12-24 她小時候相信聖誕老公公到四五年級、掛襪子等禮物，他三年級逼問媽媽破滅、禮物都藏枕頭下還半夜驚醒檢查；2025-10-31 他提前預約聖誕節跟她出去玩，她笑聖誕節被預約走了，他堅持我成功；她掛襪子（放枕頭下？要怎麼放啦）、他扮演聖誕老公公把禮物放進襪子，她半夜驚醒檢查時要停住不動、不准撞見包禮物；冰箱只剩蛋，剩蛋快樂，禮物是聖誕老公公巧克力，結束回原位置<br>🎆 牛欄河看得到101嗎：右邊跨年河堤按 🎆 邀請對方，兩人都同意一起進河堤夜景場景——2023-12-31 他肚子痛在家跨年、她做作業，2024-01-01 00:00 他先喊新年快樂、她 00:11 才回，他笑她晚了；她說在河堤看煙火，他問牛欄河看得到101嗎，她說在桃園怎麼看101、牛欄河在關西更看不到；2024-12-31 她說有時候會去家附近的河堤看101。哲瑋選河堤（選牛欄河會被她打槍、要她帶路），倒數 00:00 那一刻兩邊準時喊新年快樂，結束回原位置<br>🔑 鑰匙放我這：左上內側打鑰匙小攤按 🔑 邀請對方，兩人都同意一起進小攤＋她家門口場景——2026-02-23 他去打她家的鑰匙（大門那把 400、另一把 60，她笑你那個鑰匙長超怪），隔天她就把鑰匙弄丟、回不了家，他笑那你只能住我家了、爬窗回去好了，又認真說你是不是應該把一個鑰匙放我這；她沿路找找不到、來找他拿鑰匙、成功潛入他家。哲瑋選打哪把（只打 60／藏信箱會被擋）、她判定、隔天弄丟先沿路找、兩邊交鑰匙蓋章，結束回原位置<br>✨ 看到你也很開心：上方內側大安螢火蟲公園角按 ✨ 邀請對方，兩人都同意一起進公園傍晚場景——2025-04-23 她主動邀他隔天晚上去大安森林公園看螢火蟲，他興奮連喊螢火蟲；04-24 傍晚天還亮、怕下雨（下雨沒有螢火蟲，備案改吃飯），兩人在公園哪個角互相定位找人，她還提議一小時不聯絡的躲貓貓比賽，他叫她快來集合、有導覽，她一度迷路最後會合；凌晨她補一句今天看到螢火蟲很開心，他回我今天看到你也很開心。找集合角、兩邊等天黑、一起看到三次蓋章（只看不抓），結束回原位置<br>🎞️ 你的話，我要！：上方內側拍貼機小攤按 🎞️ 邀請對方，兩人都同意一起擠進拍貼機場景——2024-09-16 她跟朋友拍拍貼，他約她去師大夜市拍；2025-05-29 他想拍 T1 拍貼機，她說我不要跟 T1 拍；2025-07-18 她講判斷男生喜不喜歡的方法是找他拍拍貼、連照片都不要就沒戲，他沒拍過、不懂照片有兩份，說男生不知道放哪只會收起來，她問那我跟你去的話你要一張嗎還是電子檔就好，他說你的話，我要！還約去嘉義穿畢業服整套拍、這是通知不是商量；2025-11-01 兩人真的拍了，她嫌數一數二醜、動作時間超級快來不及換、只有最上面那張好看，他說我看你的都可愛啊。判斷法他選、她判定，超快四格兩邊換動作（沒同步就來不及換、第一格最上面最好看），長長的拍貼條兩份一人一張收好蓋章，結束回原位置<br>🍟 二等獎是薯條：小湖北邊咪嚕老闆刮刮樂攤按 🍟 邀請對方，兩人都同意一起進老闆小攤場景（她站櫃台後當老闆、他站櫃台前當客人，拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2025-01-01 深夜她問你要不要玩刮刮樂、10元15元還是20元的，他選20元喊我是好野人，結果刮不開、找老闆兌獎是銘謝惠顧；老闆送他一張10塊的，刮到二等獎，她說合照一張——是跟二等獎合照、不是跟老闆，原來二等獎是薯條；他問一等獎是什麼，她說等你刮到就知道了，還說有二等獎不等於有一等獎。01-02 他加碼100元要刮五張，老闆分批出貨、五選二走鬼腳圖，兩人吵從上面還是下面出發、老闆畫錯，他刮到二月半日遊加飲料（咪嚕特調是白開水），想再刮第二個半日合成一日去台東，老闆說這個獎被你抽掉、絕版了，見好就收還退款。玩法：他選面額刮不開、她兌獎判定銘謝惠顧送10塊刮到二等獎、合照糾正跟二等獎不是跟老闆、兩邊比耶兌換薯條、加碼五張她分批出貨、五選二走鬼腳圖走出二月半日遊加白開水特調、想合成一日去台東被絕版，兩邊見好就收蓋章，結束回原位置<br>🦆 抓鴨子！抓幾隻？：小湖東南岸鴨子池塘按 🦆 邀請對方，兩人都同意一起進池塘場景（拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2024-02-24 深夜她先提抓鴨子，他不會玩、她說這個是廢物遊戲；2026-01-01 她無聊喊陪我玩又提抓鴨子（他說去年玩刮刮樂欸），這次認真教一人一句：抓鴨子→抓幾隻→抓 N 隻→抓到了／沒抓到→輪流嘎。他答錯順序被重來，抓 1 隻多嘎被糾正一隻只要嘎一下、然後換你問；她訂規則抓 30 隻，他加碼 100／200 沒抓到、500 隻抓到了，輪流嘎到掉拍子、499 隻、他要是第 501 隻。玩法：一人一句接龍（答錯重來）、多嘎糾正、換人問、加碼判定、兩人輪流嘎計數到 499 掉拍子，兩邊抱一下蓋第 501 隻章，結束回原位置<br>🌙 你沒有對上暗號：左邊晚安暗號門按 🌙 邀請對方，兩人都同意一起進兩間房隔牆場景——2024-01-16 深夜她先傳晚安馬卡巴卡，他回成巴卡巴卡，她教他烏西蒂西是好朋友；02-06 她分配角色，你要晚安屋洗地洗；2025-04-06 凌晨她只傳馬卡巴卡，他照抄同句，她判定錯了、你沒有對上暗號，他改接烏溪迪西，她才宣布輸入成功、可以睏叫了。正確答案不是複誦同一句，是接上配對的另一句；玩法：學暗號收變體卡、挑名牌分角色、照抄被判錯可重接、接對烏溪迪西兩邊說睏叫了、夜燈一起熄蓋輸入成功章，結束回原位置<br>🫧 你又偷洗！：右上澡安淋浴間按 🫧 邀請對方，兩人都同意一起進兩間霧面淋浴間隔牆計時接力——2023-10-23 深夜她已經洗好（16 分鐘，他說比我當兵還快、她說戰鬥澡），他喊你偷洗；10-25 她下令海軍陸戰隊三分鐘戰鬥澡計時開始，他偏要慢慢洗、被她笑你洗貴妃澡，他還說洗兩個小時；10-26 她說那我明天會跟你說澡安。2024-02-19 她拆解洗頭 2 分鐘、兩次、四分鐘，他說 10 分鐘真的很快；05-08 她吹頭髮沒回訊息，他自稱吹頭髮大師要幫她吹，她已經吹好了，他說那下次換我幫你。後來角色反轉：2026-02-18 他偷洗澡先洗好，11-28 她喊偷洗。洗澡在兩人聊天裡不是洗澡，是深夜誰先偷跑、誰拖延、誰等誰吹完頭髮的接力；玩法：她偷洗好他喊你又偷洗、三分鐘計時他偏要貴妃澡慢慢洗兩小時、拼洗頭 2 分鐘×2 時間軸、他自稱吹頭髮大師卻慢一步、最後角色反轉換他偷洗她喊偷洗，兩邊都說澡安蓋澡安章，結束回原位置<br>🐰 冒牌兔兔：左下內側半夜餵兔小屋按 🐰 邀請對方，兩人都同意一起進半夜餵兔排隊場景——2023-10-21 她介紹兩隻兔子酷酷跟麻吉；10-23 凌晨她在喂兔子，他喊我也要看、我要跟他當好朋友，我也是兔子、我屬兔，你喂我；11-11 她半夜餵他們因為他們餓、一天好幾餐，他說他們比我好、我也是兔子我也要吃；12-12 她說你才不會讀酷語，他堅持我也是兔子我會、你聽不懂；2024-01-01 她叫兔兔他問你在叫我嗎、因為我已經是兔兔了呀，她判定冒牌兔兔，他說我是正版的、我要圍巾不然去跟酷酷搶，她說恭喜你被酷酷討厭了；04-30 兔子站起來高高瘦瘦，她說你以為兔子只會扁扁的喔。玩法：他硬排第三個位置、讀酷語、她判定冒牌、搶圍巾沒搶成、站起來不扁，兩邊都說餵好了蓋冒牌兔兔章，結束回原位置<br>🪖 放一頂在你家（v79，v78 研究預告）：右下內側備用安全帽停車格按 🪖 邀請對方，兩人都同意一起進停車格場景——2025-09-15 她開車來、換他騎車載她，她說那我要帶安全帽去喔；2025-12-19 下雨他去載她，她提醒那你要記得安全帽ㄟ；2026-02-11 她忘記帶安全帽要走回去，他說我過去；2026-04-12 他想去火車站載她，她說你沒有安全帽啊，提議不然我再買一頂安全帽放你家（她台北那頂有 Hello Kitty、媽媽的有拉拉熊）；04-14 她真的買了新安全帽，半罩的、600 塊，他猜 800／880／560／650 全錯，他說我再給你錢，她說這是我要帶的。核心不是騎車，是他的家裡從此有一頂她的安全帽。玩法：沒帽卡關、她提議放你家、他猜價 800／880／560／650 全錯她公布 600、兩頂掛好（她那頂掛後照鏡、他那頂放坐墊）、下雨天出門前檢查兩邊都說帶了蓋放一頂章，結束回原位置<br>🐚 貝殼麵！！！（v81，v80 研究預告）：下方中央貝殼麵小館按 🐚 邀請對方，兩人都同意一起進小館場景（紅白遮雨棚、櫃台兩盤冒熱氣貝殼麵、菜單板、地圖板關西沒有／中壢沒有／公館有）——2025-03-22 她說貝殼麵喔，他說我是海鮮貝殼麵；04-03 他在關西想吃貝殼麵，查了龍潭、關西都沒有，哀居然沒有貝殼麵、感受到鄉下的感覺了；04-06 他一來台北馬上去吃、還加麵說根本天堂，她說我也要去吃義大利麵，他糾正不是義大利麵、是貝殼麵！！！；04-12 半夜她說不可以是貝殼麵欸，他說我只想到貝殼麵、我們一起吃貝殼麵啦、明天 11 點超級好吃貝殼麵；2025-11-21 換她來吃貝殼麵做作業，說貝殼麵跟我也關係；2026-07-20 他懷念他的公館貝殼麵，說中壢都沒有貝殼麵；12-01 她說我吃到你心心念念的貝殼麵了喔，他喊啊啊啊啊我的貝殼麵。核心不是義大利麵，是他心心念念、她也吃進關係裡的那一盤。玩法：想吃買不到收鄉下卡、糾正不是義大利麵、一起吃、加麵天堂兩邊都說根本天堂、心心念念兩邊都說貝殼麵跟我也關係蓋貝殼麵章，結束回原位置<br>🍪 餅乾自由（v83，v82 研究預告）：中央右邊餅乾自由法庭按 🍪 邀請對方，兩人都同意一起進法庭場景（法官席她坐、律師席他站、證物櫃海鹽焦糖＋日本限定餅乾、判決板、訴求板）——2024-04-28 她從櫃子偷開一包海鹽焦糖、吃一口拿給媽媽被瞪，說我真的是21歲還沒有餅乾自由的人，他笑你都可以偷開欸，她判定那我半自由；她上訴說家裡的大法官沒有要理她、請不起律師宣告慘敗，他自告奮勇我當免費律師，她說我會扮演大法官，他辯論咪嚕小朋友已經20歲了、她要吃餅乾、請把餅乾給她，她演大法官回才剛吃飽就要開餅乾、不可以、下午再開，他主張餅乾是咪嚕早餐、一天要吃5餐，她突然變反方說不吃餅乾了，他傻眼你這個提告的人怎麼跟你的律師起衝突、沒救了。2024-09-21 他準備快過期的日本限定餅乾、10/7過期，10-03 她問所以餅乾又是你的重點了嗎，他說禮拜一帶那個餅乾給妳、到期當天要快點吃完——10/7 正是第一次見面交換禮物那天（🎁 第一次見面小桌：他的餅乾今天還沒過期）。2025-04-14 她早上親手做餅乾給他，他說你的餅乾是你的圖案欸、好好吃。核心不是吃餅乾，是她半自由、他當免費律師還被委託人倒戈，最後餅乾變成見面的期限。玩法：偷開被瞪收半自由卡、上訴收律師卡、辯論餅乾是早餐一天5餐、委託人倒戈收倒戈卡、過期倒數兩邊都說那就禮拜一見，蓋餅乾自由（半）章，結束回原位置<br>🎈 我玩氣球真的好開心（v85，v84 研究預告）：中央上方氣球拱門按 🎈 邀請對方，兩人都同意一起進拱門場景（紅／粉／白氣球拱門、氣球堆、雲朵氣球、左右兩板，兩人面對面）——2024-01-27 半夜她家滿屋氣球，他連問你到底哪裡來的氣球、幹嘛買這麼多，她說家裡在做會場佈置，他死不信、哪有人會場佈置完把氣球帶回家，她笑人與人最基本的信任都被你搞垮了；她玩氣球玩到說我玩氣球真的好開心啊啊啊啊、紅氣球喜氣欸、紅紅火火一萬年，還說我小時候都在氣球堆爬、打滾，橡膠味臭臭的但是熟悉的味道，比較會被爆掉嚇一跳。2025-05-24 她說叫他送我氣球花，他喊我也要氣球，她說我下次折給妳，他追問明天折給我嗎；隔天她秀我的氣球花，他說今天是折氣球日哦。08-24 她說灌氣球歡迎客人、玩得超開心，他吃醋喊我也想備氣球歡迎；11-23 她牽著雲朵氣球。核心不是佈置，是她從小在氣球堆長大、他先不信後來也想要一顆。玩法：滿屋氣球他連問哪來的、會場佈置信任被搞垮收信任卡、氣球堆相信卡＋突然蹦、氣球花下次折給你、備氣球歡迎兩邊都說紅紅火火一萬年，蓋氣球章，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——右下大按鈕拋竿、咬餌❗再按拉竿，先三隻，小小隻到底算嗎？她說算，三隻都算 ♥<br>☄️ 流星：躺毯子後流星會在頭頂明顯劃過，右下大按鈕喊「有流星！」，兩人都喊到才算一起看到</div>
+    <div id="titleHelp" class="hidden">連線小天地<br>📸 兩人相簿：標題或 ☰ 選單按 📸 看兩人的照片；做完日曆／蛋糕／露營／嘉義行程、釣到魚，也會跳出對應那一刻的照片卡（右上 ✖ 關）<br>🎣 湖邊釣魚升級：拋竿浮標飛出去落水、魚試探啄餌、咬餌縮圈消失前拉竿，釣到的魚會跳進中間魚桶；棧道點燈籠、計分牌看進度與上一隻<br>大世界完整化（2880×1920）：分區地面各有顏色、主路有標線斑馬線與路燈、小湖有沙岸波紋、樹叢花草散佈各區，右上小地圖看得到路網與兩人位置；走路與開車都有加減速手感、鏡頭會往移動方向預判一點；走到灰灰的車旁按 🚙 上車，用方向鍵開車繞地圖（咪嚕坐副駕），右下大按鈕停車下車<br>🗺️ 左上🥭演唱會海報牆 · 上方🚗灰灰的車 · 右上🖼️收集牆<br>左邊📅日曆架 · 中央長椅📓交換日記 · 右邊☄️流星毯子<br>左下📮郵筒 · 左下內側🎂做蛋糕桌 · 下方小湖🎣釣魚 · 右下內側⛺投票露營帳篷 · 右下🚂嘉義火車站 · 左上內側⛰️金面山登山口 · 右上內側🐢大綠國王的森林 · 中央廣場南邊🐸呱呱山 · 灰灰的車東邊🎁第一次見面小桌 · 左邊🍗基隆小攤 · 右下🏮夜市街口 · 右邊💐4號倉庫 · 左邊🎋上上籤小神社 · 右邊🍦把餔小車 · 中央左邊🛹傑尼的小滑板 · 南邊🍡冬至湯圓攤（按 🍡 一起擺攤） · 右邊內側♨️烏來足湯（按 ♨️ 一起泡腳） · 左下角🎄聖誕樹（按 🎄 一起藏禮物） · 右邊🎆跨年河堤（按 🎆 一起倒數） · 左上內側🔑打鑰匙小攤（按 🔑 一起打備用鑰匙） · 上方內側✨大安螢火蟲公園角（按 ✨ 一起看螢火蟲） · 上方內側🎞️拍貼機小攤（按 🎞️ 一起拍拍貼） · 小湖北邊🍟咪嚕老闆刮刮樂攤（按 🍟 跟老闆刮） · 小湖東南岸🦆鴨子池塘（按 🦆 一起抓鴨子） · 左邊🌙晚安暗號門（按 🌙 一起對暗號） · 右上🫧澡安淋浴間（按 🫧 一起戰鬥澡接力） · 左下內側🐰半夜餵兔小屋（按 🐰 一起半夜餵兔排隊） · 右下內側🪖備用安全帽停車格（按 🪖 一起放一頂在你家） · 下方中央🐚貝殼麵小館（按 🐚 一起吃貝殼麵！！！） · 中央右邊🍪餅乾自由法庭（按 🍪 開庭爭餅乾自由） · 中央上方🎈氣球拱門（按 🎈 一起玩氣球）；走到活動點旁按右下 ☰ 展開活動選單、再按對應按鈕，兩人會站好面對面一起玩<br>🚗 這次坐副駕（實景版）：按 🚗 邀請對方，兩人都同意一起進車邊場景——她慢慢往前開、樹往後退，他扶著蛋糕站在車旁，門開了坐進副駕，車窗風景捲動，結束回原位置<br>🥭 演唱會：按 🎶 邀請對方，兩人都同意一起進舞台場景——桁架燈光、音響牆、Q版樂團、觀眾人海揮毛巾與螢光棒，後台走廊隔牆聽悶鼓點；判定圈有縮圈預判、按中分 PERFECT／GOOD 並爆圈，搶票與簽名窗都有進度可看，搶到票開演後自動背景播放 YouTube 官方真歌（左下小播放列可暫停／調音量），結束回原位置<br>🚂 嘉義懷舊行程：按 🚂 邀請對方，兩人都同意一起進嘉義車站場景——月台不同站上車坐一起、車窗風景捲動走兩天，他是嘉義通帶路、她決定節奏，兩個胃，蚵仔她自己一盤，結束回原位置<br>⛰️ 金面山：按 ⛰️ 邀請對方，兩人都同意一起進登山場景——先吃泰雅軒快樂三個月，她想只帶到登山口，不行，你也要爬，爬一半也行；爬到剪刀石頂會跳山頂拍照框（可從這台裝置選照片預覽，只在本機顯示），結束回原位置；所有活動面板都可按「收合」縮成標題列、說明按「說明」才展開，不擋角色<br>🎂 一起做蛋糕：按 🎂 邀請對方，兩人都同意一起進廚房場景——她跟朋友做蛋糕他吃醋說我也想要做，這次她拿一堆碗跟刮刀、他扶碗轉盤、她攪拌抹面，裝進留下來沒用過的盒子，做完自己的殘局自己收，結束回原位置<br>⛺ 投票露營：朋友投票沒揪他，他也要投票——民主！半數同意算同意，壽星不能被拒絕；按 ⛺ 邀請對方，兩人都同意才一起進營地場景投票，結束回原位置<br>🐢 大綠國王的森林：按 🐢 邀請對方，兩人都同意一起進森林場景——2025-03-26 凌晨睡前輪流編的故事：潔癖的大綠國王、刺客鳥次郎、烏鴉哥的大石頭、蒙面小貓熊歐布的高壓水槍；輪流說故事選劇情卡、另一人接招守護國王的潔癖，結尾不准幸福快樂、To be continued，結束回原位置<br>📮 明信片就是要用寄的：走到左下郵筒按 📮 邀請對方，兩人都同意一起進郵筒街景——不能當面給，選顏色貼郵票、確認地址、投進郵筒靠緣分等它到（被扣下來給它信心、鳥鳥叼回來、差點就慘了、速度最快），寄到蓋郵戳橫著收進本子，結束回原位置<br>📓 交換日記：中央長椅旁按 📓 邀請對方，兩人都同意一起進日記房間——本子同時只在一個人手上，她寫字寫滿滿、他畫圖回覆，缺筆換彩虹筆、缺貼紙她遞，評價蓋在日記裡，最後一頁鎖著整本寫滿一起開，結束回原位置<br>🐸 呱呱山導覽：中央廣場南邊呱呱山小丘按 🐸 邀請對方，兩人都同意一起進呱呱山場景——他就住在對面卻不知道蟾蜍山，她在那裡當志工導覽，他羨慕志工一認識就能見面；這次換他導覽、她糾正：先在搖搖椅等集合、兩把傘都打開，再走 4 站，他選正經版或亂講版（那棵石頭是水！），她判定糾正或誇獎，結束回原位置<br>🎁 先換一下禮物就好：灰灰的車東邊第一次見面小桌按 🎁 邀請對方，兩人都同意一起進雨天第一次見面場景——他從 2023 年 12 月就一直喊要交換禮物、她說不要頭痛；約了又延三幕（機場不同航廈換不成、她總評沒空、餅乾快過期逼出期限），每幕兩人都按再約一次；她說先換一下禮物就好，2024-10-07 下著雨第一次見面，她猜卡片（以為是日本風景），兩人同時按住交換——他的餅乾今天還沒過期、茉莉精油、小天狼星卡片，她親手做的蛋糕，拿一下就走但多站了一會兒，結束回原位置<br>🍗 遠離喧囂：左邊基隆小攤按 🍗 邀請對方，兩人都同意一起進開車場景——2025-02-09 喬日子他喊小孩子才做選擇、堅持一起去不要會合，她開車載他、他排暖暖→十分→平溪；沿路 4 站兩人各記得一半（龍鳳腿排隊／恐龍公園與包包裡的礦票／石頭火鍋／五顆星冰與散步），兩半都拼上才前進，結尾她載他回家、約下次去沒有人的地方，結束回原位置<br>🏮 給你看夜市：右下夜市街口按 🏮 邀請對方，兩人都同意一起進夜市街場景——2023-10-31 她傳「給你看夜市」、他猜中中壢喊我也要逛；沿街 4 攤慢慢走（金沙臭豆腐／烤玉米挑不硬的／東山鴨頭今天沒開／鳥蛋），她選攤、他慢慢走陪她看，催太快散步值不加，逛夜市是散步不是吃東西，結束回原位置<br>💐 花花陪你兩年：右邊 4 號倉庫按 💐 邀請對方，兩人都同意一起進畢業展場景——2025-06-07 她顧櫃檯約他下午兩三點，他 11 點就出門喊太早也要去、先去附近等；下午雨超大她叫他躲雨，他說已經出了來不及，淋雨走進倉庫看展等她下班；她顧櫃檯、他看展，兩邊都好才下班；花放桌上陪她兩年、碩士畢業還可以用（放包包會被追問拿出來了沒），結束回原位置<br>🎋 上上籤的一年：左邊小神社按 🎋 邀請對方，兩人都同意一起進神社場景——2026-10-12 他抽到大大吉（朋友大吉／中吉），她笑他切忌驕傲、明明前幾天才說他飄了；他搖籤、她讀籤，他要選內斂不驕傲，兩人把大大吉＞大吉＞中吉排好（她說沒有不吉的喔）；10-19 00:00 她準時祝生日，說會是上上籤的一年，彩蛋請吃大的／餅乾忘記／第一張名片只給妳一張，結束回原位置<br>🍦 天時地利人和才吃得到把餔：右邊把餔小車按 🍦 邀請對方，兩人都同意一起進小車場景——2023-10-26 她坐在教室吃把餔、平常都買四球；12-07 他翻出她吃冰的照片喊冰淇淋合輯，說我都有記得你喜歡吃的東西（冰淇淋跟玉米）；她判定天時地利人和等阿北出現（太冷阿北冬眠、太熱融超快），他選四球加玉米，12-11 她買完阿北就收攤、給她好大一隻，收進冰淇淋合輯，結束回原位置<br>🛹 好想遛烏龜：中央左邊傑尼的小滑板按 🛹 邀請對方，兩人都同意一起進遛傑尼場景——2024-03-24 她找到烏龜小滑板連結（運費比滑板貴）；04-19 她叫他剪紙箱片加寶特瓶蓋自己做，他買好了還買烏龜繩，她喊遛烏龜；05-10 傑尼對滑板不理不睬、站不穩，催太快會縮殼；他越獄爬進書桌縫縫、抓牆有聲音；06-12 半夜她說我真的想遛烏龜，他說你來關西我把傑尼交給你，她說我等他長大，結束回原位置<br>🍡 明年我們也去擺湯圓：南邊冬至湯圓攤按 🍡 邀請對方，兩人都同意一起進擺攤場景——2023-12-22 冬至他買四顆大湯圓一百塊（一顆 25、超狠、排隊變兩排），她從 65 猜到 100，他說賺爛了、明年我們也去擺湯圓；這次真的擺：她顧鹹鍋（鹹湯圓＋粉腸，鹹的獲勝）、他顧甜鍋（花生湯＋芝麻湯圓，仙草是她的），排隊變兩排輪流出餐、出錯鍋互吐槽、湯圓浮起來才算熟；賣完一人一碗不同口味，兩邊都說冬至快樂要快快樂樂，結束回原位置<br>♨️ 這次換你了：右邊內側烏來足湯按 ♨️ 邀請對方，兩人都同意一起進足湯場景——他超喜歡泡溫泉（2024-02-09）、一直想跟她去，2023-11-11 她說我們不是一起去泡溫泉的好朋友；2025-01-03 他約知本她嫌太遠，02-09 約烏來她叫他找朋友陪，他說不要、很久沒有一起、這次換你了；她小時候在北海道幾乎每天泡湯有陰影（2024-06-02），所以不泡全身、穿衣服只泡腳：選地點、她推給朋友、他堅持、折衷足湯、吃腳魚啄腳、猴子一起泡、並肩聊天，結束回原位置<br>🎄 我扮演的聖誕老公公：左下角聖誕樹按 🎄 邀請對方，兩人都同意一起進聖誕夜場景——2023-12-24 她小時候相信聖誕老公公到四五年級、掛襪子等禮物，他三年級逼問媽媽破滅、禮物都藏枕頭下還半夜驚醒檢查；2025-10-31 他提前預約聖誕節跟她出去玩，她笑聖誕節被預約走了，他堅持我成功；她掛襪子（放枕頭下？要怎麼放啦）、他扮演聖誕老公公把禮物放進襪子，她半夜驚醒檢查時要停住不動、不准撞見包禮物；冰箱只剩蛋，剩蛋快樂，禮物是聖誕老公公巧克力，結束回原位置<br>🎆 牛欄河看得到101嗎：右邊跨年河堤按 🎆 邀請對方，兩人都同意一起進河堤夜景場景——2023-12-31 他肚子痛在家跨年、她做作業，2024-01-01 00:00 他先喊新年快樂、她 00:11 才回，他笑她晚了；她說在河堤看煙火，他問牛欄河看得到101嗎，她說在桃園怎麼看101、牛欄河在關西更看不到；2024-12-31 她說有時候會去家附近的河堤看101。哲瑋選河堤（選牛欄河會被她打槍、要她帶路），倒數 00:00 那一刻兩邊準時喊新年快樂，結束回原位置<br>🔑 鑰匙放我這：左上內側打鑰匙小攤按 🔑 邀請對方，兩人都同意一起進小攤＋她家門口場景——2026-02-23 他去打她家的鑰匙（大門那把 400、另一把 60，她笑你那個鑰匙長超怪），隔天她就把鑰匙弄丟、回不了家，他笑那你只能住我家了、爬窗回去好了，又認真說你是不是應該把一個鑰匙放我這；她沿路找找不到、來找他拿鑰匙、成功潛入他家。哲瑋選打哪把（只打 60／藏信箱會被擋）、她判定、隔天弄丟先沿路找、兩邊交鑰匙蓋章，結束回原位置<br>✨ 看到你也很開心：上方內側大安螢火蟲公園角按 ✨ 邀請對方，兩人都同意一起進公園傍晚場景——2025-04-23 她主動邀他隔天晚上去大安森林公園看螢火蟲，他興奮連喊螢火蟲；04-24 傍晚天還亮、怕下雨（下雨沒有螢火蟲，備案改吃飯），兩人在公園哪個角互相定位找人，她還提議一小時不聯絡的躲貓貓比賽，他叫她快來集合、有導覽，她一度迷路最後會合；凌晨她補一句今天看到螢火蟲很開心，他回我今天看到你也很開心。找集合角、兩邊等天黑、一起看到三次蓋章（只看不抓），結束回原位置<br>🎞️ 你的話，我要！：上方內側拍貼機小攤按 🎞️ 邀請對方，兩人都同意一起擠進拍貼機場景——2024-09-16 她跟朋友拍拍貼，他約她去師大夜市拍；2025-05-29 他想拍 T1 拍貼機，她說我不要跟 T1 拍；2025-07-18 她講判斷男生喜不喜歡的方法是找他拍拍貼、連照片都不要就沒戲，他沒拍過、不懂照片有兩份，說男生不知道放哪只會收起來，她問那我跟你去的話你要一張嗎還是電子檔就好，他說你的話，我要！還約去嘉義穿畢業服整套拍、這是通知不是商量；2025-11-01 兩人真的拍了，她嫌數一數二醜、動作時間超級快來不及換、只有最上面那張好看，他說我看你的都可愛啊。判斷法他選、她判定，超快四格兩邊換動作（沒同步就來不及換、第一格最上面最好看），長長的拍貼條兩份一人一張收好蓋章，結束回原位置<br>🍟 二等獎是薯條：小湖北邊咪嚕老闆刮刮樂攤按 🍟 邀請對方，兩人都同意一起進老闆小攤場景（她站櫃台後當老闆、他站櫃台前當客人，拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2025-01-01 深夜她問你要不要玩刮刮樂、10元15元還是20元的，他選20元喊我是好野人，結果刮不開、找老闆兌獎是銘謝惠顧；老闆送他一張10塊的，刮到二等獎，她說合照一張——是跟二等獎合照、不是跟老闆，原來二等獎是薯條；他問一等獎是什麼，她說等你刮到就知道了，還說有二等獎不等於有一等獎。01-02 他加碼100元要刮五張，老闆分批出貨、五選二走鬼腳圖，兩人吵從上面還是下面出發、老闆畫錯，他刮到二月半日遊加飲料（咪嚕特調是白開水），想再刮第二個半日合成一日去台東，老闆說這個獎被你抽掉、絕版了，見好就收還退款。玩法：他選面額刮不開、她兌獎判定銘謝惠顧送10塊刮到二等獎、合照糾正跟二等獎不是跟老闆、兩邊比耶兌換薯條、加碼五張她分批出貨、五選二走鬼腳圖走出二月半日遊加白開水特調、想合成一日去台東被絕版，兩邊見好就收蓋章，結束回原位置<br>🦆 抓鴨子！抓幾隻？：小湖東南岸鴨子池塘按 🦆 邀請對方，兩人都同意一起進池塘場景（拒絕／逾時不硬拉，單人咪嚕自動同意並做她那半，結束回原位置）——2024-02-24 深夜她先提抓鴨子，他不會玩、她說這個是廢物遊戲；2026-01-01 她無聊喊陪我玩又提抓鴨子（他說去年玩刮刮樂欸），這次認真教一人一句：抓鴨子→抓幾隻→抓 N 隻→抓到了／沒抓到→輪流嘎。他答錯順序被重來，抓 1 隻多嘎被糾正一隻只要嘎一下、然後換你問；她訂規則抓 30 隻，他加碼 100／200 沒抓到、500 隻抓到了，輪流嘎到掉拍子、499 隻、他要是第 501 隻。玩法：一人一句接龍（答錯重來）、多嘎糾正、換人問、加碼判定、兩人輪流嘎計數到 499 掉拍子，兩邊抱一下蓋第 501 隻章，結束回原位置<br>🌙 你沒有對上暗號：左邊晚安暗號門按 🌙 邀請對方，兩人都同意一起進兩間房隔牆場景——2024-01-16 深夜她先傳晚安馬卡巴卡，他回成巴卡巴卡，她教他烏西蒂西是好朋友；02-06 她分配角色，你要晚安屋洗地洗；2025-04-06 凌晨她只傳馬卡巴卡，他照抄同句，她判定錯了、你沒有對上暗號，他改接烏溪迪西，她才宣布輸入成功、可以睏叫了。正確答案不是複誦同一句，是接上配對的另一句；玩法：學暗號收變體卡、挑名牌分角色、照抄被判錯可重接、接對烏溪迪西兩邊說睏叫了、夜燈一起熄蓋輸入成功章，結束回原位置<br>🫧 你又偷洗！：右上澡安淋浴間按 🫧 邀請對方，兩人都同意一起進兩間霧面淋浴間隔牆計時接力——2023-10-23 深夜她已經洗好（16 分鐘，他說比我當兵還快、她說戰鬥澡），他喊你偷洗；10-25 她下令海軍陸戰隊三分鐘戰鬥澡計時開始，他偏要慢慢洗、被她笑你洗貴妃澡，他還說洗兩個小時；10-26 她說那我明天會跟你說澡安。2024-02-19 她拆解洗頭 2 分鐘、兩次、四分鐘，他說 10 分鐘真的很快；05-08 她吹頭髮沒回訊息，他自稱吹頭髮大師要幫她吹，她已經吹好了，他說那下次換我幫你。後來角色反轉：2026-02-18 他偷洗澡先洗好，11-28 她喊偷洗。洗澡在兩人聊天裡不是洗澡，是深夜誰先偷跑、誰拖延、誰等誰吹完頭髮的接力；玩法：她偷洗好他喊你又偷洗、三分鐘計時他偏要貴妃澡慢慢洗兩小時、拼洗頭 2 分鐘×2 時間軸、他自稱吹頭髮大師卻慢一步、最後角色反轉換他偷洗她喊偷洗，兩邊都說澡安蓋澡安章，結束回原位置<br>🐰 冒牌兔兔：左下內側半夜餵兔小屋按 🐰 邀請對方，兩人都同意一起進半夜餵兔排隊場景——2023-10-21 她介紹兩隻兔子酷酷跟麻吉；10-23 凌晨她在喂兔子，他喊我也要看、我要跟他當好朋友，我也是兔子、我屬兔，你喂我；11-11 她半夜餵他們因為他們餓、一天好幾餐，他說他們比我好、我也是兔子我也要吃；12-12 她說你才不會讀酷語，他堅持我也是兔子我會、你聽不懂；2024-01-01 她叫兔兔他問你在叫我嗎、因為我已經是兔兔了呀，她判定冒牌兔兔，他說我是正版的、我要圍巾不然去跟酷酷搶，她說恭喜你被酷酷討厭了；04-30 兔子站起來高高瘦瘦，她說你以為兔子只會扁扁的喔。玩法：他硬排第三個位置、讀酷語、她判定冒牌、搶圍巾沒搶成、站起來不扁，兩邊都說餵好了蓋冒牌兔兔章，結束回原位置<br>🪖 放一頂在你家（v79，v78 研究預告）：右下內側備用安全帽停車格按 🪖 邀請對方，兩人都同意一起進停車格場景——2025-09-15 她開車來、換他騎車載她，她說那我要帶安全帽去喔；2025-12-19 下雨他去載她，她提醒那你要記得安全帽ㄟ；2026-02-11 她忘記帶安全帽要走回去，他說我過去；2026-04-12 他想去火車站載她，她說你沒有安全帽啊，提議不然我再買一頂安全帽放你家（她台北那頂有 Hello Kitty、媽媽的有拉拉熊）；04-14 她真的買了新安全帽，半罩的、600 塊，他猜 800／880／560／650 全錯，他說我再給你錢，她說這是我要帶的。核心不是騎車，是他的家裡從此有一頂她的安全帽。玩法：沒帽卡關、她提議放你家、他猜價 800／880／560／650 全錯她公布 600、兩頂掛好（她那頂掛後照鏡、他那頂放坐墊）、下雨天出門前檢查兩邊都說帶了蓋放一頂章，結束回原位置<br>🐚 貝殼麵！！！（v81，v80 研究預告）：下方中央貝殼麵小館按 🐚 邀請對方，兩人都同意一起進小館場景（紅白遮雨棚、櫃台兩盤冒熱氣貝殼麵、菜單板、地圖板關西沒有／中壢沒有／公館有）——2025-03-22 她說貝殼麵喔，他說我是海鮮貝殼麵；04-03 他在關西想吃貝殼麵，查了龍潭、關西都沒有，哀居然沒有貝殼麵、感受到鄉下的感覺了；04-06 他一來台北馬上去吃、還加麵說根本天堂，她說我也要去吃義大利麵，他糾正不是義大利麵、是貝殼麵！！！；04-12 半夜她說不可以是貝殼麵欸，他說我只想到貝殼麵、我們一起吃貝殼麵啦、明天 11 點超級好吃貝殼麵；2025-11-21 換她來吃貝殼麵做作業，說貝殼麵跟我也關係；2026-07-20 他懷念他的公館貝殼麵，說中壢都沒有貝殼麵；12-01 她說我吃到你心心念念的貝殼麵了喔，他喊啊啊啊啊我的貝殼麵。核心不是義大利麵，是他心心念念、她也吃進關係裡的那一盤。玩法：想吃買不到收鄉下卡、糾正不是義大利麵、一起吃、加麵天堂兩邊都說根本天堂、心心念念兩邊都說貝殼麵跟我也關係蓋貝殼麵章，結束回原位置<br>🍪 餅乾自由（v83，v82 研究預告）：中央右邊餅乾自由法庭按 🍪 邀請對方，兩人都同意一起進法庭場景（法官席她坐、律師席他站、證物櫃海鹽焦糖＋日本限定餅乾、判決板、訴求板）——2024-04-28 她從櫃子偷開一包海鹽焦糖、吃一口拿給媽媽被瞪，說我真的是21歲還沒有餅乾自由的人，他笑你都可以偷開欸，她判定那我半自由；她上訴說家裡的大法官沒有要理她、請不起律師宣告慘敗，他自告奮勇我當免費律師，她說我會扮演大法官，他辯論咪嚕小朋友已經20歲了、她要吃餅乾、請把餅乾給她，她演大法官回才剛吃飽就要開餅乾、不可以、下午再開，他主張餅乾是咪嚕早餐、一天要吃5餐，她突然變反方說不吃餅乾了，他傻眼你這個提告的人怎麼跟你的律師起衝突、沒救了。2024-09-21 他準備快過期的日本限定餅乾、10/7過期，10-03 她問所以餅乾又是你的重點了嗎，他說禮拜一帶那個餅乾給妳、到期當天要快點吃完——10/7 正是第一次見面交換禮物那天（🎁 第一次見面小桌：他的餅乾今天還沒過期）。2025-04-14 她早上親手做餅乾給他，他說你的餅乾是你的圖案欸、好好吃。核心不是吃餅乾，是她半自由、他當免費律師還被委託人倒戈，最後餅乾變成見面的期限。玩法：偷開被瞪收半自由卡、上訴收律師卡、辯論餅乾是早餐一天5餐、委託人倒戈收倒戈卡、過期倒數兩邊都說那就禮拜一見，蓋餅乾自由（半）章，結束回原位置<br>🎈 我玩氣球真的好開心（v85，v84 研究預告）：中央上方氣球拱門按 🎈 邀請對方，兩人都同意一起進拱門場景（紅／粉／白氣球拱門、氣球堆、雲朵氣球、左右兩板，兩人面對面）——2024-01-27 半夜她家滿屋氣球，他連問你到底哪裡來的氣球、幹嘛買這麼多，她說家裡在做會場佈置，他死不信、哪有人會場佈置完把氣球帶回家，她笑人與人最基本的信任都被你搞垮了；她玩氣球玩到說我玩氣球真的好開心啊啊啊啊、紅氣球喜氣欸、紅紅火火一萬年，還說我小時候都在氣球堆爬、打滾，橡膠味臭臭的但是熟悉的味道，比較會被爆掉嚇一跳。2025-05-24 她說叫他送我氣球花，他喊我也要氣球，她說我下次折給妳，他追問明天折給我嗎；隔天她秀我的氣球花，他說今天是折氣球日哦。08-24 她說灌氣球歡迎客人、玩得超開心，他吃醋喊我也想備氣球歡迎；11-23 她牽著雲朵氣球。核心不是佈置，是她從小在氣球堆長大、他先不信後來也想要一顆。玩法：滿屋氣球他連問哪來的、會場佈置信任被搞垮收信任卡、氣球堆相信卡＋突然蹦、氣球花下次折給你、備氣球歡迎兩邊都說紅紅火火一萬年，蓋氣球章，結束回原位置<br>🎣 一起釣魚：走到小湖邊按 🎣 邀請對方，兩人都同意才一起進湖邊場景並肩釣——右下大按鈕拋竿、咬餌❗再按拉竿，先三隻，小小隻到底算嗎？她說算，三隻都算 ♥<br>☄️ 流星：躺毯子後流星會在頭頂明顯劃過，右下大按鈕喊「有流星！」，兩人都喊到才算一起看到</div>
     <p class="sub" style="font-size:12px;opacity:.6">雙人：一個人開房、另一個人輸入房間碼加入</p>
   </div>
 
@@ -1351,6 +1351,7 @@ let npcJoinFish=false,npcFishCooldownUntil=0,fishCelebratingUntil=0,fishRound=1,
    「那次釣到的三隻小魚到底算不算」，她也曾想訂可以釣魚的民宿陪他過生日——
    釣魚是兩人一起做的事，所以先邀請、兩人都願意才一起進湖邊場景並肩釣。 */
 let fishScene=false,wasNearLake=false;
+let fishFx=null,lastFishCatch=null; // v88 釣起跳魚演出＋上一隻紀錄（只影響演出/顯示，不改規則與同步）
 const fishAct={phase:"idle",inviteFrom:"",inviteUntil:0,returnMe:null,returnPartner:null,pendingReturn:null,note:""};
 const FISH_SPOTS={zw:{x:400,y:448},ml:{x:560,y:448}}; // 湖邊場景兩人並肩站位（木棧道上）
 function nearLake(c){const dx=(c.x-LAKE.x)/(LAKE.rx+46),dy=(c.y-LAKE.y)/(LAKE.ry+44);return dx*dx+dy*dy<=1;}
@@ -1370,14 +1371,14 @@ function startCast(c){
   const now=performance.now();
   if(fishScene){
     const spot=FISH_SPOTS[c.who];
-    c.fish={state:"wait",biteAt:now+1400+Math.random()*2600,biteUntil:0,
+    c.fish={state:"wait",castAt:now,biteAt:now+1400+Math.random()*2600,biteUntil:0,
       bobX:spot.x+(c.who==="zw"?-78:78)+(Math.random()-0.5)*54,
       bobY:556+(Math.random()-0.5)*38,
       npcReact:200+Math.random()*900};
     c.dir="down"; // 並肩面對湖面（畫面下方水面）
     return true;
   }
-  c.fish={state:"wait",biteAt:now+1400+Math.random()*2600,biteUntil:0,
+  c.fish={state:"wait",castAt:now,biteAt:now+1400+Math.random()*2600,biteUntil:0,
     bobX:LAKE.x+(c.x-LAKE.x)*0.55+(Math.random()-0.5)*80,
     bobY:LAKE.y+(c.y-LAKE.y)*0.35+(Math.random()-0.5)*26,
     npcReact:200+Math.random()*900};
@@ -1391,6 +1392,8 @@ function verdictOf(idx,size){
 }
 function showCatch(c,idx,size){
   const f=FISH[idx],now=performance.now();
+  if(fishScene&&c.fish)fishFx={who:c.who,idx:idx,size:size,x0:c.fish.bobX,y0:c.fish.bobY,start:now}; // v88 魚從浮標處跳起落進中間魚桶
+  lastFishCatch={who:c.who,name:f.name,size:size};
   c.fish=null;
   c.bubble="釣到"+f.name+"！"+size+"cm";c.bubbleUntil=now+3400;
   if(fishScene)addFloat(verdictOf(idx,size),FISH_SPOTS[c.who].x,FISH_SPOTS[c.who].y-152);
@@ -1429,6 +1432,7 @@ function catchFish(c){
   }
 }
 function missFish(c,text,sync){
+  if(fishScene&&c.fish)addFloat(text.includes("太早")?"💦 太早拉了…等浮標沉下去再拉":"💦 魚跑掉了…浮標一沉就要拉",c.fish.bobX,c.fish.bobY-46,2400); // v88 失敗給方向提示不裝死
   c.fish=null;
   c.bubble=text;c.bubbleUntil=performance.now()+2600;
   if(c===me&&sync)send({t:"fishmiss"});
@@ -1491,7 +1495,7 @@ function updateFish(now){
 function resetFishing(){
   exitFishScene();
   me.fish=null;partner.fish=null;me.fishCount=0;partner.fishCount=0;
-  npcJoinFish=false;fishCelebratingUntil=0;fishRound=1;floats=[];fishWinToken++;
+  npcJoinFish=false;fishCelebratingUntil=0;fishRound=1;floats=[];fishWinToken++;fishFx=null;lastFishCatch=null;
   $("fishBanner").classList.add("hidden");
   updateFishHud();
 }
@@ -1515,7 +1519,7 @@ function renderFishPanel(){
   }else if(fishScene){
     panel.classList.remove("hidden");panel.classList.add("scene");
     const zw=charOf("zw"),ml=charOf("ml");
-    body.innerHTML='<p id="fishStatus">第 '+fishRound+' 局 · 哲瑋 '+zw.fishCount+' · 咪嚕 '+ml.fishCount+'（先三隻）\n按右下大按鈕 🎣 拋竿，咬餌❗再按拉竿</p>'+
+    body.innerHTML='<p id="fishStatus">第 '+fishRound+' 局 · 哲瑋 '+zw.fishCount+' · 咪嚕 '+ml.fishCount+'（先三隻）\n按右下大按鈕 🎣 拋竿；浮標沉下去＋❗出現，在縮圈消失前再按拉竿</p>'+
       '<button class="fishWide" id="btnFishLeave">離開湖邊</button>';
     $("btnFishLeave").onclick=()=>leaveFish(true);
   }else{
@@ -1556,7 +1560,7 @@ function enterFishScene(){
   fishAct.pendingReturn=null;
   fishAct.returnPartner={x:partner.x,y:partner.y};
   fishScene=true;fishAct.phase="scene";fishAct.inviteFrom="";fishAct.inviteUntil=0;fishAct.note="";
-  me.fish=null;partner.fish=null;floats=[];
+  me.fish=null;partner.fish=null;floats=[];fishFx=null;
   npcJoinFish=mode==="single";
   npcFishCooldownUntil=performance.now()+1800;
   charOf("zw").bubble="這次三隻都算嗎？🎣";charOf("zw").bubbleUntil=performance.now()+3000;
@@ -6940,6 +6944,14 @@ function drawFishScene(now){
   ctx.fillStyle="#fff";
   for(let i=0;i<50;i++){const sx=(i*167)%VIEW.w,sy=(i*41)%120;ctx.globalAlpha=.25+.5*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,3,3);}
   ctx.globalAlpha=1;
+  // v88 黃昏雲層＋歸鳥（場地完整化，不擋角色）
+  ctx.fillStyle="rgba(255,183,165,.5)";
+  [[150,86,120],[640,64,150],[820,120,96]].forEach((cl,i)=>{
+    const cx=cl[0]+Math.sin(now/5200+i*2)*16;
+    ctx.beginPath();ctx.ellipse(cx,cl[1],cl[2]/2,13,0,0,7);ctx.ellipse(cx+cl[2]/3,cl[1]+6,cl[2]/3,10,0,0,7);ctx.fill();});
+  ctx.strokeStyle="rgba(30,30,60,.75)";ctx.lineWidth=2.4;
+  for(let i=0;i<4;i++){const bx=560+i*64+Math.sin(now/1600+i)*10,by=96+((i*23)%44)+Math.sin(now/700+i*1.7)*4,fl=Math.sin(now/180+i*2)*5;
+    ctx.beginPath();ctx.moveTo(bx-11,by+fl);ctx.quadraticCurveTo(bx-4,by-5,bx,by);ctx.quadraticCurveTo(bx+4,by-5,bx+11,by+fl);ctx.stroke();}
   // 落日（半沉湖面）
   ctx.fillStyle="rgba(255,217,138,.35)";ctx.beginPath();ctx.arc(345,292,60,Math.PI,0);ctx.fill();
   ctx.fillStyle="#ffd98a";ctx.beginPath();ctx.arc(345,292,42,Math.PI,0);ctx.fill();
@@ -6949,6 +6961,11 @@ function drawFishScene(now){
   ctx.beginPath();ctx.moveTo(300,292);ctx.lineTo(520,150);ctx.lineTo(720,292);ctx.closePath();ctx.fill();
   ctx.fillStyle="#2e2e4e";
   ctx.beginPath();ctx.moveTo(620,292);ctx.lineTo(820,176);ctx.lineTo(960,292);ctx.closePath();ctx.fill();
+  // v88 對岸樹林剪影（遠山與湖面之間多一層次）
+  ctx.fillStyle="#24304e";
+  for(let i=0;i<26;i++){const tx=i*38+((i*29)%17),th=20+((i*41)%30);
+    ctx.beginPath();ctx.moveTo(tx,292);ctx.lineTo(tx+13,292-th);ctx.lineTo(tx+26,292);ctx.closePath();ctx.fill();}
+  ctx.fillRect(0,284,VIEW.w,8);
   // 湖面
   const water=ctx.createLinearGradient(0,292,0,VIEW.h);
   water.addColorStop(0,"#3a6ea8");water.addColorStop(1,"#1d4066");
@@ -6970,6 +6987,16 @@ function drawFishScene(now){
     ctx.beginPath();ctx.ellipse(rx,ry,rr,rr*.32,0,0,7);ctx.stroke();
   }
   ctx.globalAlpha=1;
+  // v88 水下魚影慢慢游＋荷葉（看得出水裡有魚在等）
+  for(let i=0;i<5;i++){
+    const fx=((i*263+now/46*(i%2?1:.7))%(VIEW.w+160))-80,fy=352+((i*71)%210),dir=i%2?1:-1;
+    ctx.fillStyle="rgba(12,32,56,.42)";
+    ctx.beginPath();ctx.ellipse(fx,fy,17,5.5,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(fx-dir*16,fy);ctx.lineTo(fx-dir*27,fy-7);ctx.lineTo(fx-dir*27,fy+7);ctx.closePath();ctx.fill();}
+  [[96,430],[858,520],[742,404]].forEach((lp,i)=>{
+    ctx.fillStyle="#2e7a52";ctx.beginPath();ctx.ellipse(lp[0],lp[1]+Math.sin(now/900+i)*2,26,9,0,0,7);ctx.fill();
+    ctx.fillStyle="#3e9a68";ctx.beginPath();ctx.ellipse(lp[0]-6,lp[1]-2+Math.sin(now/900+i)*2,16,6,0,0,7);ctx.fill();});
+  ctx.font="20px sans-serif";ctx.textAlign="center";ctx.fillText("🌸",858,512+Math.sin(now/900+1)*2);
   ctx.font="24px sans-serif";ctx.textAlign="center";
   ctx.fillText("🦆",806+Math.sin(now/900)*16,372);
   ctx.fillText("🐢",128,606);
@@ -6988,41 +7015,109 @@ function drawFishScene(now){
   ctx.fillStyle="#5a4230";
   [232,448,664,728].forEach(x=>ctx.fillRect(x,486,14,86));
   ctx.fillStyle="rgba(0,0,0,.22)";ctx.beginPath();ctx.ellipse(480,584,300,20,0,0,7);ctx.fill();
+  // v88 棧道兩端燈籠（黃昏點燈，倒影在水面）＋冰桶/釣具箱/中間魚桶
+  [214,746].forEach((lx,i)=>{
+    ctx.fillStyle="#5a4230";ctx.fillRect(lx-3,392,6,58);
+    const gl=.72+.28*Math.sin(now/480+i*2.4);
+    ctx.fillStyle="rgba(255,196,96,"+(.30*gl)+")";ctx.beginPath();ctx.arc(lx,378,30,0,7);ctx.fill();
+    ctx.fillStyle="#3a3a3a";ctx.fillRect(lx-11,362,22,5);ctx.fillRect(lx-11,390,22,5);
+    ctx.fillStyle="rgba(255,214,130,"+gl+")";ctx.fillRect(lx-9,367,18,23);
+    ctx.fillStyle="rgba(255,196,96,.35)";ctx.fillRect(lx-13,492+Math.sin(now/600+i)*3,26,4);ctx.fillRect(lx-8,506,16,3);});
+  ctx.fillStyle="#e8f2f8";ctx.fillRect(244,420,44,28);ctx.fillStyle="#2a6ea8";ctx.fillRect(244,420,44,9);
+  ctx.fillStyle="#8a5a3a";ctx.fillRect(668,424,48,24);ctx.fillStyle="#6a4a30";ctx.fillRect(668,424,48,7);
+  ctx.fillStyle="#ffd166";ctx.fillRect(686,431,12,6);
+  // 中間魚桶：釣到的隻數直接看得見（兩人各一邊）
+  ctx.fillStyle="#7a8a99";ctx.beginPath();ctx.moveTo(458,418);ctx.lineTo(502,418);ctx.lineTo(496,450);ctx.lineTo(464,450);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#aebfce";ctx.fillRect(456,412,48,8);
+  ctx.font="15px sans-serif";ctx.textAlign="center";
+  ctx.fillText("🐟".repeat(Math.min(3,charOf("zw").fishCount)),470,440);
+  ctx.fillText("🐟".repeat(Math.min(3,charOf("ml").fishCount)),492,440);
+  // 前景石頭與草叢（畫面下方層次，不擋浮標區中央）
+  ctx.fillStyle="#4a4a5e";
+  [[36,622,52,20],[96,632,36,14],[884,624,56,20],[826,634,34,13]].forEach(r=>{
+    ctx.beginPath();ctx.ellipse(r[0],r[1],r[2]/2,r[3]/2,0,0,7);ctx.fill();});
+  ctx.strokeStyle="#2e6b4f";ctx.lineWidth=3;
+  for(let i=0;i<10;i++){const gx=i<5?18+i*26:842+(i-5)*26;
+    ctx.beginPath();ctx.moveTo(gx,640);ctx.quadraticCurveTo(gx+4,618,gx+Math.sin(now/700+i)*7,604-((i*31)%22));ctx.stroke();}
   // 計分牌（左上木牌：第幾局、兩人隻數）
   const zw=charOf("zw"),ml=charOf("ml");
-  ctx.fillStyle="#5a4230";ctx.fillRect(112,118,9,64);
-  ctx.fillStyle="#fff3d6";ctx.fillRect(26,26,196,96);
-  ctx.strokeStyle="#b06a1b";ctx.lineWidth=3;ctx.strokeRect(26,26,196,96);
+  ctx.fillStyle="#5a4230";ctx.fillRect(112,140,9,52);
+  ctx.fillStyle="#fff3d6";ctx.fillRect(26,26,196,118);
+  ctx.strokeStyle="#b06a1b";ctx.lineWidth=3;ctx.strokeRect(26,26,196,118);
   ctx.fillStyle="#7a4a12";ctx.font="bold 17px sans-serif";
   ctx.fillText("🎣 先釣到三隻",124,54);
   ctx.font="bold 15px sans-serif";ctx.fillStyle="#5a4a3a";
   ctx.fillText("哲瑋 "+zw.fishCount+" · 咪嚕 "+ml.fishCount,124,80);
   ctx.font="13px sans-serif";
   ctx.fillText("第 "+fishRound+" 局 · 小小隻算嗎？",124,104);
+  // v88 進度點＋上一隻（誰領先、剛釣到什麼一眼看懂）
+  for(let i=0;i<3;i++){
+    ctx.fillStyle=i<zw.fishCount?"#2a6ea8":"#d8cbb2";ctx.beginPath();ctx.arc(86+i*16,122,5.5,0,7);ctx.fill();
+    ctx.fillStyle=i<ml.fishCount?"#ff5f96":"#d8cbb2";ctx.beginPath();ctx.arc(146+i*16,122,5.5,0,7);ctx.fill();}
+  ctx.font="12px sans-serif";ctx.fillStyle="#7a6a55";
+  ctx.fillText(lastFishCatch?("上一隻："+(lastFishCatch.who==="zw"?"哲瑋":"咪嚕")+" "+lastFishCatch.name+" "+lastFishCatch.size+"cm"):"拋竿等魚咬餌…",124,138);
   // 魚線、浮標、咬餌水花（場景座標）
   [zw,ml].forEach(c=>{
     if(!c.fish)return;
     const f=c.fish,spot=FISH_SPOTS[c.who];
     ctx.strokeStyle="#8a5a3a";ctx.lineWidth=3.5;
     ctx.beginPath();ctx.moveTo(spot.x+10,spot.y-4);ctx.lineTo(spot.x+34,spot.y-38);ctx.stroke();
+    // v88 拋竿弧線：浮標從竿尖飛到落點（450ms），落水濺起水花圈
+    const castT=f.castAt?Math.min(1,(now-f.castAt)/450):1;
+    const bx=spot.x+34+(f.bobX-(spot.x+34))*castT;
+    const by=(spot.y-38)+(f.bobY-(spot.y-38))*castT-Math.sin(castT*Math.PI)*86;
     ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=1.6;
     ctx.beginPath();ctx.moveTo(spot.x+34,spot.y-38);
-    ctx.quadraticCurveTo((spot.x+34+f.bobX)/2,Math.min(spot.y-38,f.bobY)-40,f.bobX,f.bobY);ctx.stroke();
-    const dip=f.state==="bite"?3:Math.sin(now/300+spot.x)*1.5;
-    ctx.fillStyle="#ff5f5f";ctx.beginPath();ctx.arc(f.bobX,f.bobY+dip,6,Math.PI,0);ctx.fill();
-    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.bobX,f.bobY+dip,6,0,Math.PI);ctx.fill();
-    ctx.strokeStyle="rgba(191,224,255,.85)";ctx.lineWidth=2;
-    const rr=f.state==="bite"?12+((now/90)%16):9+Math.sin(now/500+spot.x)*2;
-    ctx.beginPath();ctx.ellipse(f.bobX,f.bobY+4,rr,rr*.36,0,0,7);ctx.stroke();
+    ctx.quadraticCurveTo((spot.x+34+bx)/2,Math.min(spot.y-38,by)-40,bx,by);ctx.stroke();
+    if(castT>=1&&f.castAt&&now-f.castAt<900){ // 落水水花
+      const st=(now-f.castAt-450)/450;
+      ctx.strokeStyle="rgba(220,242,255,"+(.9-st*.8)+")";ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.ellipse(f.bobX,f.bobY+3,8+st*30,(8+st*30)*.36,0,0,7);ctx.stroke();
+      ctx.fillStyle="rgba(220,242,255,"+(.9-st)+")";
+      for(let i=0;i<5;i++)ctx.fillRect(f.bobX-14+i*7,f.bobY-6-Math.sin(st*Math.PI)*(10+((i*13)%9)),3,3);}
+    // v88 試探啄餌：咬餌前 650ms 浮標小沉＋小漣漪，預告要來了
+    const nibble=f.state==="wait"&&castT>=1&&f.biteAt-now<650&&f.biteAt>now;
+    const dip=f.state==="bite"?4:(nibble?2.4+Math.sin(now/90)*1.4:Math.sin(now/300+spot.x)*1.5);
+    ctx.fillStyle="#ff5f5f";ctx.beginPath();ctx.arc(bx,by+dip,6,Math.PI,0);ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(bx,by+dip,6,0,Math.PI);ctx.fill();
+    if(castT>=1){
+      ctx.strokeStyle="rgba(191,224,255,.85)";ctx.lineWidth=2;
+      const rr=f.state==="bite"?12+((now/90)%16):(nibble?13+((now/110)%10):9+Math.sin(now/500+spot.x)*2);
+      ctx.beginPath();ctx.ellipse(f.bobX,f.bobY+4,rr,rr*.36,0,0,7);ctx.stroke();
+    }
     if(f.state==="bite"){
-      ctx.font="bold 34px sans-serif";ctx.fillStyle="#ffd166";
-      ctx.fillText("！",f.bobX,f.bobY-24);
+      // v88 咬餌縮圈：外圈縮到浮標就是拉竿窗結束，時機用看的
+      const remain=Math.max(0,Math.min(1,(f.biteUntil-now)/950));
+      ctx.strokeStyle=remain>.35?"#ffd166":"#ff5f5f";ctx.lineWidth=3.4;
+      ctx.beginPath();ctx.ellipse(f.bobX,f.bobY+2,10+remain*34,(10+remain*34)*.42,0,0,7);ctx.stroke();
+      ctx.font="bold 38px sans-serif";ctx.fillStyle="#ffd166";
+      ctx.fillText("！",f.bobX,f.bobY-26-Math.abs(Math.sin(now/140))*6);
+      ctx.font="bold 17px sans-serif";ctx.fillStyle="#fff";
+      ctx.fillText("拉！",f.bobX,f.bobY-58-Math.abs(Math.sin(now/140))*6);
+    }else if(nibble){
+      ctx.font="bold 15px sans-serif";ctx.fillStyle="rgba(255,255,255,.92)";
+      ctx.fillText("魚在試探…",f.bobX,f.bobY-22);
     }
   });
   // 兩人並肩面對水面（泡泡在面板上層的場景裡）
   const gZw=Object.assign({},zw,{x:FISH_SPOTS.zw.x,y:FISH_SPOTS.zw.y,dir:"down",moving:false});
   const gMl=Object.assign({},ml,{x:FISH_SPOTS.ml.x,y:FISH_SPOTS.ml.y,dir:"down",moving:false});
   drawChar(gZw,now);drawChar(gMl,now);
+  // v88 釣起跳魚：魚從浮標處躍起、劃弧落進中間魚桶＋水花
+  if(fishFx){
+    const t=(now-fishFx.start)/950;
+    if(t>=1)fishFx=null;
+    else{
+      const fx=fishFx.x0+(480-fishFx.x0)*t;
+      const fy=fishFx.y0+(424-fishFx.y0)*t-Math.sin(t*Math.PI)*(fishFx.idx===5?190:130);
+      ctx.strokeStyle="rgba(220,242,255,.85)";ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.ellipse(fishFx.x0,fishFx.y0+3,10+t*34,(10+t*34)*.36,0,0,7);ctx.stroke();
+      ctx.save();ctx.translate(fx,fy);ctx.rotate((fishFx.x0<480?1:-1)*(0.7-t*1.4));
+      ctx.font=(fishFx.idx===5?64:30+Math.min(22,fishFx.size))+"px sans-serif";ctx.textAlign="center";
+      ctx.fillText(fishFx.idx===5?"🦈":"🐟",0,0);ctx.restore();
+      if(t>.82){ctx.fillStyle="rgba(255,122,168,.95)";ctx.font="18px sans-serif";ctx.fillText("♥",480,398-(t-.82)*90);}
+    }
+  }
   ctx.font=(17+Math.sin(now/240)*2.5)+"px sans-serif";ctx.fillStyle="#ff7aa8";
   ctx.fillText("♥",480,FISH_SPOTS.zw.y-96);
 }
@@ -22236,7 +22331,7 @@ function queuePhotoCard(id,delay){
 }
 
 /* 測試鉤子（自動化測試用，不影響遊玩） */
-window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},version:"v87",drive,boardCar,parkCar,get moveVel(){return moveVel},BAPU,nearBapu,JENNY,nearJenny,TANGYUAN,nearTangyuan,ONSEN,nearOnsen,XMAS,nearXmas,RIVER,nearRiver,KEYSHOP,nearKeyShop,FIREFLY,nearFirefly,PHOTOBOOTH,nearPhotoBooth,SCRATCH,nearScratch,DUCK,nearDuck,MAKKA,nearMakka,RABBIT,nearRabbit,HELMET,nearHelmet,CONCH,nearConch,COOKIE,nearCookie,BALLOON,nearBalloon,BATH,nearBath,duck,duckAct,openDuck,closeDuck,acceptDuckInvite,declineDuckInvite,leaveDuck,get duckScene(){return duckScene},get duckOpen(){return duckOpen},pressDuck,nextDuck,duckCount,duckTotal,resetDuck,partnerDuckCount:()=>partnerDuckCount,makka,makkaAct,openMakka,closeMakka,acceptMakkaInvite,declineMakkaInvite,leaveMakka,get makkaScene(){return makkaScene},get makkaOpen(){return makkaOpen},pressMakka,nextMakka,makkaCount,makkaTotal,resetMakka,partnerMakkaCount:()=>partnerMakkaCount,bath,bathAct,openBath,closeBath,acceptBathInvite,declineBathInvite,leaveBath,get bathScene(){return bathScene},get bathOpen(){return bathOpen},pressBath,nextBath,bathCount,bathTotal,resetBath,partnerBathCount:()=>partnerBathCount,rabbit,rabbitAct,openRabbit,closeRabbit,acceptRabbitInvite,declineRabbitInvite,leaveRabbit,get rabbitScene(){return rabbitScene},get rabbitOpen(){return rabbitOpen},pressRabbit,nextRabbit,rabbitCount,rabbitTotal,resetRabbit,partnerRabbitCount:()=>partnerRabbitCount,helmet,helmetAct,openHelmet,closeHelmet,acceptHelmetInvite,declineHelmetInvite,leaveHelmet,get helmetScene(){return helmetScene},get helmetOpen(){return helmetOpen},pressHelmet,nextHelmet,helmetCount,helmetTotal,resetHelmet,partnerHelmetCount:()=>partnerHelmetCount,conch,conchAct,openConch,closeConch,acceptConchInvite,declineConchInvite,leaveConch,get conchScene(){return conchScene},get conchOpen(){return conchOpen},pressConch,nextConch,conchCount,conchTotal,resetConch,partnerConchCount:()=>partnerConchCount,cookie,cookieAct,openCookie,closeCookie,acceptCookieInvite,declineCookieInvite,leaveCookie,get cookieScene(){return cookieScene},get cookieOpen(){return cookieOpen},pressCookie,nextCookie,cookieCount,cookieTotal,resetCookie,partnerCookieCount:()=>partnerCookieCount,balloon,balloonAct,openBalloon,closeBalloon,acceptBalloonInvite,declineBalloonInvite,leaveBalloon,get balloonScene(){return balloonScene},get balloonOpen(){return balloonOpen},pressBalloon,nextBalloon,balloonCount,balloonTotal,resetBalloon,partnerBalloonCount:()=>partnerBalloonCount,BATH,nearBath,KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,SHRINE,nearShrine,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,shrine,shrineAct,openShrine,closeShrine,acceptShrineInvite,declineShrineInvite,leaveShrine,get shrineScene(){return shrineScene},get shrineOpen(){return shrineOpen},pressShrineShake,pressShrineHumble,pressShrineRank,pressShrineBless,pressShrineGift,nextShrine,shrineCount,shrineTotal,resetShrine,partnerShrineCount:()=>partnerShrineCount,bapu,bapuAct,openBapu,closeBapu,acceptBapuInvite,declineBapuInvite,leaveBapu,get bapuScene(){return bapuScene},get bapuOpen(){return bapuOpen},pressBapuWeather,pressBapuScoops,pressBapuCorn,pressBapuAlbum,nextBapu,bapuCount,bapuTotal,resetBapu,partnerBapuCount:()=>partnerBapuCount,jenny,jennyAct,openJenny,closeJenny,acceptJennyInvite,declineJennyInvite,leaveJenny,get jennyScene(){return jennyScene},get jennyOpen(){return jennyOpen},pressJennyGear,pressJennyCoax,pressJennyEscape,pressJennyGrow,nextJenny,jennyCount,jennyTotal,resetJenny,partnerJennyCount:()=>partnerJennyCount,tangyuan,tangyuanAct,openTangyuan,closeTangyuan,acceptTangyuanInvite,declineTangyuanInvite,leaveTangyuan,get tangyuanScene(){return tangyuanScene},get tangyuanOpen(){return tangyuanOpen},pressTangyuanGuess,pressTangyuanPot,pressTangyuanServe,pressTangyuanCheers,nextTangyuan,tangyuanCount,tangyuanTotal,resetTangyuan,partnerTangyuanCount:()=>partnerTangyuanCount,onsen,onsenAct,openOnsen,closeOnsen,acceptOnsenInvite,declineOnsenInvite,leaveOnsen,get onsenScene(){return onsenScene},get onsenOpen(){return onsenOpen},pressOnsenPlace,pressOnsenPush,pressOnsenInsist,pressOnsenFootbath,pressOnsenChat,pressOnsenCheers,nextOnsen,onsenCount,onsenTotal,resetOnsen,partnerOnsenCount:()=>partnerOnsenCount,ONSEN_TOPICS,ONSEN_TURN,xmas,xmasAct,openXmas,closeXmas,acceptXmasInvite,declineXmasInvite,leaveXmas,get xmasScene(){return xmasScene},get xmasOpen(){return xmasOpen},pressXmasBook,pressXmasVerdict,pressXmasInsist,pressXmasSock,pressXmasHide,pressXmasCheers,nextXmas,xmasCount,xmasTotal,resetXmas,partnerXmasCount:()=>partnerXmasCount,river,riverAct,openRiver,closeRiver,acceptRiverInvite,declineRiverInvite,leaveRiver,get riverScene(){return riverScene},get riverOpen(){return riverOpen},pressRiverPlace,pressRiverVerdict,pressRiverCheers,nextRiver,riverCount,riverTotal,resetRiver,partnerRiverCount:()=>partnerRiverCount,key,keyAct,openKey,closeKey,acceptKeyInvite,declineKeyInvite,leaveKey,get keyScene(){return keyScene},get keyOpen(){return keyOpen},pressKeyCut,pressKeyVerdict,pressKeyLost,pressKeySearch,pressKeyHandoff,nextKey,keyCount,keyTotal,resetKey,partnerKeyCount:()=>partnerKeyCount,firefly,fireflyAct,openFirefly,closeFirefly,acceptFireflyInvite,declineFireflyInvite,leaveFirefly,get fireflyScene(){return fireflyScene},get fireflyOpen(){return fireflyOpen},pressFireflyPropose,pressFireflyMeet,pressFireflySky,pressFireflySeen,nextFirefly,fireflyCount,fireflyTotal,resetFirefly,partnerFireflyCount:()=>partnerFireflyCount,photobooth,photoboothAct,openPhotobooth,closePhotobooth,acceptPhotoboothInvite,declinePhotoboothInvite,leavePhotobooth,get photoboothScene(){return photoboothScene},get photoboothOpen(){return photoboothOpen},pressPhotoboothAnswer,pressPhotoboothVerdict,pressPhotoboothPose,pressPhotoboothKeep,nextPhotobooth,photoboothCount,photoboothTotal,resetPhotobooth,partnerPhotoboothCount:()=>partnerPhotoboothCount,scratch,scratchAct,openScratch,closeScratch,acceptScratchInvite,declineScratchInvite,leaveScratch,get scratchScene(){return scratchScene},get scratchOpen(){return scratchOpen},pressScratchBuy,pressScratchRedeem,pressScratchPhoto,pressScratchPick,pressScratchWalk,pressScratchCheers,nextScratch,scratchCount,scratchTotal,resetScratch,partnerScratchCount:()=>partnerScratchCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
+window.__game={get mode(){return mode},get connected(){return connected},get wardrobeOpen(){return wardrobeOpen},me,partner,hearts:()=>hearts,genCode,OUTFITS,applyOutfit,openWardrobe,closeWardrobe,tryFish,startCast,reel,nearLake,FISH,floats:()=>floats,fishAct,acceptFishInvite,declineFishInvite,leaveFish,closeFish,resetFishing,fishRound:()=>fishRound,get fishScene(){return fishScene},get fishFx(){return fishFx},get lastFishCatch(){return lastFishCatch},version:"v88",drive,boardCar,parkCar,get moveVel(){return moveVel},BAPU,nearBapu,JENNY,nearJenny,TANGYUAN,nearTangyuan,ONSEN,nearOnsen,XMAS,nearXmas,RIVER,nearRiver,KEYSHOP,nearKeyShop,FIREFLY,nearFirefly,PHOTOBOOTH,nearPhotoBooth,SCRATCH,nearScratch,DUCK,nearDuck,MAKKA,nearMakka,RABBIT,nearRabbit,HELMET,nearHelmet,CONCH,nearConch,COOKIE,nearCookie,BALLOON,nearBalloon,BATH,nearBath,duck,duckAct,openDuck,closeDuck,acceptDuckInvite,declineDuckInvite,leaveDuck,get duckScene(){return duckScene},get duckOpen(){return duckOpen},pressDuck,nextDuck,duckCount,duckTotal,resetDuck,partnerDuckCount:()=>partnerDuckCount,makka,makkaAct,openMakka,closeMakka,acceptMakkaInvite,declineMakkaInvite,leaveMakka,get makkaScene(){return makkaScene},get makkaOpen(){return makkaOpen},pressMakka,nextMakka,makkaCount,makkaTotal,resetMakka,partnerMakkaCount:()=>partnerMakkaCount,bath,bathAct,openBath,closeBath,acceptBathInvite,declineBathInvite,leaveBath,get bathScene(){return bathScene},get bathOpen(){return bathOpen},pressBath,nextBath,bathCount,bathTotal,resetBath,partnerBathCount:()=>partnerBathCount,rabbit,rabbitAct,openRabbit,closeRabbit,acceptRabbitInvite,declineRabbitInvite,leaveRabbit,get rabbitScene(){return rabbitScene},get rabbitOpen(){return rabbitOpen},pressRabbit,nextRabbit,rabbitCount,rabbitTotal,resetRabbit,partnerRabbitCount:()=>partnerRabbitCount,helmet,helmetAct,openHelmet,closeHelmet,acceptHelmetInvite,declineHelmetInvite,leaveHelmet,get helmetScene(){return helmetScene},get helmetOpen(){return helmetOpen},pressHelmet,nextHelmet,helmetCount,helmetTotal,resetHelmet,partnerHelmetCount:()=>partnerHelmetCount,conch,conchAct,openConch,closeConch,acceptConchInvite,declineConchInvite,leaveConch,get conchScene(){return conchScene},get conchOpen(){return conchOpen},pressConch,nextConch,conchCount,conchTotal,resetConch,partnerConchCount:()=>partnerConchCount,cookie,cookieAct,openCookie,closeCookie,acceptCookieInvite,declineCookieInvite,leaveCookie,get cookieScene(){return cookieScene},get cookieOpen(){return cookieOpen},pressCookie,nextCookie,cookieCount,cookieTotal,resetCookie,partnerCookieCount:()=>partnerCookieCount,balloon,balloonAct,openBalloon,closeBalloon,acceptBalloonInvite,declineBalloonInvite,leaveBalloon,get balloonScene(){return balloonScene},get balloonOpen(){return balloonOpen},pressBalloon,nextBalloon,balloonCount,balloonTotal,resetBalloon,partnerBalloonCount:()=>partnerBalloonCount,BATH,nearBath,KEELUNG,nearKeelung,NIGHTMARKET,nearNightMarket,WAREHOUSE,nearWarehouse,SHRINE,nearShrine,keelung,keelungAct,openKeelung,closeKeelung,acceptKeelungInvite,declineKeelungInvite,leaveKeelung,get keelungScene(){return keelungScene},get keelungOpen(){return keelungOpen},pressKeelungDay,pressKeelungRoute,pressKeelungDrive,pressKeelungRemember,nextKeelung,keelungCount,keelungTotal,resetKeelung,partnerKeelungCount:()=>partnerKeelungCount,KEELUNG_STATIONS,KEELUNG_ROUTE,night,nightAct,openNight,closeNight,acceptNightInvite,declineNightInvite,leaveNight,get nightScene(){return nightScene},get nightOpen(){return nightOpen},pressNightGuess,pressNightStall,nextNight,nightCount,nightTotal,resetNight,partnerNightCount:()=>partnerNightCount,NIGHT_STALLS,NIGHT_MARKETS,flower,flowerAct,openFlower,closeFlower,acceptFlowerInvite,declineFlowerInvite,leaveFlower,get flowerScene(){return flowerScene},get flowerOpen(){return flowerOpen},pressFlowerEarly,pressFlowerRain,pressFlowerCounter,pressFlowerPlace,nextFlower,flowerCount,flowerTotal,resetFlower,partnerFlowerCount:()=>partnerFlowerCount,shrine,shrineAct,openShrine,closeShrine,acceptShrineInvite,declineShrineInvite,leaveShrine,get shrineScene(){return shrineScene},get shrineOpen(){return shrineOpen},pressShrineShake,pressShrineHumble,pressShrineRank,pressShrineBless,pressShrineGift,nextShrine,shrineCount,shrineTotal,resetShrine,partnerShrineCount:()=>partnerShrineCount,bapu,bapuAct,openBapu,closeBapu,acceptBapuInvite,declineBapuInvite,leaveBapu,get bapuScene(){return bapuScene},get bapuOpen(){return bapuOpen},pressBapuWeather,pressBapuScoops,pressBapuCorn,pressBapuAlbum,nextBapu,bapuCount,bapuTotal,resetBapu,partnerBapuCount:()=>partnerBapuCount,jenny,jennyAct,openJenny,closeJenny,acceptJennyInvite,declineJennyInvite,leaveJenny,get jennyScene(){return jennyScene},get jennyOpen(){return jennyOpen},pressJennyGear,pressJennyCoax,pressJennyEscape,pressJennyGrow,nextJenny,jennyCount,jennyTotal,resetJenny,partnerJennyCount:()=>partnerJennyCount,tangyuan,tangyuanAct,openTangyuan,closeTangyuan,acceptTangyuanInvite,declineTangyuanInvite,leaveTangyuan,get tangyuanScene(){return tangyuanScene},get tangyuanOpen(){return tangyuanOpen},pressTangyuanGuess,pressTangyuanPot,pressTangyuanServe,pressTangyuanCheers,nextTangyuan,tangyuanCount,tangyuanTotal,resetTangyuan,partnerTangyuanCount:()=>partnerTangyuanCount,onsen,onsenAct,openOnsen,closeOnsen,acceptOnsenInvite,declineOnsenInvite,leaveOnsen,get onsenScene(){return onsenScene},get onsenOpen(){return onsenOpen},pressOnsenPlace,pressOnsenPush,pressOnsenInsist,pressOnsenFootbath,pressOnsenChat,pressOnsenCheers,nextOnsen,onsenCount,onsenTotal,resetOnsen,partnerOnsenCount:()=>partnerOnsenCount,ONSEN_TOPICS,ONSEN_TURN,xmas,xmasAct,openXmas,closeXmas,acceptXmasInvite,declineXmasInvite,leaveXmas,get xmasScene(){return xmasScene},get xmasOpen(){return xmasOpen},pressXmasBook,pressXmasVerdict,pressXmasInsist,pressXmasSock,pressXmasHide,pressXmasCheers,nextXmas,xmasCount,xmasTotal,resetXmas,partnerXmasCount:()=>partnerXmasCount,river,riverAct,openRiver,closeRiver,acceptRiverInvite,declineRiverInvite,leaveRiver,get riverScene(){return riverScene},get riverOpen(){return riverOpen},pressRiverPlace,pressRiverVerdict,pressRiverCheers,nextRiver,riverCount,riverTotal,resetRiver,partnerRiverCount:()=>partnerRiverCount,key,keyAct,openKey,closeKey,acceptKeyInvite,declineKeyInvite,leaveKey,get keyScene(){return keyScene},get keyOpen(){return keyOpen},pressKeyCut,pressKeyVerdict,pressKeyLost,pressKeySearch,pressKeyHandoff,nextKey,keyCount,keyTotal,resetKey,partnerKeyCount:()=>partnerKeyCount,firefly,fireflyAct,openFirefly,closeFirefly,acceptFireflyInvite,declineFireflyInvite,leaveFirefly,get fireflyScene(){return fireflyScene},get fireflyOpen(){return fireflyOpen},pressFireflyPropose,pressFireflyMeet,pressFireflySky,pressFireflySeen,nextFirefly,fireflyCount,fireflyTotal,resetFirefly,partnerFireflyCount:()=>partnerFireflyCount,photobooth,photoboothAct,openPhotobooth,closePhotobooth,acceptPhotoboothInvite,declinePhotoboothInvite,leavePhotobooth,get photoboothScene(){return photoboothScene},get photoboothOpen(){return photoboothOpen},pressPhotoboothAnswer,pressPhotoboothVerdict,pressPhotoboothPose,pressPhotoboothKeep,nextPhotobooth,photoboothCount,photoboothTotal,resetPhotobooth,partnerPhotoboothCount:()=>partnerPhotoboothCount,scratch,scratchAct,openScratch,closeScratch,acceptScratchInvite,declineScratchInvite,leaveScratch,get scratchScene(){return scratchScene},get scratchOpen(){return scratchOpen},pressScratchBuy,pressScratchRedeem,pressScratchPhoto,pressScratchPick,pressScratchWalk,pressScratchCheers,nextScratch,scratchCount,scratchTotal,resetScratch,partnerScratchCount:()=>partnerScratchCount,GIFT,nearGift,GUAGUA,nearGuagua,POSTER,nearPoster,concert,startConcert,openConcert,acceptConcertInvite,declineConcertInvite,leaveConcert,get concertScene(){return concertScene},ytState,ytToggle,pressBeat,beatTime,BEATS,onData,resetConcert,WALL,nearWall,openWall,closeWall,myCollection,wallCounts,get wallOpen(){return wallOpen},partnerCollection:()=>partnerCollection,CAL,nearCalendar,openCalendar,closeCalendar,cal,tearCalendar,pickCalColor,pickWish,
   calPageCount,todayKey,CAL_COLORS,CAL_WISHES,resetCalendarProgress,
   get calOpen(){return calOpen},calAct,acceptCalInvite,declineCalInvite,leaveCal,get calScene(){return calScene},partnerCalPages:()=>partnerCalPages,
   setCalMarker:v=>{cal.marker=Math.max(0,Math.min(100,+v||0));},
