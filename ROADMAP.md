@@ -3178,3 +3178,8 @@ v101 後用戶回報操作修復版，不新增活動。右下只留 ▶ Play：
 地標浮動標籤牌與招牌長文字、靠近浮字，保留圖案／短字／
 名牌／泡泡／小地圖圖示；樹叢避地標距離加大。活動 36、
 加密相簿 15、存檔不變。
+
+## 2026-12-28 23:05 用戶確認真聲測試音像
+用戶親口確認聲音複製測試音像，授權批量合成真聲換掉 Google TTS。對話真聲整合進行中（雙人優先、音檔加密、移除瀏覽器 TTS 佔位）。
+
+- v103 真聲第一包 96/1405 句已上；批量合成續跑中（~/workspace/voice-clone/batch_synth.py，log batch-progress.log），每包：node encrypt_voice.js → python3 update_voice_set.py → 測試 → push 新 bin＋index。單人版真聲待排程空檔接（見 ~/workspace/voice-clone/SINGLE-CHECKPOINT.md）。
