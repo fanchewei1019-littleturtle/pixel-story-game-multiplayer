@@ -3183,3 +3183,4 @@ v101 後用戶回報操作修復版，不新增活動。右下只留 ▶ Play：
 用戶親口確認聲音複製測試音像，授權批量合成真聲換掉 Google TTS。對話真聲整合進行中（雙人優先、音檔加密、移除瀏覽器 TTS 佔位）。
 
 - v104 真聲第二包 926/1405 句（v103 第一包 96；遠端仍 v103 時補同一包不疊版號）；批量合成續跑中（~/workspace/voice-clone/batch_synth.py，log batch-progress.log），每包：node encrypt_voice.js → python3 update_voice_set.py → 測試 → push 新 bin＋index。單人版真聲待排程空檔接（見 ~/workspace/voice-clone/SINGLE-CHECKPOINT.md）。
+- v105 真聲第三包 1405/1405 句全量（新增 479 句已加密打包、本地測試，push 等用戶在場按核准卡後分批推、只推新增 voice 檔再推文件）；批量合成已全量完成，待 push 上線後停用續包排程並接單人版真聲。
